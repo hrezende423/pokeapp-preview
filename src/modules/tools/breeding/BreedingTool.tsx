@@ -6,6 +6,7 @@ import { ToolInputs, ToolResult, ToolShell } from '../ToolShell'
 import { useLearnRows } from '../useLearnRows'
 import { hatchFacts } from '../../pokedex/speciesFacts'
 import { breedingChain, eggMovesOf, hatchlings, type Chain } from './breedingMath'
+import { InfoTip } from '../../../components/ds/InfoTip'
 
 const TOOL = findTool('16')!
 
@@ -83,11 +84,13 @@ function BreedingBody({ generation, game }: { generation: number; game: string }
           data-testid="brd-move"
           onChange={(e) => setMoveId(Number(e.target.value))}
         />
-        <p className="calc-result-note">
-          Gen 2–4: only the father passes an egg move. He must share an egg group with the mother,
-          whose species the egg is; Ditto passes nothing. Fathers that are only obtainable by trade
-          are included.
-        </p>
+        <InfoTip label="About egg moves">
+          <p>
+            Gen 2–4: only the father passes an egg move. He must share an egg group with the
+            mother, whose species the egg is; Ditto passes nothing. Fathers that are only
+            obtainable by trade are included.
+          </p>
+        </InfoTip>
       </ToolInputs>
       <ToolResult reason={result.ok ? null : result.reason}>
         {result.ok && target != null && move != null && (
