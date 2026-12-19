@@ -14,13 +14,28 @@
  * compile error rather than a click that silently lands on the Pokedex.
  */
 
+import { berryName } from '../dex/berryName'
 import type { EntryScope } from '../dex/entrySources'
-import { abilityEntries, itemEntries, moveEntries, speciesEntries } from '../dex/entrySources'
+import {
+  abilityEntries,
+  berryEntries,
+  eggGroupEntries,
+  itemEntries,
+  moveEntries,
+  natureEntries,
+  speciesEntries,
+  trainerSearchEntries,
+} from '../dex/entrySources'
 import type { DexModuleId } from '../nav/registry'
+import { gameLabel } from '../version-group/games'
 
 export interface SearchHit {
   id: number
   label: string
+  /** Unique within the category when `id` is not (a trainer's id is per game). */
+  key?: string
+  /** The game a hit belongs to (trainers): it opens that game's list. */
+  game?: { name: string; label: string }
 }
 
 export interface SearchCategory {
@@ -31,6 +46,13 @@ export interface SearchCategory {
   /** Dex module a hit navigates to. */
   moduleId: DexModuleId
   entries: (scope: EntryScope) => SearchHit[]
+  /**
+   * The hit opens its dex's PAGE, not its entry. The Trainer Dex: its row id is an
+   * index within the game its own row shows, and the nav holds no game, so an
+   * entry link could open another game's trainer from the back stack
+   * (src/lib/entities/CLAUDE.md). The hit sets that game instead.
+   */
+  pageOnly?: boolean
 }
 
 const named = (e: { id: number; display_name: string }): SearchHit => ({
@@ -62,6 +84,38 @@ export const SEARCH_CATEGORIES: readonly SearchCategory[] = [
     label: 'Abilities',
     moduleId: 'abilitydex',
     entries: (scope) => abilityEntries(scope).map(named),
+  },
+  {
+    key: 'berries',
+    label: 'Berries',
+    moduleId: 'berrydex',
+    entries: (scope) => berryEntries(scope).map((b) => ({ id: b.id, label: berryName(b) })),
+  },
+  {
+    key: 'natures',
+    label: 'Natures',
+    moduleId: 'naturedex',
+    entries: (scope) => natureEntries(scope).map(named),
+  },
+  {
+    key: 'egg-groups',
+    label: 'Egg groups',
+    moduleId: 'breedingdex',
+    entries: (scope) => eggGroupEntries(scope).map(named),
+  },
+  {
+    key: 'trainers',
+    label: 'Trainers',
+    moduleId: 'trainerdex',
+    pageOnly: true,
+    // Only the partitions already loaded: GlobalSearch loads the generation's.
+    entries: (scope) =>
+      trainerSearchEntries(scope).map(({ game, entry }) => ({
+        id: entry.id,
+        key: `${game.name}-${entry.id}`,
+        label: entry.label,
+        game: { name: game.name, label: gameLabel(game.name) },
+      })),
   },
 ]
 

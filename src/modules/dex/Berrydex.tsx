@@ -5,6 +5,7 @@ import { TypeLabel } from '../../components/ds/TypeLabel'
 import { getItem, getType } from '../../data'
 import type { Berry } from '../../data'
 import { useVersionGroup } from '../version-group/context'
+import { berryName } from './berryName'
 import { DexPageShell } from './DexPageShell'
 import { berryEntries } from './entrySources'
 
@@ -45,17 +46,6 @@ import { berryEntries } from './entrySources'
  * not assumed. ItemArtwork is the same component the item page uses, and its
  * icon fallback never fires here because there are no gaps in the berry set.
  */
-
-/**
- * Berries carry only a bare `name` ("cheri"); the display name lives on the
- * linked item ("Cheri Berry"). Fall back to a title-cased name rather than
- * showing a lowercase slug if a join ever breaks.
- */
-function berryName(berry: Berry): string {
-  const item = berry.item_id != null ? getItem(berry.item_id) : undefined
-  if (item) return item.display_name
-  return `${berry.name.charAt(0).toUpperCase()}${berry.name.slice(1)} Berry`
-}
 
 function titleCase(value: string | null): string {
   if (!value) return '—'
