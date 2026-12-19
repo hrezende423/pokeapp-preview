@@ -31,25 +31,6 @@ Assumptions:
 - The species page uses the generation's default game (as every other per-game field on Info), not the Learnset tab's game row.
 - 390px: the species page at phone width is the parked phone layout, unchanged; only the 1440 views were judged.
 
-# Results: Waves 2-4 V1 — U-2 hatch steps, 2026-12-19
-
-Brief `docs/briefs/waves-2-4-v1.md`; owner took every default of the question batch (2026-12-19).
-Branch `feature/hatch-steps`, from `main`. No mockup (no new screen).
-
-| Area | Change |
-|---|---|
-| Rule | `src/data/hatchSteps.ts`, one row per game, from the pret routines: GS/C 256 steps per cycle, hatching as a check takes the counter to 0 (global step counter, so "up to"); RS/FRLG/E 256, hatching one check later, exact from collection; DP/Pt/HGSS 255, same. Flame Body / Magma Armor: Emerald and all of Gen 4 (pokeemerald `GetEggCyclesToSubtract`, pokeplatinum/pokeheartgold, pokediamond overlay 05). |
-| Data | Marill and Azumarill take 20 cycles in Gen 2 (pokecrystal base stats); every other Gen 2-4 value equals PokéAPI's (checked: 251 pokecrystal files, 385 pokeemerald species, 493 pokeheartgold `personal.json`). |
-| Screens | Species page Info: "20 cycles · 5,355 steps · 2,805 with Flame Body" (the generation's default game; "up to" in Gen 2). Compare's Hatch steps row: the generation's default game. Breeding chain: the target's steps for the picked game. |
-| Suite | new `verify:breeding` (browser-free, 24 checks: every Gen 2-4 game literal, Flame Body, Gen 1/Colosseum/XD/Gen 5+ give none, Marill Gen 2); `verify:species-page` and `verify:tools` assert the screens. |
-
-Assumptions:
-- **No steps past Gen 4.** Gen 5+ is outside the mechanics scope and has no disassembly to cite, so the species page shows the cycles alone there (it used to show 255 × cycles, which was wrong for them anyway).
-- **Gen 4's 230-step dates are not shown.** 12 dates in Platinum, 15 in HGSS (`Daycare_GetEggCycleLength`; e.g. 112 = Jan 12, though the source comment says Jan 1). The ordinary 255 is the figure; the rule file records the exception.
-- The Gen 2 figure is the upper bound ("up to"): the step counter there is global and never reset, so the first cycle can be anything from 1 to 256 steps.
-- The species page uses the generation's default game (as every other per-game field on Info), not the Learnset tab's game row.
-- 390px: the species page at phone width is the parked phone layout, unchanged; only the 1440 views were judged.
-
 # Results: Frontier set table, IV slider + Lv. 50 / Open toggle, final stats only, 2026-12-18
 
 Branch `feature/frontier-iv-slider`, from `main`. Owner's request; no mockup.
