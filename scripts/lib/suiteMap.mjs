@@ -10,6 +10,10 @@ export const SUITES_BY_PATH = [
   ['src/modules/team-builder/', ['team-builder', 'team-transfer', 'legal-moveset', 'collection']],
   ['src/modules/collection/', ['collection', 'tools']],
   ['src/sync/', ['team-builder', 'collection', 'store']],
+  // U-1: the base generation and the per-visit pick live in the provider; Settings shows both.
+  ['src/modules/version-group/', ['app', 'settings']],
+  ['src/modules/settings/', ['settings']],
+  ['src/sync/AccountControl', ['settings']],
   // The generic document store, and the Team Builder document that now lives on it.
   ['src/store/', ['store', 'team-builder', 'collection', 'tools', 'team-transfer']],
   ['src/lib/entities/', ['entities']],
