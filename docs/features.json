@@ -349,7 +349,9 @@
       "TODO: acceptance checks are written when the slice is specced"
     ],
     "passes": false,
-    "evidence": null
+    "evidence": null,
+    "status": "dropped",
+    "notes": "Dropped by the owner, 2026-12-19 (docs/briefs/waves-2-4-v1.md): no Journal code, stub or nav entry."
   },
   {
     "id": "W2-4",
@@ -390,7 +392,7 @@
     "journey": 4,
     "priority": "Must",
     "category": "functional",
-    "description": "Nuzlocke Tracker: playthroughs, rulesets and presets, encounter log, clauses, Soul Link, deaths via Journal, dashboard, compare",
+    "description": "Nuzlocke Tracker: playthroughs, rulesets and presets, encounter log, clauses, Soul Link, deaths and box, dashboard, compare",
     "doneWhen": "a full Emerald run can be logged end to end offline on a phone",
     "notDoing": "randomizer, stream overlay",
     "steps": [
@@ -482,7 +484,7 @@
     "category": "functional",
     "description": "Achievements: Pokédex completion, Trainer-Card stats, curated list, badge/milestone checklist, dashboard",
     "doneWhen": "every achievement is computed from data the app already holds (no manual ticking except badges)",
-    "notDoing": null,
+    "notDoing": "manual ticking beyond badges; anything needing the Journal (dropped)",
     "steps": [
       "TODO: acceptance checks are written when the slice is specced"
     ],
