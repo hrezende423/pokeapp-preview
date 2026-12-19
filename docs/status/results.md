@@ -190,3 +190,11 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Settings rows are hairline bands of `div`s with `span` names: the old global `.panel section` / `.panel h2` rules would add a border and capitals otherwise.
 - Settings are device preferences (like the theme): not a synced document, not in the export.
 - Stacked on `feature/less-text` because it uses the ⓘ (InfoTip).
+
+## W2-2 Offline (2026-12-19, `feature/offline`, stacked on `feature/settings`)
+
+- The warm-up keeps a small external store (`getOfflineState` / `subscribeOffline`) that Settings reads; `downloadNow()` runs it past the data-saver skip (owner default 15).
+- States: Checking… (the 4 s before the warm-up starts), N / 18 files with a bar, Gen 1–4 ready · Gen 5–9 not stored + Download now (data saver, or the connection dropped), Ready offline, Not available offline.
+- `public/data/curated/*.json` joined the precache.
+- Fixed in passing: `verify-offline`'s "no sprite or artwork is precached" matched `mockups/frontier-tracker-artwork.html` (already on main) by substring; it now matches a path segment.
+- Found, not fixed (not this slice): an open species page keeps the game it opened on across a generation switch (Gen 1 Pikachu page → switch to Gen 9 → still the Yellow learnset). Reproduced on `feature/less-text` too, so it is on main. The offline suite reloads after switching.

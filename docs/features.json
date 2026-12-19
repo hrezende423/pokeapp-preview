@@ -327,13 +327,21 @@
     "priority": "Must",
     "category": "functional",
     "description": "Offline: every partition usable before first view",
-    "doneWhen": "airplane mode after install opens any dex entry",
-    "notDoing": "precaching 648 MB of sprites",
-    "steps": [
-      "verify:offline"
+    "doneWhen": [
+      "Curated data is precached",
+      "Settings shows the offline state: ready, downloading with a counter, data saver with Download now, not installed",
+      "Every dex kind and Gen 1 / 4 / 9 learnsets open offline"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "Precaching sprites",
+      "Background sync"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/offline",
+      "suites: offline all pass; settings 17/17; infra, app pass"
+    ],
+    "passes": true,
+    "evidence": "verify-offline: curated/*.json precached; Settings reads Ready offline after the warm-up; offline: item, ability, nature, berry, egg group entries, Pikachu Gen 1 and Gen 9 learnsets, curated glossary data; data saver skips, Settings shows Gen 1–4 ready · Gen 5–9 not stored, Download now shows a counter and ends Ready offline"
   },
   {
     "id": "W2-3",
