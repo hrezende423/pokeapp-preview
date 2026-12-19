@@ -27,3 +27,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-12 | Frontier: Import run (text/JSON run script -> tracker; docs/frontier-run-script.md) | `feature/run-import` | — | frontier-tracker 435/435; `check --since main` run | preview only |
 | 2026-12-15 | Frontier redesign: Facilities index + articles, Brains rail, Sets/Trainers and Hill/Tower as cards; facility images | `feature/frontier-redesign` | — | frontier-reference 254/254 | not merged |
 | 2026-12-17 | Frontier tracker: "Show artwork" box, a Team Library card above every species picker | `feature/tracker-artwork-cards` | — | frontier-tracker 469/469 | not merged |
+| 2026-12-19 | U-2: hatch steps per game (pret), Flame Body, Gen 2 Marill | `feature/hatch-steps` | — | `check --since main` pass: breeding 24/24, species-page, tools, pokedex, eggmoves, ux, infra, app | not merged |

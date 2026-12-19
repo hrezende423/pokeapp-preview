@@ -532,13 +532,15 @@
     "priority": "Must",
     "category": "functional",
     "description": "Hatch steps are generation-aware (currently a flat 255 per cycle)",
-    "doneWhen": null,
-    "notDoing": null,
+    "doneWhen": "the egg-cycle -> steps conversion is correct for each Gen 2-4 game (Gen 1 has no eggs), from the disassemblies, used by the Breeding chain and wherever hatch steps are shown; asserted per game",
+    "notDoing": "modifiers beyond Flame Body / Magma Armor (the only one the disassemblies show); Gen 5+ steps",
     "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+      "verify:breeding",
+      "verify:species-page",
+      "verify:tools"
     ],
-    "passes": false,
-    "evidence": null,
-    "notes": "Committed on the page (Journey 3) but in no wave, and with no Done when."
+    "passes": true,
+    "evidence": "feature/hatch-steps: verify:breeding 24/24 (every Gen 2-4 game literal); species-page and tools assert the screens; check --since main PASS. Not merged.",
+    "notes": "Sources in src/data/hatchSteps.ts. Gen 4's 230-step calendar dates are recorded, not shown."
   }
 ]

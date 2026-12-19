@@ -4,6 +4,7 @@ import { getMove, getSpecies, isSpeciesInGeneration, listSpecies } from '../../.
 import { findTool } from '../registry'
 import { ToolInputs, ToolResult, ToolShell } from '../ToolShell'
 import { useLearnRows } from '../useLearnRows'
+import { hatchFacts } from '../../pokedex/speciesFacts'
 import { breedingChain, eggMovesOf, hatchlings, type Chain } from './breedingMath'
 
 const TOOL = findTool('16')!
@@ -97,6 +98,7 @@ function BreedingBody({ generation, game }: { generation: number; game: string }
                 {moveName(move)}.
               </p>
             )}
+            <HatchLine speciesId={target} generation={generation} game={game} />
             {result.chains.length > 0 && (
               <p className="calc-result-note" data-testid="brd-steps">
                 {result.steps === 1
@@ -113,6 +115,22 @@ function BreedingBody({ generation, game }: { generation: number; game: string }
         )}
       </ToolResult>
     </>
+  )
+}
+
+/** The target's hatch steps in this game (src/data/hatchSteps.ts). */
+function HatchLine({ speciesId, generation, game }: { speciesId: number; generation: number; game: string }) {
+  const species = getSpecies(speciesId)
+  const steps = species ? hatchFacts(species, generation, game).steps : null
+  if (!species || !steps) return null
+  return (
+    <p className="calc-result-note" data-testid="brd-hatch" data-steps={steps.steps}>
+      {species.display_name}’s Egg hatches in {steps.atMost ? 'up to ' : ''}
+      {steps.steps.toLocaleString('en-US')} steps
+      {steps.flameBody != null &&
+        ` (${steps.flameBody.toLocaleString('en-US')} with Flame Body or Magma Armor in the party)`}
+      .
+    </p>
   )
 }
 
