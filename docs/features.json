@@ -314,10 +314,11 @@
     "doneWhen": "a search for a term from each of those categories returns it, scoped to the selected generation",
     "notDoing": "fuzzy/typo matching",
     "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+      "verify:search (section W2-1)"
     ],
-    "passes": false,
-    "evidence": null
+    "passes": true,
+    "evidence": "feature/universal-search: verify:search W2-1 section 14/14 (Gen 4 Oran/Adamant/Fairy/Cynthia, Gen 1 empties, Brock in RB/Y only, none under All); static: 8 lists each defined once in entrySources.ts; check --since main PASS. Not merged.",
+    "notes": "A trainer hit opens the Trainer Dex on its game, not the trainer: the nav holds no game (owner default 14). Diamond/Pearl's data labels Cynthia 'Elite Four Cynthia' (trainer data, not the search)."
   },
   {
     "id": "W2-2",
