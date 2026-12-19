@@ -98,6 +98,8 @@ try {
   const themeAfter = await page.evaluate(() => document.documentElement.dataset.theme)
   check('the theme switch works from Settings', !!other && themeAfter !== themeBefore, `${themeBefore} → ${themeAfter}`)
   const sw = await page.evaluate(() => !!navigator.serviceWorker?.controller)
+  // The warm-up starts a few seconds after install (W2-2): wait for it to settle.
+  if (sw) await page.waitForSelector('[data-testid="settings-offline"]:not([data-phase="idle"]):not([data-phase="downloading"])', { timeout: 180000 }).catch(() => {})
   const offlineText = await page.textContent('[data-testid="settings-offline"]')
   check('offline status follows the service worker', sw ? offlineText.startsWith('Ready offline') : offlineText.startsWith('Not available offline'), `${sw} · ${offlineText}`)
   check('account status reads out', (await page.textContent('[data-testid="settings-account"]')) === 'Not signed in')

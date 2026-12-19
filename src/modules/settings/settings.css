@@ -75,3 +75,29 @@
     row-gap: var(--space-2);
   }
 }
+
+/* The offline row (W2-2): status, then an action or the download's bar below it. */
+.settings-offline {
+  display: grid;
+  grid-template-areas:
+    'status action'
+    'bar bar';
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.settings-offline > :first-child { grid-area: status; }
+.settings-offline > .ghost-button { grid-area: action; }
+.settings-bar {
+  grid-area: bar;
+  display: block;
+  height: var(--size-bar-height);
+  background: var(--color-data-track);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.settings-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-data-fill);
+}

@@ -8,6 +8,7 @@ import { MAX_SPECIES_ID } from '../../data'
 import { useSyncState, type SyncStatus } from '../../sync/teamSync'
 import { ALL_GENERATIONS, useVersionGroup } from '../version-group/context'
 import './settings.css'
+import { downloadNow, getOfflineState, subscribeOffline } from '../../data/offlineWarmup'
 
 /**
  * Settings (U-1, mockup public/mockups/settings.html, owner-approved 2026-12-19):
@@ -43,6 +44,7 @@ export function SettingsPage() {
     useVersionGroup()
   const sync = useSyncState()
   const offline = useSyncExternalStore(subscribeController, controlled, () => false)
+  const warm = useSyncExternalStore(subscribeOffline, getOfflineState, getOfflineState)
   const visitDiffers = selectedGeneration !== baseGeneration
 
   return (
@@ -111,14 +113,60 @@ export function SettingsPage() {
               </p>
             </InfoTip>
           </span>
-          <p className="settings-value" data-testid="settings-offline" data-ready={offline}>
-            {offline ? 'Ready offline' : 'Not available offline'}
-            {!offline && (
-              <InfoTip label="Why not offline">
-                <p>Open the app once with a connection and it installs itself.</p>
-              </InfoTip>
+          <div
+            className="settings-value settings-offline"
+            data-testid="settings-offline"
+            data-ready={offline}
+            data-phase={offline ? warm.phase : 'no-service-worker'}
+          >
+            {!offline ? (
+              <span>
+                Not available offline
+                <InfoTip label="Why not offline">
+                  <p>Open the app once with a connection and it installs itself.</p>
+                </InfoTip>
+              </span>
+            ) : warm.phase === 'downloading' ? (
+              <>
+                <span>
+                  <span className="num" data-testid="settings-offline-done">{warm.done}</span> /{' '}
+                  <span className="num">{warm.total}</span> files
+                </span>
+                <span
+                  className="settings-bar"
+                  role="progressbar"
+                  aria-label="Storing for offline"
+                  aria-valuenow={warm.done}
+                  aria-valuemax={warm.total}
+                >
+                  <span style={{ width: `${warm.total ? (warm.done / warm.total) * 100 : 0}%` }} />
+                </span>
+              </>
+            ) : warm.phase === 'save-data' || warm.phase === 'offline' ? (
+              <>
+                <span>
+                  Gen 1–4 ready · Gen 5–9 not stored
+                  <InfoTip label="Why not stored">
+                    <p>
+                      {warm.phase === 'save-data'
+                        ? 'Data saver is on, so nothing downloads in the background.'
+                        : 'The download stopped: the connection dropped.'}
+                    </p>
+                  </InfoTip>
+                </span>
+                <button
+                  type="button"
+                  className="ghost-button"
+                  data-testid="settings-offline-download"
+                  onClick={() => void downloadNow()}
+                >
+                  Download now
+                </button>
+              </>
+            ) : (
+              <span>{warm.phase === 'idle' ? 'Checking…' : 'Ready offline'}</span>
             )}
-          </p>
+          </div>
         </div>
 
         <div className="settings-row" role="group" data-layout="settings-account">
