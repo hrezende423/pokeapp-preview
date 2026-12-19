@@ -19,6 +19,9 @@ export const SUITES_BY_PATH = [
   ['src/modules/calculators/damage/', ['team-matchup']],
   ['src/modules/calculators/', ['damage-calc', 'tools', 'collection']],
   ['src/modules/tools/counters/', ['counters']],
+  // Egg cycles -> steps per game (U-2) and the Breeding Planner's mechanics.
+  ['src/data/hatchSteps', ['breeding', 'tools']],
+  ['src/modules/tools/breeding/', ['breeding']],
   ['src/modules/tools/', ['tools']],
   ['src/modules/battle/', ['team-matchup']],
   ['src/modules/team-matchup/', ['team-matchup', 'collection']],

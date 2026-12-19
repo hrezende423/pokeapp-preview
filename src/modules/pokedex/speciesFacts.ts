@@ -27,6 +27,7 @@
 
 import { getItem } from '../../data'
 import type { Item, Species, StatEntry, Variety, VersionGroup } from '../../data'
+import { eggCyclesForGeneration, hatchStepsForGame, type HatchSteps } from '../../data/hatchSteps'
 
 /** Highest base stat in Gen 1-4 is Blissey's 255 HP; the bars scale to it. */
 export const MAX_BASE_STAT = 255
@@ -48,17 +49,17 @@ export function titleCase(value: string | null | undefined): string {
 }
 
 /**
- * Egg cycles as an approximate step count.
- *
- * 255 steps per cycle is the Gen 3-4 figure and the one the app's scope mostly
- * lives in (Gen 2 used 256, Gen 5+ 257). Labelled "~" in the UI for exactly that
- * reason -- the cycles number is the exact fact, the steps are the readable gloss.
+ * Egg cycles and their steps in one game: the per-game rule is
+ * src/data/hatchSteps.ts. `game` null (the "All" selection, a game without eggs or
+ * one outside the mechanics scope) gives the cycles with no steps.
  */
-export const STEPS_PER_EGG_CYCLE = 255
-
-export function hatchSteps(hatchCounter: number | null): number | null {
-  if (hatchCounter == null) return null
-  return (hatchCounter + 1) * STEPS_PER_EGG_CYCLE
+export function hatchFacts(
+  species: { id: number; hatch_counter: number | null },
+  generation: number,
+  game: string | null | undefined,
+): { cycles: number | null; steps: HatchSteps | null } {
+  const cycles = eggCyclesForGeneration(species, generation)
+  return { cycles, steps: hatchStepsForGame(cycles, game) }
 }
 
 export interface HeldItemEntry {
