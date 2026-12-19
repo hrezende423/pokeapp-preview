@@ -28,3 +28,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-15 | Frontier redesign: Facilities index + articles, Brains rail, Sets/Trainers and Hill/Tower as cards; facility images | `feature/frontier-redesign` | — | frontier-reference 254/254 | not merged |
 | 2026-12-17 | Frontier tracker: "Show artwork" box, a Team Library card above every species picker | `feature/tracker-artwork-cards` | — | frontier-tracker 469/469 | not merged |
 | 2026-12-19 | U-2: hatch steps per game (pret), Flame Body, Gen 2 Marill | `feature/hatch-steps` | — | `check --since main` pass: breeding 24/24, species-page, tools, pokedex, eggmoves, ux, infra, app | not merged |
+| 2026-12-19 | W2-1: universal search covers berries, natures, egg groups, trainers | `feature/universal-search` | — | `check --since main` pass: search (14 new checks), species-page, pokedex, dexes, dex-filters, movedex, collection, eggmoves, frontier-data, infra, app | not merged |

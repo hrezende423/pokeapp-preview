@@ -61,3 +61,13 @@ export function useGameInGeneration(
     },
   }
 }
+
+/**
+ * Set a screen's game from outside it -- the global search does, before opening
+ * the Trainer Dex on a hit's game. Same pick, same rule: held against the
+ * generation it was made in.
+ */
+export function setGameInGeneration(screen: string, generation: number, name: string): void {
+  picks.set(screen, { generation, name })
+  listeners.forEach((fn) => fn())
+}

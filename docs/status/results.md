@@ -1,3 +1,17 @@
+# Results: Waves 2-4 V1 — W2-1 universal search, 2026-12-19
+
+Branch `feature/universal-search`, from `main`. No mockup (the search panel is not a new screen).
+
+| Area | Change |
+|---|---|
+| Categories | Berries, Natures, Egg groups, Trainers join Species, Moves, Items, Abilities, each from its dex's own list in `entrySources.ts` (`berryEntries`, `natureEntries`, `eggGroupEntries`, new `trainerSearchEntries` + `trainerGamesInScope`). |
+| Trainers | The Trainer Dex's own rows (`trainerEntries`) for every game of the generation with trainer data, "unused" records left out; the partitions load on the first keystroke (cached, precached by the worker). A hit shows its game name as label text and opens the Trainer Dex on that game (`setGameInGeneration`), not the trainer (default 14). None under "All". |
+| Panel | At least 22rem wide on desktop (right-aligned); on a narrow window it keeps the input's width and a hit wraps. The trainer names were cut to one letter. |
+| Suite | `verify:search`: static section now 8 lists, each defined once and imported by the search; new W2-1 section (Gen 4 Oran/Adamant/Fairy/Cynthia, click-through to Platinum and to the nature's entry, Gen 1 empties, Brock in RB/Y only, Gen 2 Oran, nothing under All). The four original leak proofs count the original four groups. |
+
+Assumptions:
+- Berry names come from the linked item, as the Berrydex shows them (`berryName` moved to `dex/berryName.ts` so the search can share it): so Gen 2's "Berry" reads "Oran Berry", as in the Berrydex today.
+- Natures and egg groups keep the `#id` prefix the other dex hits have; trainer hits show their game instead of a number.
 # Results: Waves 2-4 V1 — U-2 hatch steps, 2026-12-19
 
 Brief `docs/briefs/waves-2-4-v1.md`; the owner took every default of the question batch (2026-12-19).
