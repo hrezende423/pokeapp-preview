@@ -79,7 +79,9 @@ export default defineConfig({
         // woff2 is here because the design system's IBM Plex Sans is self-hosted:
         // an offline-first PWA that fetched its own font over the network would fall
         // back to the system stack the first time it opened offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}', EAGER_DATA_GLOB, PARTITION_GLOB],
+        // The curated datasets (scripts/curated/: glossary, milestones, ribbons…) are small
+        // and read by whole screens, so they install with the app too (W2-2).
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}', EAGER_DATA_GLOB, PARTITION_GLOB, `${DATA_DIR}/curated/*.json`],
         // species.json is the largest precached file at ~4.2 MiB with Gen 1-9; the
         // Workbox default is 2 MiB, which would silently drop it if the bundle grew.
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,

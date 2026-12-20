@@ -17,8 +17,6 @@ Assumptions:
 Brief `docs/briefs/waves-2-4-v1.md`; the owner took every default of the question batch (2026-12-19).
 Branch `feature/hatch-steps`, from `main`. No mockup (no new screen).
 
-| Area | Change |
-|---|---|
 | Rule | `src/data/hatchSteps.ts`, one row per game, from the pret routines: GS/C 256 steps per cycle, hatching as a check takes the counter to 0 (global step counter, so "up to"); RS/FRLG/E 256, hatching one check later, exact from collection; DP/Pt/HGSS 255, same. Flame Body / Magma Armor: Emerald and all of Gen 4 (pokeemerald `GetEggCyclesToSubtract`, pokeplatinum, pokeheartgold, pokediamond overlay 05). |
 | Data | Marill and Azumarill take 20 cycles in Gen 2 (pokecrystal base stats); every other Gen 2-4 value equals PokéAPI's (checked: 251 pokecrystal files, 385 pokeemerald species, 493 pokeheartgold `personal.json`). |
 | Screens | Species page Info: "20 cycles · 5,355 steps · 2,805 with Flame Body" (the generation's default game; "up to" in Gen 2). Compare's Hatch steps row: the generation's default game. Breeding chain: the target's steps for the picked game. |
@@ -35,8 +33,6 @@ Assumptions:
 
 Branch `feature/frontier-iv-slider`, from `main`. Owner's request; no mockup.
 
-| Area | Change |
-|---|---|
 | Columns | Set · Pokémon · Item · four Moves · Nature · HP Atk Def SpA SpD Spe (final stats). Base stats and EVs dropped; one header row. |
 | IV slider | 0–31, the shared Build Form slider (`RangeSlider`), its tokens set from semantic ones (fill is `--color-border-strong`, not the accent). Seeded 31 in the Sets view, the trainer's own IVs in a pool. |
 | Level toggle | Lv. 50 / Open Lv. recomputes the stats; it never filters the sets. |
@@ -51,8 +47,6 @@ Assumptions:
 
 Branch `feature/frontier-sets-list`, from `main`. Owner's request; no mockup (owner: "base it on the existing pages").
 
-| Area | Change |
-|---|---|
 | Sets | Every set at once: "Show more" and the 24-card page are gone. |
 | Trainer pool | Every set at once: "First 12" and "Show all N" are gone. |
 | Grid / List | The Pokédex's Grid/List switch (`ToggleSwitch`) in the Sets controls and above each trainer pool; one choice shared by both. Grid is the cards as before. |
@@ -69,8 +63,6 @@ Branch `feature/frontier-sets-list`, from `main`. Owner's request; no mockup (ow
 
 Branch `feature/pokedex-rarity-bst-links`, from `main`. Owner's request.
 
-| Area | Change |
-|---|---|
 | Pokédex filters | "Base stat total" range, first in Base stats (placeholders 175–720). Rarity is a drop-down of checkboxes, Common · Legendary · Mythical · Baby, OR-ed: Common alone excludes the other three. |
 | Filter model | `MultiFilter.presentation: 'dropdown'` draws a multi as a select-shaped trigger over checkboxes (`CheckDropdown` in FilterPanel). Same value and matching as the middot row. |
 | Links | Every link underline removed: species-page egg groups and learnset moves, species-card egg groups on hover, Frontier `.bf-link` hover, Damage calc `.dcalc-link`, Team Matchup `.tm-link`, Type Coverage "clear", credit-line anchors. Hover colour changes stay. |
@@ -90,8 +82,6 @@ approved as drawn. Nothing pushed or merged. The tracker's game filter is its ow
 
 ## What changed
 
-| Area | Change |
-|---|---|
 | Facilities | Index of facilities (image, one sentence, Formats/Brain), an article per facility (lead, BP one line per format, infobox with image + 4 facts, the Brain with its teams), the shared rules one click down. Emerald and Platinum/HGSS. FireRed/LeafGreen: a notice pointing to Trainer Hill & Tower. |
 | Brains | A rail of Brains, one at a time; facts as key-value rows; Silver and Gold teams as cards. Noland's rental ranges behind a disclosure. |
 | Sets & Trainers | Sets as cards, 24 at a time ("Show more"); a trainer list beside the selected trainer's pool (first 12, "Show all"). Streak lookup unchanged. |
@@ -134,8 +124,6 @@ The hallway panel keeps only **the door taken**, then **the room found** (with i
 
 ## What changed
 
-| Area | Change |
-|---|---|
 | Step 0 | `docs/status/frontier-pike-tracker/sources.md`: each room type -> the facts it exposes, with file:line at the pokeemerald pin `c925b84`. |
 | Model (`tracker/model.ts`) | `Battle.pike` (the hallway) and `Run.openHallway` (the one being logged). `pikeProblem` / `pikeHallway` validate; `stateProblem` comes from `tools/pike/pikeMath.ts`. A hallway is logged at the game's room number (`nextPikeN`); a cleared hallway counts two rooms. The outcome text reads "N rooms cleared" for the Pike. |
 | Document | v2 -> v3 (`v2ToV3`: a pure stamp, every v2 field kept). Registered in `trackerStore.ts`. Committed v2 fixture: `docs/fixtures/bf-tracker-v2.json`. |
@@ -216,6 +204,21 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Team Building (owner, 2026-12-19: "yes" to the locked screens). Measured with seeded teams: My Teams, the Team Display, the Build Library and the Build Form show no explanatory sentence in plain sight (move lists only, and the Build Form already keeps its notes in label tooltips, `LabelTip`, by the owner's 2026-10-04 design). Cut: the team coverage panel's empty state ("No weaknesses, no immunities."), the transfer modal's two notes (the lossy-export reason behind an ⓘ). Layout, sizes and the confirmation dialogs unchanged.
 - `verify-team-builder`: Chrome 159 reports `justify-content: flex-start` as `flow-start`; the two Team Display alignment checks accept both (owner, 2026-12-19).
 
+## U-1 Settings (2026-12-19, `feature/settings`, stacked on `feature/less-text`)
+
+- Base generation: localStorage `pokeapp:base-generation`; the account menu's pick: sessionStorage `pokeapp:generation` (survives a reload, not a new visit). A device with the old localStorage pick adopts it as its base once, then the old key is removed.
+- `verify-app`'s "a new tab opens on the stored generation" now reads "a new tab is a new visit: it opens on the base generation" (owner default 11b).
+- Settings rows are hairline bands of `div`s with `span` names: the old global `.panel section` / `.panel h2` rules would add a border and capitals otherwise.
+- Settings are device preferences (like the theme): not a synced document, not in the export.
+- Stacked on `feature/less-text` because it uses the ⓘ (InfoTip).
+
+## W2-2 Offline (2026-12-19, `feature/offline`, stacked on `feature/settings`)
+
+- The warm-up keeps a small external store (`getOfflineState` / `subscribeOffline`) that Settings reads; `downloadNow()` runs it past the data-saver skip (owner default 15).
+- States: Checking… (the 4 s before the warm-up starts), N / 18 files with a bar, Gen 1–4 ready · Gen 5–9 not stored + Download now (data saver, or the connection dropped), Ready offline, Not available offline.
+- `public/data/curated/*.json` joined the precache.
+- Fixed in passing: `verify-offline`'s "no sprite or artwork is precached" matched `mockups/frontier-tracker-artwork.html` (already on main) by substring; it now matches a path segment.
+- Found, not fixed (not this slice): an open species page keeps the game it opened on across a generation switch (Gen 1 Pikachu page → switch to Gen 9 → still the Yellow learnset). Reproduced on `feature/less-text` too, so it is on main. The offline suite reloads after switching.
 ## Nuzlocke tracker, slice 1 (`feature/nuzlocke-encounters`)
 - Built: Run home, Areas board + per-area page (all methods on one page, grouped by method), Species coverage, Unlocks; Emerald only (`NUZLOCKE_GAMES`). Run = append-only event log; document `nuzlocke` (key `pokeapp:nuzlocke:v1`, `sync:false`).
 - Assumption: board "waiting" = no wild method open but a locked one still unused. An area whose first encounter is already caught is "done" even with locked methods left, unless the per-method clause is on.

@@ -14,6 +14,7 @@ import {
 } from '../typecoverage/pages'
 import { DEX_MODULES, findModule, type DexModuleId } from './registry'
 import type { ComponentType } from 'react'
+import { findSettingsPage, type SettingsPageId } from '../settings/pages'
 
 /**
  * The whole nav, as data.
@@ -46,6 +47,7 @@ export type PageId =
   | ToolsPageId
   | CollectionPageId
   | FrontierPageId
+  | SettingsPageId
   | NuzlockePageId
   | StubPageId
 
@@ -215,6 +217,8 @@ export function findPage(id: PageId): ResolvedPage {
   if (nz) return { id: nz.id, label: nz.label, Component: nz.Component }
   const tool = findToolsPage(id)
   if (tool) return { id: tool.id, label: tool.label, Component: tool.Component }
+  const settings = findSettingsPage(id)
+  if (settings) return { id: settings.id, label: settings.label, Component: settings.Component }
   const stub = findStub(id)
   if (stub) return { id: stub.id, label: stub.label, Component: StubPage }
   // Not reachable through PageId; findPage is also the shell's fallback.

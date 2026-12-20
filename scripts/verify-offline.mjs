@@ -66,7 +66,10 @@ try {
   }
   const learnsets = sw.keys.filter((k) => k.includes('/data/learnsets/'))
   check('exactly the 14 Gen 1-4 learnsets are precached, no Gen 5+', learnsets.length === 14 && !has('learnsets/scarlet-violet.json'), `${learnsets.length}`)
-  check('no sprite or artwork is precached', !sw.keys.some((k) => /sprites|artwork|\.webp$|\.gif$/.test(k)))
+  // A path segment, not a substring: mockups/frontier-tracker-artwork.html is a page, not artwork.
+  check('no sprite or artwork is precached', !sw.keys.some((k) => /\/(sprites|artwork)\/|\.webp$|\.gif$/.test(k)))
+  // W2-2: the curated datasets install with the app.
+  for (const p of ['curated/glossary.json', 'curated/milestones.json', 'curated/ribbons.json']) check(`precached (W2-2): ${p}`, has(p))
   const mib = (b) => `${(b / 1048576).toFixed(1)} MiB`
   console.log(`  install size: precache ${mib(sw.bytes)} (${sw.keys.length} entries), of which partitions ${mib(sw.partitionBytes)}`)
 
@@ -82,6 +85,14 @@ try {
   check('and covered all 18 Gen 5+ learnsets', warm != null && warm.fetched + warm.alreadyCached === 18, JSON.stringify(warm))
   const gen9 = await page.evaluate(async () => !!(await caches.match('/pokeapp/data/learnsets/scarlet-violet.json')))
   check('a Gen 9 learnset is in the runtime cache', gen9)
+  // W2-2: Settings reads the warm-up's outcome.
+  const openSettings = async (p) => {
+    await p.click('[data-testid="account-toggle"]')
+    await p.click('[data-testid="account-settings"]')
+    await p.waitForSelector('[data-testid="settings-offline"]')
+  }
+  await openSettings(page)
+  check('Settings: "Ready offline" once the warm-up is done (W2-2)', (await page.textContent('[data-testid="settings-offline"]')).trim() === 'Ready offline', await page.textContent('[data-testid="settings-offline"]'))
 
   hr('3. OFFLINE: pages never viewed online open with the network blocked')
   await context.setOffline(true)
@@ -119,10 +130,78 @@ try {
   const trainers = (await page.textContent('[data-testid="trainerdex-count"]')).replace(/\D/g, '')
   check('the Trainer Dex opens offline with its trainers', Number(trainers) > 0, `${trainers} trainers`)
 
+  // W2-2: an item, an ability, a nature, a berry and an egg group open offline too.
+  for (const dex of ['itemdex', 'abilitydex', 'naturedex', 'berrydex', 'breedingdex']) {
+    await page.evaluate((dex) => document.querySelector(`[data-testid="nav-${dex}"]`).click(), dex)
+    // An entry's own row (`<dex>-row-<id>`, Berrydex `<dex>-open-<id>`), not a cell inside it.
+    const firstEntry = (dex) =>
+      [...document.querySelectorAll(`[data-testid^="${dex}-row-"], [data-testid^="${dex}-open-"]`)].find((e) =>
+        /^[a-z]+-(row|open)-[0-9]+$/.test(e.dataset.testid),
+      )
+    await page.waitForFunction(firstEntry, dex, { timeout: 60000 })
+    await (await page.evaluateHandle(firstEntry, dex)).asElement().click()
+    const opened = await page.waitForSelector(`[data-testid="${dex}-detail"]`, { timeout: 30000 }).then(() => true, () => false)
+    check(`offline: a ${dex} entry opens (W2-2)`, opened)
+  }
+  // Gen 1 and Gen 9 species pages and their learnsets, not only Gen 4.
+  for (const g of [1, 9]) {
+    await selectGeneration(page, g)
+    /* A reload, offline, before opening the page: an open species page keeps the game it
+       opened on across a generation switch (a bug on main, logged 2026-12-19, not this slice's). */
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.waitForSelector('[data-testid="boot-status"]', { timeout: 60000 })
+    await goToDex(page, 'pokedex')
+    // The Pokédex reopens on the species last viewed (Pikachu, above), or on its list.
+    await page.waitForSelector('[data-testid="species-open-25"], [data-testid="species-row-25"], [data-testid="species-page"][data-species-id="25"]', { timeout: 60000 })
+    if (!(await page.$('[data-testid="species-page"][data-species-id="25"]'))) {
+      await page.click('[data-testid="species-open-25"], [data-testid="species-row-25"]')
+      await page.waitForSelector('[data-testid="species-page"][data-species-id="25"]', { timeout: 30000 })
+    }
+    await page.click('[data-testid="species-page-subnav"] .ds-tab:text-is("Learnset")')
+    await page.waitForSelector('[data-testid="species-learnset"]', { timeout: 30000 })
+    await page.waitForFunction(() => !document.querySelector('[data-testid="learnset-loading"]'), null, { timeout: 60000 })
+    const want = g === 1 ? /^(red-blue|yellow)$/ : /^scarlet-violet$/
+    await page.waitForFunction((src) => new RegExp(src).test(document.querySelector('[data-testid="species-learnset"]')?.dataset.versionGroup ?? ''), want.source, { timeout: 30000 }).catch(() => {})
+    const rows = await page.$$eval('[data-testid="species-learnset"] tr', (r) => r.length)
+    const vg = await page.$eval('[data-testid="species-learnset"]', (e) => e.dataset.versionGroup)
+    check(`offline: Pikachu’s Gen ${g} learnset opens (W2-2)`, rows > 5 && want.test(vg), `${vg} · ${rows} rows`)
+  }
+  const glossary = await page.evaluate(async () => (await fetch('/pokeapp/data/curated/glossary.json')).ok)
+  check('offline: the curated glossary data loads (W2-2)', glossary)
+
   const dataFailures = failed.filter((u) => u.includes('/data/'))
   check('no data request failed while offline', dataFailures.length === 0, dataFailures.slice(0, 3).join(', '))
   check('no page errors', errors.length === 0, errors.slice(0, 2).join(' | '))
   await context.close()
+
+  hr('4. DATA SAVER: nothing in the background; Settings offers "Download now" (W2-2)')
+  const saver = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  await saver.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }))
+  // Slow each learnset a little so the counter is on screen long enough to be seen.
+  await saver.route('**/data/learnsets/*.json', (r) => setTimeout(() => r.continue(), 250))
+  const sp = await saver.newPage()
+  await sp.goto(preview.url, { waitUntil: 'domcontentloaded' })
+  await sp.waitForSelector('[data-testid="boot-status"]', { timeout: 180000 })
+  await sp.evaluate(async () => {
+    await navigator.serviceWorker.ready
+    if (!navigator.serviceWorker.controller) await new Promise((ok) => navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }))
+  })
+  const skipped = await sp.evaluate(() => new Promise((ok) => {
+    window.addEventListener('pokeapp:offline-warmup', (e) => ok(e.detail), { once: true })
+    setTimeout(() => ok(null), 60000)
+  }))
+  check('data saver: the warm-up skips', skipped?.skipped === 'save-data', JSON.stringify(skipped))
+  await sp.click('[data-testid="account-toggle"]')
+  await sp.click('[data-testid="account-settings"]')
+  await sp.waitForSelector('[data-testid="settings-offline"][data-phase="save-data"]')
+  check('Settings: "Gen 1–4 ready · Gen 5–9 not stored"', (await sp.textContent('[data-testid="settings-offline"]')).includes('Gen 1–4 ready · Gen 5–9 not stored'))
+  await sp.click('[data-testid="settings-offline-download"]')
+  const sawProgress = await sp.waitForSelector('[data-testid="settings-offline"][data-phase="downloading"] [role="progressbar"]', { timeout: 15000 }).then(() => true, () => false)
+  check('Download now shows a progress counter', sawProgress)
+  await sp.waitForSelector('[data-testid="settings-offline"][data-phase="done"]', { timeout: 170000 })
+  check('…and ends "Ready offline"', (await sp.textContent('[data-testid="settings-offline"]')).trim() === 'Ready offline')
+  check('the Gen 9 learnset is now cached', await sp.evaluate(async () => !!(await caches.match('/pokeapp/data/learnsets/scarlet-violet.json'))))
+  await saver.close()
 } finally {
   await browser.close()
   await preview.stop?.()
