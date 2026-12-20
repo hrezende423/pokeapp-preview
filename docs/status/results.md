@@ -253,3 +253,9 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Maths (`trainingMath.ts`, Bulbapedia "Effort values", "Vitamin"): Gen 1–2 Stat Exp from base stats (Gen 2 Special from base Sp. Atk), Pokérus ×2, 65,535 a stat; Gen 3–4 EV yield, Power items +4 before doubling (Gen 4), Macho Brace ×2 (Gen 3+), Pokérus ×2, 252 a stat (the app's Collection cap; the games' 255 is shown behind the ⓘ) and 510 in all, extra effort lost stat by stat. Vitamins: +2,560 while under 25,600 (Gen 1–2), +10 up to 100 (Gen 3–4). Exp. Share is left out (default 26).
 - The session is its own document `training` (versioned, `sync: true`, registered eagerly by tools/pages.ts): per Collection entry, targets, the held item, Pokérus and the event log. "Now" is a replay of the log on the entry's stored effort; Save writes it into the entry and clears the log (default 27).
 - Default target is 0 in every stat: the tool does not guess a spread.
+## Nuzlocke tracker, slice 2 run core (`feature/nuzlocke-run-core`)
+- Built: Party / Box / Graveyard tabs (first six catches are the party, six at most, explicit moves are `party` events); a death sheet (area pre-filled with the catch area, optional cause); Revive only when "No revives" is off; a Rules screen on the Run home. Area detail now splits floors/rooms with per-floor chances and has prev/next arrows (earlier commit).
+- Assumption: rules are read live by every projection, so a rule change applies to the whole log with no migration; no separate "retroactive" step.
+- Assumption: all six presets keep identical toggles until the variant screens (slice 4) give them something to differ on.
+- Not done: linking a catch to a Collection entry (needs a UX decision on how to pick the entry; the Collection schema stays untouched).
+- Checked: tsc, eslint, `verify:nuzlocke` 50/50; browser at 390 px: catch, to box, mark dead with cause, graveyard text, rules toggle, revive, counts.
