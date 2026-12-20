@@ -1,0 +1,312 @@
+{
+  "records": [
+    {
+      "all": {
+        "how": "30 saved Builds.",
+        "name": "Thirty Builds"
+      },
+      "allGenerations": true,
+      "id": "builds-30",
+      "rule": "builds",
+      "source": "pokeapp: saved Builds",
+      "target": 30
+    },
+    {
+      "generations": {
+        "1": {
+          "how": "All eight Kanto badges ticked in the Progression Guide.",
+          "name": "Kanto Champion"
+        },
+        "2": {
+          "how": "All eight Johto badges ticked in the Progression Guide.",
+          "name": "Johto Champion"
+        },
+        "3": {
+          "how": "All eight Hoenn badges ticked in the Progression Guide.",
+          "name": "Hoenn Champion"
+        },
+        "4": {
+          "how": "All eight badges of one game ticked in the Progression Guide.",
+          "name": "Champion"
+        }
+      },
+      "id": "champion",
+      "rule": "badges",
+      "source": "Bulbapedia: Badge",
+      "target": 8
+    },
+    {
+      "all": {
+        "how": "50 Pokémon in the Collection.",
+        "name": "Fifty caught"
+      },
+      "allGenerations": true,
+      "id": "collector-50",
+      "rule": "collection-count",
+      "source": "pokeapp: the saved Collection",
+      "target": 50
+    },
+    {
+      "all": {
+        "how": "A badge ticked in the Progression Guide.",
+        "name": "First badge"
+      },
+      "allGenerations": true,
+      "id": "first-badge",
+      "rule": "badges",
+      "source": "Bulbapedia: Badge",
+      "target": 1
+    },
+    {
+      "all": {
+        "how": "A Pokémon in the Collection.",
+        "name": "First catch"
+      },
+      "allGenerations": true,
+      "id": "first-catch",
+      "rule": "collection-count",
+      "source": "pokeapp: the saved Collection",
+      "target": 1
+    },
+    {
+      "generations": {
+        "3": {
+          "how": "A ribbon on a Collection Pokémon.",
+          "name": "First ribbon"
+        },
+        "4": {
+          "how": "A ribbon on a Collection Pokémon.",
+          "name": "First ribbon"
+        }
+      },
+      "id": "first-ribbon",
+      "rule": "ribbon-any",
+      "source": "Bulbapedia: Ribbon",
+      "target": 1
+    },
+    {
+      "all": {
+        "how": "A saved team.",
+        "name": "First team"
+      },
+      "allGenerations": true,
+      "id": "first-team",
+      "rule": "teams",
+      "source": "pokeapp: saved teams",
+      "target": 1
+    },
+    {
+      "generations": {
+        "3": {
+          "how": "21 wins in one Emerald Battle Frontier run, logged in the Challenge Tracker.",
+          "name": "Frontier 21"
+        }
+      },
+      "id": "frontier-21",
+      "rule": "frontier-streak",
+      "source": "Bulbapedia: Battle Frontier (Generation III)",
+      "target": 21
+    },
+    {
+      "generations": {
+        "3": {
+          "how": "A 50-win run in any Emerald facility, logged in the Challenge Tracker.",
+          "name": "Frontier streak"
+        }
+      },
+      "id": "frontier-50",
+      "rule": "frontier-streak",
+      "source": "Bulbapedia: Battle Frontier (Generation III)",
+      "target": 50
+    },
+    {
+      "generations": {
+        "3": {
+          "how": "A Collection Pokémon with all 510 EVs.",
+          "name": "Fully trained"
+        },
+        "4": {
+          "how": "A Collection Pokémon with all 510 EVs.",
+          "name": "Fully trained"
+        }
+      },
+      "id": "full-evs",
+      "rule": "full-evs",
+      "source": "Bulbapedia: Effort values (510 total from Generation III)",
+      "target": 510
+    },
+    {
+      "all": {
+        "how": "A saved team of six Builds.",
+        "name": "Full team"
+      },
+      "allGenerations": true,
+      "id": "full-team",
+      "rule": "full-team",
+      "source": "pokeapp: saved teams",
+      "target": 6
+    },
+    {
+      "all": {
+        "how": "A Collection Pokémon at level 100.",
+        "name": "Level 100"
+      },
+      "allGenerations": true,
+      "id": "level-100",
+      "rule": "level-100",
+      "source": "pokeapp: the saved Collection",
+      "target": 1
+    },
+    {
+      "generations": {
+        "1": {
+          "how": "One of each species from #1 to #151 in the Collection.",
+          "name": "Pokédex #1–151"
+        },
+        "2": {
+          "how": "One of each species from #1 to #251 in the Collection.",
+          "name": "Pokédex #1–251"
+        },
+        "3": {
+          "how": "One of each species from #1 to #386 in the Collection.",
+          "name": "Pokédex #1–386"
+        },
+        "4": {
+          "how": "One of each species from #1 to #493 in the Collection.",
+          "name": "Pokédex #1–493"
+        }
+      },
+      "id": "national-dex",
+      "rule": "national-dex",
+      "source": "Bulbapedia: List of Pokémon by National Pokédex number"
+    },
+    {
+      "all": {
+        "how": "A Nuzlocke run started in a game of this generation.",
+        "name": "Nuzlocke"
+      },
+      "allGenerations": true,
+      "id": "nuzlocke-started",
+      "rule": "nuzlocke-started",
+      "source": "Bulbapedia: Nuzlocke Challenge",
+      "target": 1
+    },
+    {
+      "all": {
+        "how": "A Nuzlocke run that reaches the end, marked complete.",
+        "name": "Nuzlocke survivor"
+      },
+      "allGenerations": true,
+      "id": "nuzlocke-survivor",
+      "rule": "nuzlocke-completed",
+      "source": "Bulbapedia: Nuzlocke Challenge",
+      "target": 1
+    },
+    {
+      "generations": {
+        "2": {
+          "how": "A Collection Pokémon that has or had Pokérus.",
+          "name": "Pokérus"
+        },
+        "3": {
+          "how": "A Collection Pokémon that has or had Pokérus.",
+          "name": "Pokérus"
+        },
+        "4": {
+          "how": "A Collection Pokémon that has or had Pokérus.",
+          "name": "Pokérus"
+        }
+      },
+      "id": "pokerus",
+      "rule": "pokerus",
+      "source": "Bulbapedia: Pokérus (from Generation II)",
+      "target": 1
+    },
+    {
+      "generations": {
+        "1": {
+          "how": "One of each Kanto dex species (Yellow) in the Collection.",
+          "name": "Kanto dex"
+        },
+        "2": {
+          "how": "One of each Johto dex species (Crystal) in the Collection.",
+          "name": "Johto dex"
+        },
+        "3": {
+          "how": "One of each Hoenn dex species (Emerald) in the Collection.",
+          "name": "Hoenn dex"
+        },
+        "4": {
+          "how": "One of each HeartGold/SoulSilver Johto dex species in the Collection.",
+          "name": "Johto dex (HGSS)"
+        }
+      },
+      "id": "regional-dex",
+      "rule": "regional-dex",
+      "source": "PokéAPI pokedex: kanto, original-johto, hoenn, updated-johto"
+    },
+    {
+      "generations": {
+        "3": {
+          "how": "Every ribbon obtainable in its game, on one Collection Pokémon.",
+          "name": "Ribbon Master"
+        },
+        "4": {
+          "how": "Every ribbon obtainable in its game, on one Collection Pokémon.",
+          "name": "Ribbon Master"
+        }
+      },
+      "id": "ribbon-master",
+      "rule": "ribbon-master",
+      "source": "Bulbapedia: List of Ribbons in the games"
+    },
+    {
+      "generations": {
+        "2": {
+          "how": "A shiny Pokémon in the Collection.",
+          "name": "Shiny"
+        },
+        "3": {
+          "how": "A shiny Pokémon in the Collection.",
+          "name": "Shiny"
+        },
+        "4": {
+          "how": "A shiny Pokémon in the Collection.",
+          "name": "Shiny"
+        }
+      },
+      "id": "shiny",
+      "rule": "shiny",
+      "source": "Bulbapedia: Shiny Pokémon (from Generation II)",
+      "target": 1
+    },
+    {
+      "generations": {
+        "2": {
+          "how": "Johto’s and Kanto’s sixteen badges ticked in one game.",
+          "name": "Sixteen badges"
+        },
+        "4": {
+          "how": "Johto’s and Kanto’s sixteen badges ticked in HeartGold/SoulSilver.",
+          "name": "Sixteen badges"
+        }
+      },
+      "id": "sixteen-badges",
+      "rule": "badges",
+      "source": "Bulbapedia: Badge",
+      "target": 16
+    },
+    {
+      "all": {
+        "how": "100 different species in the Collection.",
+        "name": "Hundred species"
+      },
+      "allGenerations": true,
+      "id": "species-100",
+      "rule": "species-count",
+      "source": "pokeapp: the saved Collection",
+      "target": 100
+    }
+  ],
+  "type": "achievements"
+}

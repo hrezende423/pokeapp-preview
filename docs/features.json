@@ -529,13 +529,26 @@
     "priority": "Must",
     "category": "functional",
     "description": "Achievements: Pokédex completion, Trainer-Card stats, curated list, badge/milestone checklist, dashboard",
-    "doneWhen": "every achievement is computed from data the app already holds (no manual ticking except badges)",
-    "notDoing": null,
-    "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+    "doneWhen": [
+      "every achievement is computed from saved data",
+      "nothing ticked here (badges come from the Progression Guide)",
+      "Pokédex completion (National range and the default game's regional dex), a trainer card, 21 curated achievements with a rule and a source",
+      "follows the selected generation",
+      "fields a generation lacks are hidden (Shiny/Pokérus before Gen 2, ribbons/EVs before Gen 3, Frontier outside Gen 3)",
+      "empty state",
+      "390 px no sideways scroll"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "manual ticking beyond badges",
+      "anything needing the Journal",
+      "Gen 4 Frontier streaks (their logs differ)"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/achievements",
+      "suites: achievements, curated, tools, app, infra, less-text, pokedex, species-page, ux"
+    ],
+    "passes": true,
+    "evidence": "npm run check -- --since feature/progression: 12/12 PASS (achievements 20/20); screenshots at 1440 light/dark and 390 dark"
   },
   {
     "id": "W4-4",

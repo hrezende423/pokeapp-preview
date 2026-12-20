@@ -262,3 +262,13 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Only badges tick (default 24); every milestone before the last ticked badge reads as done. Ticks are per game in their own synced document `progression`.
 - Emerald's Brendan and May are one rival row per place ("Rival Brendan / May"): the same fight by the player's gender.
 - Matching rules, by data: Gen 1 / FRLG Champion is the rival (or a CHAMPION class) after the Elite Four; Giovanni is a Leader only at Viridian; Gen 2's "Lt.Surge" spelling is in the badge table.
+
+## W4-3 Achievements (2026-12-20, `feature/achievements`, stacked on `feature/progression`)
+
+- 21 curated achievements (`scripts/curated/achievements/`), each naming a coded rule and a source; the rules are in `tools/achievements/achievementRules.ts`. Nothing is ticked on the page; badges come from the Progression Guide.
+- Placed in Tools → planners beside the Progression Guide, not a Playthrough tab (same reason as W2-4).
+- Scope is the selected generation: Collection entries, teams and Builds of that generation; badges of its games; Nuzlocke runs whose game is in it.
+- Not built on the Nuzlocke branch: the page reads the `nuzlocke` document through the registry when it is defined, else its storage key (`pokeapp:nuzlocke:v1`), counting runs and those with status `completed`. Once both branches meet, nothing changes.
+- Frontier streak = wins logged in one Emerald Challenge Tracker run (a loss ends a run). Gen 3 only; Gen 4 game logs have another shape and are not counted.
+- Regional dex = the generation's default game's (PokéAPI): Yellow Kanto 151, Crystal Johto 251, Emerald Hoenn 202, HeartGold/SoulSilver Johto 256.
+- Ribbon Master = the Collection Pokémon nearest to every ribbon earnable in its own game (W4-2 counts).

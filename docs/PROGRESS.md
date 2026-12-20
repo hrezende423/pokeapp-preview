@@ -36,3 +36,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-19 | W4-1 Training: defeats and vitamins toward a target, per-generation caps, Save to the Collection | `feature/training` | — | training 27/27; tools, ds, less-text, store pass | preview only |
 | 2026-12-19 | W4-2 Ribbons: sourced Gen 3–4 ribbons, a Collection region, Ribbon Master per game | `feature/ribbons` | — | ribbons 15/15; curated (ribbon counts), collection, tools, less-text pass | preview only |
 | 2026-12-19 | W2-4 Progression Guide (Tools planners): per-game path from the Trainer Dex bundles, badge ticks | `feature/progression` | — | progression, tools, less-text, app, infra | preview only |
+| 2026-12-20 | W4-3 Achievements (Tools planners): Pokédex completion, trainer card, 21 curated achievements from saved data | `feature/achievements` | — | achievements, curated, tools, app, infra, less-text, pokedex, species-page, ux | preview only |

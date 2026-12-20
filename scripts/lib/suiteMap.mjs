@@ -18,7 +18,12 @@ export const SUITES_BY_PATH = [
   // W4-2: ribbons in the Collection entry form and list, and their curated data.
   ['src/data/ribbons', ['ribbons']],
   // W2-4: the Progression Guide reads the Trainer Dex bundles.
-  ['src/modules/tools/progression/', ['progression']],
+  ['src/modules/tools/progression/', ['progression', 'achievements']],
+  // W4-3: Achievements read every saved document and the curated list.
+  ['src/modules/tools/achievements/', ['achievements']],
+  ['src/data/achievements', ['achievements']],
+  ['scripts/curated/achievements/', ['achievements']],
+  ['public/data/curated/achievements', ['achievements']],
   ['public/data/trainers/', ['progression']],
   ['src/modules/collection/', ['ribbons']],
   ['scripts/curated/ribbons/', ['ribbons']],
