@@ -61,6 +61,46 @@ hr('1. HATCH STEPS PER GAME (U-2)')
   check('other species read PokeAPI unchanged', H.eggCyclesForGeneration(bulbasaur, 2) === 20)
 }
 
+hr('2. BREEDING PLANNER TABS (W2-5): compatibility, the Egg, bridges, rules')
+{
+  const R = await importTs('src/modules/tools/breeding/breedingRules.ts')
+  // Minimal species, with the bundle's ids and fields (egg groups: 1 Monster, 2 Water 1, 5 Field, 6 Fairy, 13 Ditto, 14 Dragon, 15 Undiscovered).
+  const sp = (id, display_name, gender_rate, egg_group_ids, evolves_from_species_id = null) => ({ id, display_name, gender_rate, egg_group_ids, evolves_from_species_id })
+  const list = [
+    sp(4, 'Charmander', 1, [1, 14]), sp(5, 'Charmeleon', 1, [1, 14], 4),
+    sp(7, 'Squirtle', 1, [1, 2]),
+    sp(81, 'Magnemite', -1, [10]), sp(25, 'Pikachu', 4, [5, 6], 172), sp(172, 'Pichu', 4, [15]),
+    sp(132, 'Ditto', -1, [13]), sp(128, 'Tauros', 0, [5]), sp(106, 'Hitmonlee', 0, [8]), sp(107, 'Hitmonchan', 0, [8]),
+    sp(298, 'Azurill', 6, [15]), sp(183, 'Marill', 4, [2, 6], 298),
+  ]
+  const byId = new Map(list.map((s) => [s.id, s]))
+  const g = (id) => byId.get(id)
+  const c1 = R.compatibility(g(4), g(7), byId, 4)
+  check('Charmander + Squirtle: compatible, they share Monster', c1.ok && same(c1.shared, [1]))
+  check('…and the Egg is the mother’s line: Charmander or Squirtle', c1.ok && same(c1.eggs.map((e) => e.species), [4, 7]))
+  check('Charmeleon as the mother lays Charmander (lowest stage)', R.compatibility(g(5), g(7), byId, 4).eggs?.[0].species === 4)
+  const c2 = R.compatibility(g(81), g(25), byId, 4)
+  check('Magnemite + Pikachu: genderless breeds only with Ditto', !c2.ok && /genderless/.test(c2.why) && c2.instead === 'Magnemite + Ditto')
+  const c3 = R.compatibility(g(172), g(132), byId, 4)
+  check('Pichu + Ditto: Undiscovered never breeds; Pikachu does', !c3.ok && /Undiscovered/.test(c3.why) && c3.instead === 'Pikachu + Ditto')
+  check('Pikachu + Ditto: the Egg is Pichu', R.compatibility(g(25), g(132), byId, 4).eggs?.[0].species === 172)
+  check('Ditto + Ditto: never', !R.compatibility(g(132), g(132), byId, 4).ok)
+  check('Tauros + Ditto: compatible (a male-only line breeds with Ditto)', R.compatibility(g(128), g(132), byId, 4).ok)
+  const c4 = R.compatibility(g(106), g(107), byId, 4)
+  check('Hitmonlee + Hitmonchan: both only male, not compatible', !c4.ok && /male/.test(c4.why))
+  const az3 = R.eggOf(g(183), byId, 3)
+  check('Gen 3: a Marill mother lays Marill, Azurill only with Sea Incense', az3.species === 183 && az3.incense?.species === 298 && az3.incense.item === 'Sea Incense')
+  check('Gen 2 has no incense rule: Marill lays… its lowest stage in the list (Azurill absent in Gen 2 lists)', R.eggOf(g(183), new Map([[183, g(183)]]), 2).species === 183)
+  const bridges = R.eggGroupBridges(list)
+  check('bridges: Monster–Water 1 is one species (Squirtle), Field–Fairy one (Pikachu)', bridges.some((b) => b.a === 1 && b.b === 2 && same(b.species, [7])) && bridges.some((b) => b.a === 5 && b.b === 6 && same(b.species, [25])))
+  check('bridges skip Ditto and Undiscovered', !bridges.some((b) => [13, 15].includes(b.a) || [13, 15].includes(b.b)))
+  const steps = R.RULE_ROWS.find((r) => r.label === 'Steps per cycle').values
+  check('rules: steps per cycle read the pret table (256, 256, 256, 255)', same([steps.gen2, steps.gen3, steps.emerald, steps.gen4], ['256', '256', '256', '255']))
+  const fb = R.RULE_ROWS.find((r) => r.label === 'Flame Body halves').values
+  check('rules: Flame Body only from Emerald', same([fb.gen2, fb.gen3, fb.emerald, fb.gen4], ['—', '—', 'Yes', 'Yes']))
+  check('rules: each game finds its column', R.columnOf('crystal') === 'gen2' && R.columnOf('firered-leafgreen') === 'gen3' && R.columnOf('emerald') === 'emerald' && R.columnOf('heartgold-soulsilver') === 'gen4' && R.columnOf('red-blue') === null)
+}
+
 console.log(`\n${failures.length ? `FAIL: ${failures.length}` : 'PASS'}`)
 if (failures.length) {
   for (const f of failures) console.log(`  - ${f}`)

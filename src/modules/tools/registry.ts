@@ -194,9 +194,9 @@ export const TOOLS: readonly ToolEntry[] = [
   {
     key: '16',
     n: 16,
-    label: 'Breeding chain',
+    label: 'Breeding Planner',
     group: 'planners',
-    blurb: 'Which fathers pass an egg move on, directly or through the fewest breedings.',
+    blurb: 'Which pairs breed, the egg moves they pass and how, Ditto, and each game’s breeding rules.',
     gate: { gens: [2, 3, 4] },
     target: { kind: 'page', id: 'breeding-planner' },
   },

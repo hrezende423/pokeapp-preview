@@ -229,3 +229,13 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - The global search's empty state is now one line ("No match for “…”"); `verify-search` asserts that instead of the four category names.
 - `StatRow`'s label may now be a node (a link); no locked screen uses it.
 - Suite routing: `npm run verify:ds` is `verify-design-system.mjs` (my earlier loop ran a non-existent `verify-ds.mjs` for U-1); re-run here, on a branch that includes U-1: PASS.
+
+## W2-5 Breeding Planner tabs (2026-12-19, `feature/breeding-gaps`, stacked on `feature/glossary` + `feature/hatch-steps`)
+
+- Tabs (owner default 18): Compatibility (default), Egg moves, Ditto, Rules, Egg groups, all inside the tool's game row. The tool is now titled "Breeding Planner" (the nav already said so).
+- Compatibility works at species level: Undiscovered never breeds (its evolution is offered instead), two Ditto never breed, a genderless species only with Ditto, two lines that are only ever one gender cannot pair, otherwise a shared egg group. The Egg is the mother's line at its lowest stage; incense babies (2 in Gen 3, 9 in Gen 4) show as "Marill (Azurill with Sea Incense)".
+- Egg moves takes up to four moves (default 20); each gets its chain, and "Together" names direct fathers that learn two or more of them. The chain rows now read names and arrows only; the "a male must hatch knowing it" meaning is in the ⓘ.
+- Ditto: its rules behind an ⓘ, its locations in the game from the encounter data.
+- Rules: one table across the four Gen 2–4 rule columns, the game's column in the default ink (default 19). Steps and Flame Body read `src/data/hatchSteps.ts`; Everstone, Volt Tackle, incense, Gen 2 shiny-parent odds and the Masuda method from Bulbapedia "Pokémon breeding".
+- Egg groups: a bridge table (default 21), not a graph.
+- Fixed in passing on `feature/less-text`: `.tools-blurb` was removed with the index blurbs but ten screens still use it for muted text; restored and merged up the stack.
