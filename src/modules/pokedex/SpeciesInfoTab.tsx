@@ -1,8 +1,6 @@
 import { IconArrowsDiagonal, IconArrowsDiagonalMinimize2 } from '@tabler/icons-react'
 import { useMemo, useState } from 'react'
 import { StatList, StatRow } from '../../components/ds/DataRows'
-import { GlossaryLink } from '../dex/GlossaryLink'
-import '../dex/glossary.css'
 import {
   ABILITIES_INTRODUCED_IN_GENERATION,
   EFFORT_VALUES_INTRODUCED_IN_GENERATION,
@@ -24,7 +22,7 @@ import {
   MAX_BASE_STAT,
   STAT_LABELS,
   evYield,
-  hatchFacts,
+  hatchSteps,
   heldItemsForScope,
   statTotal,
   titleCase,
@@ -256,7 +254,7 @@ export function SpeciesInfoTab({
     return raw ? chainForGeneration(raw, generation, species.id) : undefined
   }, [species.evolution_chain_id, species.id, generation])
   const ev = evYield(stats)
-  const hatch = hatchFacts(species, generation, versionGroup?.name)
+  const steps = hatchSteps(species.hatch_counter)
 
   /*
     EXPANDED: the chart alone, at the column's width. An early return rather than
@@ -351,7 +349,7 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label={<GlossaryLink id="experience-yield">XP yield</GlossaryLink>}
+            label="XP yield"
             value={
               variety.base_experience != null ? (
                 <span className="num" data-testid="base-xp">
@@ -363,11 +361,11 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label={<GlossaryLink id="growth-rate">Growth rate</GlossaryLink>}
+            label="Growth rate"
             value={<span data-testid="growth-rate">{titleCase(species.growth_rate)}</span>}
           />
           <StatRow
-            label={<GlossaryLink id="gender">Gender ratio</GlossaryLink>}
+            label="Gender ratio"
             value={<GenderRatioBar genderRate={species.gender_rate} />}
           />
           <StatRow
@@ -412,30 +410,17 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label={<GlossaryLink id="egg-cycle">Hatch time</GlossaryLink>}
+            label="Hatch time"
             value={
               !breedingExists ? (
                 <span className="species-meta-none">—</span>
-              ) : hatch.cycles != null ? (
-                <span
-                  data-testid="hatch-time"
-                  data-cycles={hatch.cycles}
-                  data-steps={hatch.steps?.steps ?? ''}
-                  data-steps-flame-body={hatch.steps?.flameBody ?? ''}
-                >
-                  <span className="num">{hatch.cycles}</span>
+              ) : species.hatch_counter != null ? (
+                <span data-testid="hatch-time">
+                  <span className="num">{species.hatch_counter}</span>
                   <span className="move-unit">cycles</span>
-                  {hatch.steps && (
+                  {steps != null && (
                     <span className="species-meta-aside">
-                      {hatch.steps.atMost && 'up to '}
-                      <span className="num">{hatch.steps.steps.toLocaleString('en-US')}</span> steps
-                      {hatch.steps.flameBody != null && (
-                        <>
-                          {' · '}
-                          <span className="num">{hatch.steps.flameBody.toLocaleString('en-US')}</span>{' '}
-                          with Flame Body
-                        </>
-                      )}
+                      ~<span className="num">{steps.toLocaleString('en-US')}</span> steps
                     </span>
                   )}
                 </span>
@@ -470,11 +455,7 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label={
-              <GlossaryLink id={generation < EFFORT_VALUES_INTRODUCED_IN_GENERATION ? 'stat-exp' : 'ev-yield'}>
-                EV yield
-              </GlossaryLink>
-            }
+            label="EV yield"
             value={
               generation < EFFORT_VALUES_INTRODUCED_IN_GENERATION ? (
                 /* Gens 1-2 had Stat Experience, not EVs -- a different mechanic

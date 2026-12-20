@@ -24,77 +24,36 @@ export function warmupUrls(): string[] {
     .map((v) => dataUrl(v.learnsets_path))
 }
 
-/**
- * Where the warm-up stands, for Settings (W2-2): a tiny external store the page
- * reads with useSyncExternalStore. `phase` is the last run's outcome, or
- * 'downloading' while one runs; done/total count the Gen 5+ learnset files.
- */
-export interface OfflineState {
-  phase: 'idle' | 'downloading' | 'done' | 'save-data' | 'offline' | 'no-service-worker'
-  done: number
-  total: number
-}
-let state: OfflineState = { phase: 'idle', done: 0, total: 0 }
-const listeners = new Set<() => void>()
-function setState(next: OfflineState) {
-  state = next
-  listeners.forEach((l) => l())
-}
-export const getOfflineState = (): OfflineState => state
-export function subscribeOffline(listener: () => void): () => void {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
-
-/**
- * Fetch every Gen 5+ learnset not yet cached. The data-saver skip stays (owner
- * default 15); `force` is Settings' "Download now", which overrides it.
- */
-export async function warmRemainingPartitions({ force = false } = {}): Promise<WarmupResult> {
+export async function warmRemainingPartitions(): Promise<WarmupResult> {
   const result: WarmupResult = { fetched: 0, alreadyCached: 0, skipped: null }
-  const urls = warmupUrls()
   if (typeof navigator === 'undefined' || !navigator.serviceWorker?.controller || typeof caches === 'undefined') {
-    setState({ phase: 'no-service-worker', done: 0, total: urls.length })
     return { ...result, skipped: 'no-service-worker' }
   }
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-  if (connection?.saveData && !force) {
-    let cached = 0
-    for (const url of urls) if (await caches.match(url)) cached++
-    setState({ phase: cached === urls.length ? 'done' : 'save-data', done: cached, total: urls.length })
-    return { ...result, alreadyCached: cached, skipped: 'save-data' }
-  }
-  setState({ phase: 'downloading', done: 0, total: urls.length })
-  for (const url of urls) {
+  if (connection?.saveData) return { ...result, skipped: 'save-data' }
+  for (const url of warmupUrls()) {
     if (await caches.match(url)) {
       result.alreadyCached++
-    } else {
-      try {
-        const res = await fetch(url, { priority: 'low' } as RequestInit)
-        if (res.ok) {
-          await res.arrayBuffer()
-          result.fetched++
-        }
-      } catch {
-        setState({ phase: 'offline', done: result.fetched + result.alreadyCached, total: urls.length })
-        return { ...result, skipped: 'offline' }
-      }
+      continue
     }
-    setState({ phase: 'downloading', done: result.fetched + result.alreadyCached, total: urls.length })
+    try {
+      const res = await fetch(url, { priority: 'low' } as RequestInit)
+      if (!res.ok) continue
+      await res.arrayBuffer()
+      result.fetched++
+    } catch {
+      return { ...result, skipped: 'offline' }
+    }
   }
-  const complete = result.fetched + result.alreadyCached === urls.length
-  setState({ phase: complete ? 'done' : 'offline', done: result.fetched + result.alreadyCached, total: urls.length })
   return result
 }
 
-/** Settings' "Download now": the same warm-up, past the data-saver skip. */
-export function downloadNow(): Promise<WarmupResult> {
-  return warmRemainingPartitions({ force: true }).then((detail) => {
-    window.dispatchEvent(new CustomEvent('pokeapp:offline-warmup', { detail }))
-    return detail
-  })
-}
-
+/**
+ * Run the warm-up once a worker controls the page: at once on a returning visit, or
+ * on `controllerchange` after a first install. A few seconds' delay keeps it off the
+ * boot path. The result is announced as a `pokeapp:offline-warmup` window event
+ * (verify-offline waits on it).
+ */
 export function scheduleWarmup(delayMs = 4000) {
   if (typeof navigator === 'undefined' || !navigator.serviceWorker) return
   const run = () =>

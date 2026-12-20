@@ -1,38 +1,10 @@
-# Results: Waves 2-4 V1 — W2-1 universal search, 2026-12-19
-
-Branch `feature/universal-search`, from `main`. No mockup (the search panel is not a new screen).
-
-| Area | Change |
-|---|---|
-| Categories | Berries, Natures, Egg groups, Trainers join Species, Moves, Items, Abilities, each from its dex's own list in `entrySources.ts` (`berryEntries`, `natureEntries`, `eggGroupEntries`, new `trainerSearchEntries` + `trainerGamesInScope`). |
-| Trainers | The Trainer Dex's own rows (`trainerEntries`) for every game of the generation with trainer data, "unused" records left out; the partitions load on the first keystroke (cached, precached by the worker). A hit shows its game name as label text and opens the Trainer Dex on that game (`setGameInGeneration`), not the trainer (default 14). None under "All". |
-| Panel | At least 22rem wide on desktop (right-aligned); on a narrow window it keeps the input's width and a hit wraps. The trainer names were cut to one letter. |
-| Suite | `verify:search`: static section now 8 lists, each defined once and imported by the search; new W2-1 section (Gen 4 Oran/Adamant/Fairy/Cynthia, click-through to Platinum and to the nature's entry, Gen 1 empties, Brock in RB/Y only, Gen 2 Oran, nothing under All). The four original leak proofs count the original four groups. |
-
-Assumptions:
-- Berry names come from the linked item, as the Berrydex shows them (`berryName` moved to `dex/berryName.ts` so the search can share it): so Gen 2's "Berry" reads "Oran Berry", as in the Berrydex today.
-- Natures and egg groups keep the `#id` prefix the other dex hits have; trainer hits show their game instead of a number.
-# Results: Waves 2-4 V1 — U-2 hatch steps, 2026-12-19
-
-Brief `docs/briefs/waves-2-4-v1.md`; the owner took every default of the question batch (2026-12-19).
-Branch `feature/hatch-steps`, from `main`. No mockup (no new screen).
-
-| Rule | `src/data/hatchSteps.ts`, one row per game, from the pret routines: GS/C 256 steps per cycle, hatching as a check takes the counter to 0 (global step counter, so "up to"); RS/FRLG/E 256, hatching one check later, exact from collection; DP/Pt/HGSS 255, same. Flame Body / Magma Armor: Emerald and all of Gen 4 (pokeemerald `GetEggCyclesToSubtract`, pokeplatinum, pokeheartgold, pokediamond overlay 05). |
-| Data | Marill and Azumarill take 20 cycles in Gen 2 (pokecrystal base stats); every other Gen 2-4 value equals PokéAPI's (checked: 251 pokecrystal files, 385 pokeemerald species, 493 pokeheartgold `personal.json`). |
-| Screens | Species page Info: "20 cycles · 5,355 steps · 2,805 with Flame Body" (the generation's default game; "up to" in Gen 2). Compare's Hatch steps row: the generation's default game. Breeding chain: the target's steps for the picked game. |
-| Suite | new `verify:breeding` (browser-free, 24 checks: every Gen 2-4 game literal, Flame Body, Gen 1/Colosseum/XD/Gen 5+ give none, Marill Gen 2); `verify:species-page` and `verify:tools` assert the screens. |
-
-Assumptions:
-- **No steps past Gen 4.** Gen 5+ is outside the mechanics scope and has no disassembly to cite, so the species page shows the cycles alone there (it showed 255 × cycles, wrong for them anyway).
-- **Gen 4's 230-step dates are not shown.** 12 dates in Platinum, 15 in HGSS (`Daycare_GetEggCycleLength`; e.g. 112 = Jan 12, though the source comment says Jan 1). The ordinary 255 is the figure; the rule file records the exception.
-- The Gen 2 figure is an upper bound ("up to"): the step counter there is global and never reset, so the first cycle is anything from 1 to 256 steps.
-- The species page uses the generation's default game (as every other per-game field on Info), not the Learnset tab's game row.
-- 390px: the species page at phone width is the parked phone layout, unchanged; only the 1440 views were judged.
-
 # Results: Frontier set table, IV slider + Lv. 50 / Open toggle, final stats only, 2026-12-18
+# Results: Pokédex BST range + Rarity drop-down; no link underlines, 2026-12-18
 
 Branch `feature/frontier-iv-slider`, from `main`. Owner's request; no mockup.
 
+| Area | Change |
+|---|---|
 | Columns | Set · Pokémon · Item · four Moves · Nature · HP Atk Def SpA SpD Spe (final stats). Base stats and EVs dropped; one header row. |
 | IV slider | 0–31, the shared Build Form slider (`RangeSlider`), its tokens set from semantic ones (fill is `--color-border-strong`, not the accent). Seeded 31 in the Sets view, the trainer's own IVs in a pool. |
 | Level toggle | Lv. 50 / Open Lv. recomputes the stats; it never filters the sets. |
@@ -43,10 +15,15 @@ Assumptions:
 - **Open Level is shown at Level 100.** In game it is the player's highest level, never below 60 (`GetFrontierEnemyMonLevel`), so it has no one value; the caption says so.
 - The slider and toggle reset when the table remounts (Grid and back, another trainer).
 
+- "Common" = not legendary, not mythical, not baby (each species has exactly one rarity).
+- Underlines that mark a selected state (Type Coverage's filter, tabs) and field underlines are not links and stay.
+- `verify:team-builder` fails 2 checks on this machine because Chrome now serialises `justify-content: flex-start` as `flow-start`; the card positions are unchanged. Not touched by this branch.
 # Results: Frontier Sets & Trainers, every set shown + Grid/List, 2026-12-18
 
 Branch `feature/frontier-sets-list`, from `main`. Owner's request; no mockup (owner: "base it on the existing pages").
 
+| Area | Change |
+|---|---|
 | Sets | Every set at once: "Show more" and the 24-card page are gone. |
 | Trainer pool | Every set at once: "First 12" and "Show all N" are gone. |
 | Grid / List | The Pokédex's Grid/List switch (`ToggleSwitch`) in the Sets controls and above each trainer pool; one choice shared by both. Grid is the cards as before. |
@@ -63,6 +40,8 @@ Branch `feature/frontier-sets-list`, from `main`. Owner's request; no mockup (ow
 
 Branch `feature/pokedex-rarity-bst-links`, from `main`. Owner's request.
 
+| Area | Change |
+|---|---|
 | Pokédex filters | "Base stat total" range, first in Base stats (placeholders 175–720). Rarity is a drop-down of checkboxes, Common · Legendary · Mythical · Baby, OR-ed: Common alone excludes the other three. |
 | Filter model | `MultiFilter.presentation: 'dropdown'` draws a multi as a select-shaped trigger over checkboxes (`CheckDropdown` in FilterPanel). Same value and matching as the middot row. |
 | Links | Every link underline removed: species-page egg groups and learnset moves, species-card egg groups on hover, Frontier `.bf-link` hover, Damage calc `.dcalc-link`, Team Matchup `.tm-link`, Type Coverage "clear", credit-line anchors. Hover colour changes stay. |
@@ -82,6 +61,8 @@ approved as drawn. Nothing pushed or merged. The tracker's game filter is its ow
 
 ## What changed
 
+| Area | Change |
+|---|---|
 | Facilities | Index of facilities (image, one sentence, Formats/Brain), an article per facility (lead, BP one line per format, infobox with image + 4 facts, the Brain with its teams), the shared rules one click down. Emerald and Platinum/HGSS. FireRed/LeafGreen: a notice pointing to Trainer Hill & Tower. |
 | Brains | A rail of Brains, one at a time; facts as key-value rows; Silver and Gold teams as cards. Noland's rental ranges behind a disclosure. |
 | Sets & Trainers | Sets as cards, 24 at a time ("Show more"); a trainer list beside the selected trainer's pool (first 12, "Show all"). Streak lookup unchanged. |
@@ -124,6 +105,8 @@ The hallway panel keeps only **the door taken**, then **the room found** (with i
 
 ## What changed
 
+| Area | Change |
+|---|---|
 | Step 0 | `docs/status/frontier-pike-tracker/sources.md`: each room type -> the facts it exposes, with file:line at the pokeemerald pin `c925b84`. |
 | Model (`tracker/model.ts`) | `Battle.pike` (the hallway) and `Run.openHallway` (the one being logged). `pikeProblem` / `pikeHallway` validate; `stateProblem` comes from `tools/pike/pikeMath.ts`. A hallway is logged at the game's room number (`nextPikeN`); a cleared hallway counts two rooms. The outcome text reads "N rooms cleared" for the Pike. |
 | Document | v2 -> v3 (`v2ToV3`: a pure stamp, every v2 field kept). Registered in `trackerStore.ts`. Committed v2 fixture: `docs/fixtures/bf-tracker-v2.json`. |
@@ -201,24 +184,7 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Assumption: the Damage Calculator's result sentence (Showdown style) and its rolls are values, so they stay; only the "Move N" captions, the DV notes and the reasons were cut.
 - The Journal is gone from the Scenario links ⓘ wording (dropped feature); the stored link field is unchanged.
 - Parallel work seen in this working tree, not mine, left uncommitted: the Nuzlocke Tracker (`src/modules/nuzlocke/`, curated nuzlocke data, CLAUDE.md lines naming it the fifth selector exception and a phone-first exception).
-- Team Building (owner, 2026-12-19: "yes" to the locked screens). Measured with seeded teams: My Teams, the Team Display, the Build Library and the Build Form show no explanatory sentence in plain sight (move lists only, and the Build Form already keeps its notes in label tooltips, `LabelTip`, by the owner's 2026-10-04 design). Cut: the team coverage panel's empty state ("No weaknesses, no immunities."), the transfer modal's two notes (the lossy-export reason behind an ⓘ). Layout, sizes and the confirmation dialogs unchanged.
-- `verify-team-builder`: Chrome 159 reports `justify-content: flex-start` as `flow-start`; the two Team Display alignment checks accept both (owner, 2026-12-19).
 
-## U-1 Settings (2026-12-19, `feature/settings`, stacked on `feature/less-text`)
-
-- Base generation: localStorage `pokeapp:base-generation`; the account menu's pick: sessionStorage `pokeapp:generation` (survives a reload, not a new visit). A device with the old localStorage pick adopts it as its base once, then the old key is removed.
-- `verify-app`'s "a new tab opens on the stored generation" now reads "a new tab is a new visit: it opens on the base generation" (owner default 11b).
-- Settings rows are hairline bands of `div`s with `span` names: the old global `.panel section` / `.panel h2` rules would add a border and capitals otherwise.
-- Settings are device preferences (like the theme): not a synced document, not in the export.
-- Stacked on `feature/less-text` because it uses the ⓘ (InfoTip).
-
-## W2-2 Offline (2026-12-19, `feature/offline`, stacked on `feature/settings`)
-
-- The warm-up keeps a small external store (`getOfflineState` / `subscribeOffline`) that Settings reads; `downloadNow()` runs it past the data-saver skip (owner default 15).
-- States: Checking… (the 4 s before the warm-up starts), N / 18 files with a bar, Gen 1–4 ready · Gen 5–9 not stored + Download now (data saver, or the connection dropped), Ready offline, Not available offline.
-- `public/data/curated/*.json` joined the precache.
-- Fixed in passing: `verify-offline`'s "no sprite or artwork is precached" matched `mockups/frontier-tracker-artwork.html` (already on main) by substring; it now matches a path segment.
-- Found, not fixed (not this slice): an open species page keeps the game it opened on across a generation switch (Gen 1 Pikachu page → switch to Gen 9 → still the Yellow learnset). Reproduced on `feature/less-text` too, so it is on main. The offline suite reloads after switching.
 ## Nuzlocke tracker, slice 1 (`feature/nuzlocke-encounters`)
 - Built: Run home, Areas board + per-area page (all methods on one page, grouped by method), Species coverage, Unlocks; Emerald only (`NUZLOCKE_GAMES`). Run = append-only event log; document `nuzlocke` (key `pokeapp:nuzlocke:v1`, `sync:false`).
 - Assumption: board "waiting" = no wild method open but a locked one still unused. An area whose first encounter is already caught is "done" even with locked methods left, unless the per-method clause is on.
@@ -227,33 +193,6 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Fixed in browser pass at 390 px: the shell nav covered the last row (`.nz-page` bottom padding) and the log sheet (now a portal to `<body>`).
 - Checked: tsc, eslint, `verify:curated`, `verify:nuzlocke` 36/36 (run from a Linux copy); browser: save a catch, reload persistence, Old Rod unlock (open areas 38 → 62), species tabs, `?layout=1`, dark theme, no shadows, no horizontal scroll. Not run here: `npm run check -- --since <base>` (Windows tooling), offline.
 
-## W4-4 Glossary (2026-12-19, `feature/glossary`, stacked on `feature/offline` + `feature/universal-search`)
-
-- 42 terms in 7 categories (owner default 16), each with a `source` (Bulbapedia page; pret routines for the egg cycle) and, where the meaning differs, a note per generation. The schema now requires `category` and `source`; `related` links terms. Generations whose definition holds as written have no note; equal notes merge in the entry ("Gen 6–9").
-- Gen 2 sleep length and Gen 5+ egg-cycle steps are left without a note rather than guessed.
-- A term's dex number is its place in the id-sorted list; the entity ref is `glossary:<id>` and its deepLink is page-only (like Collection and Trainer Dex). In-app links (search, see also, species labels) open the exact term.
-- The Glossary keeps its definitions in plain sight: the owner's "obvious exception" to less text. The source sits behind an ⓘ.
-- The global search's empty state is now one line ("No match for “…”"); `verify-search` asserts that instead of the four category names.
-- `StatRow`'s label may now be a node (a link); no locked screen uses it.
-- Suite routing: `npm run verify:ds` is `verify-design-system.mjs` (my earlier loop ran a non-existent `verify-ds.mjs` for U-1); re-run here, on a branch that includes U-1: PASS.
-
-## W2-5 Breeding Planner tabs (2026-12-19, `feature/breeding-gaps`, stacked on `feature/glossary` + `feature/hatch-steps`)
-
-- Tabs (owner default 18): Compatibility (default), Egg moves, Ditto, Rules, Egg groups, all inside the tool's game row. The tool is now titled "Breeding Planner" (the nav already said so).
-- Compatibility works at species level: Undiscovered never breeds (its evolution is offered instead), two Ditto never breed, a genderless species only with Ditto, two lines that are only ever one gender cannot pair, otherwise a shared egg group. The Egg is the mother's line at its lowest stage; incense babies (2 in Gen 3, 9 in Gen 4) show as "Marill (Azurill with Sea Incense)".
-- Egg moves takes up to four moves (default 20); each gets its chain, and "Together" names direct fathers that learn two or more of them. The chain rows now read names and arrows only; the "a male must hatch knowing it" meaning is in the ⓘ.
-- Ditto: its rules behind an ⓘ, its locations in the game from the encounter data.
-- Rules: one table across the four Gen 2–4 rule columns, the game's column in the default ink (default 19). Steps and Flame Body read `src/data/hatchSteps.ts`; Everstone, Volt Tackle, incense, Gen 2 shiny-parent odds and the Masuda method from Bulbapedia "Pokémon breeding".
-- Egg groups: a bridge table (default 21), not a graph.
-- Fixed in passing on `feature/less-text`: `.tools-blurb` was removed with the index blurbs but ten screens still use it for muted text; restored and merged up the stack.
-
-## W4-1 Training (2026-12-19, `feature/training`, stacked on `feature/breeding-gaps`)
-
-- Replaces the "Training and Optimization" stub, keeping its id `training-optimization` so the Tools dropdown line stays put; the line now reads "Training". `STUB_PAGES` is now empty (typed so a new stub is still one line).
-- Maths (`trainingMath.ts`, Bulbapedia "Effort values", "Vitamin"): Gen 1–2 Stat Exp from base stats (Gen 2 Special from base Sp. Atk), Pokérus ×2, 65,535 a stat; Gen 3–4 EV yield, Power items +4 before doubling (Gen 4), Macho Brace ×2 (Gen 3+), Pokérus ×2, 252 a stat (the app's Collection cap; the games' 255 is shown behind the ⓘ) and 510 in all, extra effort lost stat by stat. Vitamins: +2,560 while under 25,600 (Gen 1–2), +10 up to 100 (Gen 3–4). Exp. Share is left out (default 26).
-- The session is its own document `training` (versioned, `sync: true`, registered eagerly by tools/pages.ts): per Collection entry, targets, the held item, Pokérus and the event log. "Now" is a replay of the log on the entry's stored effort; Save writes it into the entry and clears the log (default 27).
-- Default target is 0 in every stat: the tool does not guess a spread.
-- **Parked by the owner 2026-12-20 ("let's rethink it later").** The page is out of the Tools dropdown, the Tools index and the router; `training/` (maths, store, page) stays, so the rethink starts from it. The `training` document stays registered, so a saved session is not lost. `verify:training` is unlisted from package.json and suiteMap; `scripts/verify-training.mjs` stays for the rethink. The old "Training and Optimization" stub is not restored. `feature/ribbons`, `feature/progression` and `feature/achievements` stack on this branch: merge it (with this commit) first.
 ## Nuzlocke tracker, slice 2 run core (`feature/nuzlocke-run-core`)
 - Built: Party / Box / Graveyard tabs (first six catches are the party, six at most, explicit moves are `party` events); a death sheet (area pre-filled with the catch area, optional cause); Revive only when "No revives" is off; a Rules screen on the Run home. Area detail now splits floors/rooms with per-floor chances and has prev/next arrows (earlier commit).
 - Assumption: rules are read live by every projection, so a rule change applies to the whole log with no migration; no separate "retroactive" step.
@@ -261,21 +200,6 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Not done: linking a catch to a Collection entry (needs a UX decision on how to pick the entry; the Collection schema stays untouched).
 - Checked: tsc, eslint, `verify:nuzlocke` 50/50; browser at 390 px: catch, to box, mark dead with cause, graveyard text, rules toggle, revive, counts.
 
-## W4-2 Ribbons (2026-12-19, `feature/ribbons`, stacked on `feature/training`)
-
-- Data: Bulbapedia "List of Ribbons in the games", read through the wiki's own API in a Chrome tab (owner, "use chrome"; scripts get a Cloudflare 403). Each `{{ribbon}}` template's 3l / 4l location field gives the games per generation. `scripts/curated/ribbons/generate.py` writes the records; the schema now requires `group` and `source` and takes `games` per generation.
-- Earnable per game: Ruby/Sapphire 25, Emerald 25, FireRed/LeafGreen 1 (Champion), Diamond/Pearl and Platinum 39, HeartGold/SoulSilver 15 (no league ribbon and no contests there; Legend Ribbon from Red). 19 event ribbons are listed, never counted.
-- Inference, flagged in the records' source: the six Battle Tower Ability ribbons are given for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower, so HGSS counts them. Their "how" lines (Double / Multi / Pair / World) are short and generic, not exact streak counts.
-- A Gen 4 entry lists the Gen 3 ribbons as "other games" (carried over, not counted), behind "Events · other games (n)".
-- Contest ranks show in the games' order (Normal, Super/Great, Hyper/Ultra, Master), not by id.
-
-## W2-4 Progression Guide (2026-12-20, `feature/progression`, stacked on `feature/ribbons`)
-
-- The path is built from the Trainer Dex bundles (pret parties, Bulbapedia walkthrough order), not a new data set: rivals, villain bosses, the eight (sixteen) Gyms with the Leader's ace as the level check, the Elite Four and the Champion; GSC and HGSS go on to Red.
-- Placed in Tools → planners, not a Playthrough top tab (default 5): the phone bar holds four tabs, a suite asserts it, and the phone layout is parked. Flag for the owner.
-- Only badges tick (default 24); every milestone before the last ticked badge reads as done. Ticks are per game in their own synced document `progression`.
-- Emerald's Brendan and May are one rival row per place ("Rival Brendan / May"): the same fight by the player's gender.
-- Matching rules, by data: Gen 1 / FRLG Champion is the rival (or a CHAMPION class) after the Elite Four; Giovanni is a Leader only at Viridian; Gen 2's "Lt.Surge" spelling is in the badge table.
 ## Nuzlocke tracker, slice 3 Repel planner (`feature/nuzlocke-repel`)
 - Built: Repel tab (By lead level / By species) over walk, surf and Rock Smash rows; reproduces the mockup (Route 119 surf, lead 31 = Tentacool only; Pelipper cannot be isolated, overlap named).
 - Repel rule VERIFIED for Emerald against pret/pokeemerald `wild_encounter.c`: lead = first non-fainted, non-egg mon; walking, surfing and Rock Smash check it; fishing does NOT, so rods are not offered. Other games stay unverified.
@@ -288,13 +212,5 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Assumption: level cap = the boss's highest party level (Roxanne 15 ... Wallace 58), shown as a note; the rule only informs, nothing is enforced.
 - Not done: over-cap warning on party levels (the run does not store party levels after the catch); Collection link.
 - Checked: tsc, eslint, `verify:nuzlocke` 60/60; browser at 390 px: boss/undo/prep, Soul Link catch, partner died note, no horizontal scroll.
-
-## W4-3 Achievements (2026-12-20, `feature/achievements`, stacked on `feature/progression`)
-
-- 21 curated achievements (`scripts/curated/achievements/`), each naming a coded rule and a source; the rules are in `tools/achievements/achievementRules.ts`. Nothing is ticked on the page; badges come from the Progression Guide.
-- Placed in Tools → planners beside the Progression Guide, not a Playthrough tab (same reason as W2-4).
-- Scope is the selected generation: Collection entries, teams and Builds of that generation; badges of its games; Nuzlocke runs whose game is in it.
-- Not built on the Nuzlocke branch: the page reads the `nuzlocke` document through the registry when it is defined, else its storage key (`pokeapp:nuzlocke:v1`), counting runs and those with status `completed`. Once both branches meet, nothing changes.
-- Frontier streak = wins logged in one Emerald Challenge Tracker run (a loss ends a run). Gen 3 only; Gen 4 game logs have another shape and are not counted.
-- Regional dex = the generation's default game's (PokéAPI): Yellow Kanto 151, Crystal Johto 251, Emerald Hoenn 202, HeartGold/SoulSilver Johto 256.
-- Ribbon Master = the Collection Pokémon nearest to every ribbon earnable in its own game (W4-2 counts).
+- Team Building (owner, 2026-12-19: "yes" to the locked screens). Measured with seeded teams: My Teams, the Team Display, the Build Library and the Build Form show no explanatory sentence in plain sight (move lists only, and the Build Form already keeps its notes in label tooltips, `LabelTip`, by the owner's 2026-10-04 design). Cut: the team coverage panel's empty state ("No weaknesses, no immunities."), the transfer modal's two notes (the lossy-export reason behind an ⓘ). Layout, sizes and the confirmation dialogs unchanged.
+- `verify-team-builder`: Chrome 159 reports `justify-content: flex-start` as `flow-start`; the two Team Display alignment checks accept both (owner, 2026-12-19).

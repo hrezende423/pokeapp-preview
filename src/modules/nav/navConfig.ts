@@ -14,7 +14,6 @@ import {
 } from '../typecoverage/pages'
 import { DEX_MODULES, findModule, type DexModuleId } from './registry'
 import type { ComponentType } from 'react'
-import { findSettingsPage, type SettingsPageId } from '../settings/pages'
 
 /**
  * The whole nav, as data.
@@ -47,7 +46,6 @@ export type PageId =
   | ToolsPageId
   | CollectionPageId
   | FrontierPageId
-  | SettingsPageId
   | NuzlockePageId
   | StubPageId
 
@@ -82,6 +80,10 @@ export interface NavTab {
    */
   alsoActiveFor?: readonly PageId[]
 }
+
+/** Entries from STUB_PAGES, in the order named here rather than declaration order. */
+const stubs = (...ids: readonly StubPageId[]): readonly NavEntry[] =>
+  ids.map((id) => ({ id, label: findStub(id)?.label ?? id }))
 
 /** Entries from the Team Building registry, same pattern as `stubs`. */
 const teamBuilding = (...ids: readonly TbPageId[]): readonly NavEntry[] =>
@@ -170,13 +172,9 @@ export const NAV_TABS: readonly NavTab[] = [
       /* Graduated as Tools #13; same id, same line. */
       { id: 'compare-pokemon', label: 'Compare Pokemon' },
       { id: 'team-matchup', label: 'Team Matchup' },
-      /* Training (W4-1) is parked: the owner hid it to rethink it (2026-12-20). */
+      ...stubs('training-optimization'),
       /* Graduated as Tools #16; same id, same line. */
       { id: 'breeding-planner', label: 'Breeding Planner' },
-      /* W2-4: in the dropdown too, not only the Tools index (owner, 2026-12-20). */
-      { id: 'tool-progression', label: 'Progression Guide' },
-      /* W4-3, the same way. */
-      { id: 'tool-achievements', label: 'Achievements' },
     ],
   },
 ]
@@ -218,8 +216,6 @@ export function findPage(id: PageId): ResolvedPage {
   if (nz) return { id: nz.id, label: nz.label, Component: nz.Component }
   const tool = findToolsPage(id)
   if (tool) return { id: tool.id, label: tool.label, Component: tool.Component }
-  const settings = findSettingsPage(id)
-  if (settings) return { id: settings.id, label: settings.label, Component: settings.Component }
   const stub = findStub(id)
   if (stub) return { id: stub.id, label: stub.label, Component: StubPage }
   // Not reachable through PageId; findPage is also the shell's fallback.

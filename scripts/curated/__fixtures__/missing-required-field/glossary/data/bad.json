@@ -3,8 +3,6 @@
     "id": "no-definition",
     "example": true,
     "term": "Fixture term",
-    "allGenerations": true,
-    "category": "Game terms",
-    "source": "fixture"
+    "allGenerations": true
   }
 ]

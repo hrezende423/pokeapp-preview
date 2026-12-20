@@ -32,8 +32,6 @@ import { createEntry, deleteEntry, updateEntry, useTeamBuilderData } from '../te
 import { useLegalMoveset } from '../team-builder/useLegalMoveset'
 import { ToolInputs, ToolResult, ToolShell } from '../tools/ToolShell'
 import { gameLabel, gamesInGeneration } from '../version-group/games'
-import { ribbonProgress, RIBBONS_FROM_GENERATION, useRibbons } from '../../data/ribbons'
-import { RibbonsRegion } from './RibbonsRegion'
 import { candidateText } from './candidates'
 import { setRemainingEntry } from './collectionHandoff'
 import {
@@ -146,7 +144,6 @@ function draftOf(c: CollectionEntry): EntryDraft {
     acquiredDate: c.acquired.date ?? '',
     acquiredMethod: c.acquired.method,
     pokerus: c.pokerus,
-    ribbons: c.ribbons,
   }
 }
 
@@ -186,7 +183,6 @@ function CollectionBody({ generation }: { generation: number }) {
   const species = useMemo(() => speciesEntries({ generation, isAll: false }), [generation])
   const builds = orderedBuilds(data).filter((b) => b.generation === generation)
   const [editing, setEditing] = useState<string | null>(null)
-  const ribbons = useRibbons(generation >= RIBBONS_FROM_GENERATION)
   const [draft, setDraft] = useState<EntryDraft>(() =>
     emptyDraft(species[0]?.id ?? null, generation),
   )
@@ -274,7 +270,6 @@ function CollectionBody({ generation }: { generation: number }) {
         method: draft.acquiredMethod ?? null,
       },
       pokerus: draft.pokerus ?? 'none',
-      ribbons: draft.ribbons ?? prev?.ribbons ?? [],
     }
     if (editing) updateEntry(editing, record)
     else createEntry(record)
@@ -673,13 +668,6 @@ function CollectionBody({ generation }: { generation: number }) {
               </Field>
             </div>
           </Region>
-
-          <RibbonsRegion
-            generation={generation}
-            game={draft.game ?? null}
-            earned={draft.ribbons ?? []}
-            onChange={(ribbons) => set({ ribbons })}
-          />
         </div>
         <div className="calc-toggle-row">
           <button
@@ -735,11 +723,6 @@ function CollectionBody({ generation }: { generation: number }) {
                 <th scope="col">Effort</th>
                 <th scope="col">OT</th>
                 <th scope="col">Fits</th>
-                {generation >= RIBBONS_FROM_GENERATION && (
-                  <th scope="col" className="num">
-                    Ribbons
-                  </th>
-                )}
                 <th scope="col">
                   <span className="visually-hidden">Edit</span>
                 </th>
@@ -784,14 +767,6 @@ function CollectionBody({ generation }: { generation: number }) {
                     >
                       {candidateText(r.candidate)}
                     </td>
-                    {generation >= RIBBONS_FROM_GENERATION && (
-                      <td className="num" data-testid={`col-ribbons-${c.id}`}>
-                        {(() => {
-                          const p = ribbons ? ribbonProgress(ribbons, generation, c.game, c.ribbons) : null
-                          return p ? `${p.earned} / ${p.total}` : '—'
-                        })()}
-                      </td>
-                    )}
                     <td>
                       <button
                         type="button"

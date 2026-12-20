@@ -20,8 +20,7 @@ import {
   type Species,
   type Variety,
 } from '../../../data'
-import { defaultGameOfGeneration } from '../../version-group/games'
-import { evYield, hatchFacts, statTotal, titleCase } from '../../pokedex/speciesFacts'
+import { evYield, hatchSteps, statTotal, titleCase } from '../../pokedex/speciesFacts'
 
 export interface CompareField {
   key: string
@@ -130,10 +129,7 @@ export function compareSpecies(generation: number, species: Species[]): CompareF
     num(
       'hatch',
       'Hatch steps',
-      // The generation's default game's rule (src/data/hatchSteps.ts); none past Gen 4.
-      species.map(
-        (s) => hatchFacts(s, generation, defaultGameOfGeneration(generation)?.name).steps?.steps ?? null,
-      ),
+      species.map((s) => hatchSteps(s.hatch_counter)),
     )
     num(
       'friendship',

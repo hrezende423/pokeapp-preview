@@ -345,8 +345,8 @@ try {
   check('shape and body colour', gen4Facts.shape === 'Quadruped' && gen4Facts.colour === 'Green')
   check('catch rate with its percentage', /^45\s*~18\s*%$/.test(gen4Facts.catch), gen4Facts.catch)
   check(
-    'hatch time in cycles and HGSS steps, with Flame Body (src/data/hatchSteps.ts)',
-    /^20cycles5,355steps·2,805withFlameBody$/.test(gen4Facts.hatch.replace(/\s/g, '')),
+    'hatch time in cycles and steps',
+    /^20cycles~5,355steps$/.test(gen4Facts.hatch.replace(/\s/g, '')),
     gen4Facts.hatch,
   )
   check('base friendship', gen4Facts.friendship === '70', gen4Facts.friendship)

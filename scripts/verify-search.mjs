@@ -92,13 +92,6 @@ const CATEGORIES = [
   { key: 'items', label: 'Items', moduleId: 'itemdex' },
   { key: 'abilities', label: 'Abilities', moduleId: 'abilitydex' },
 ]
-/*
-  W2-1 added four more (berries, natures, egg groups, trainers), asserted in their
-  own section at the end. The leak proofs above it count the original four only:
-  `panel()` reports those four's groups and totals, `allGroups` every group.
-*/
-const ALL_CATEGORY_KEYS = [...CATEGORIES.map((c) => c.key), 'berries', 'natures', 'egg-groups', 'trainers', 'glossary']
-const ALL_CATEGORY_MODULES = [...CATEGORIES.map((c) => c.moduleId), 'berrydex', 'naturedex', 'breedingdex', 'trainerdex', 'glossary']
 
 /** Expected match count per category for a term under a selection. */
 function expectedCounts(term, sel) {
@@ -162,21 +155,9 @@ function walk(dir) {
 
 const srcFiles = walk('src')
 const read = (p) => readFileSync(p, 'utf8')
-const ENTRY_FNS = [
-  'speciesEntries',
-  'moveEntries',
-  'itemEntries',
-  'abilityEntries',
-  // W2-1
-  'berryEntries',
-  'natureEntries',
-  'eggGroupEntries',
-  'trainerSearchEntries',
-  // W4-4
-  'glossaryEntries',
-]
+const ENTRY_FNS = ['speciesEntries', 'moveEntries', 'itemEntries', 'abilityEntries']
 
-hr('STATIC — the nine lists have exactly one definition each')
+hr('STATIC — the four lists have exactly one definition each')
 for (const fn of ENTRY_FNS) {
   const defs = srcFiles.filter((f) => new RegExp(`export function ${fn}\\b`).test(read(f)))
   log(`  ${fn.padEnd(16)} defined in: ${defs.join(', ') || '(nowhere)'}`)
@@ -207,10 +188,6 @@ const FORBIDDEN = [
   'listMoves',
   'listItems',
   'listAbilities',
-  'listBerries',
-  'listNatures',
-  'listEggGroups',
-  'peekTrainers',
   'ExistsInGeneration',
   'isSpeciesInGeneration',
   'generation_id',
@@ -256,21 +233,20 @@ for (const [file, fn, localRule] of CONSUMERS) {
 // lands on the Pokedex, so the ids are cross-checked against the registry source.
 const registrySrc = read('src/modules/nav/registry.ts')
 const registryIds = [...registrySrc.matchAll(/\{\s*id:\s*'([a-z]+)'/g)].map((m) => m[1])
-const catKeys = [...searchCatsSrc.matchAll(/key:\s*'([a-z-]+)'/g)].map((m) => m[1])
+const catKeys = [...searchCatsSrc.matchAll(/key:\s*'([a-z]+)'/g)].map((m) => m[1])
 const catModules = [...searchCatsSrc.matchAll(/moduleId:\s*'([a-z]+)'/g)].map((m) => m[1])
 log('')
 log(`  registry ids     : ${registryIds.join(', ')}`)
 log(`  category keys    : ${catKeys.join(', ')}`)
 log(`  category targets : ${catModules.join(', ')}`)
-check('nine categories are declared (W4-4 adds the glossary)', catKeys.length === 9, `(${catKeys.length})`)
+check('four categories are declared', catKeys.length === 4, `(${catKeys.length})`)
 check(
-  'they are species, moves, items, abilities, berries, natures, egg groups, trainers',
-  JSON.stringify(catKeys) === JSON.stringify(ALL_CATEGORY_KEYS),
+  'the four categories are species, moves, items, abilities',
+  JSON.stringify(catKeys) === JSON.stringify(['species', 'moves', 'items', 'abilities']),
 )
 check(
-  'every category targets its registered dex',
-  JSON.stringify(catModules) === JSON.stringify(ALL_CATEGORY_MODULES) &&
-    catModules.every((m) => registryIds.includes(m)),
+  'every category targets a registered module',
+  catModules.length === 4 && catModules.every((m) => registryIds.includes(m)),
   catModules.filter((m) => !registryIds.includes(m)).join(',') || 'all registered',
 )
 
@@ -342,20 +318,7 @@ try {
     await page.fill('[data-testid="global-search"]', term)
     await page.waitForTimeout(160)
   }
-  const DEX4 = new Set(CATEGORIES.map((c) => c.key))
-  const panel = async () => {
-    const p = await rawPanel()
-    if (!p.present) return p
-    const groups = p.groups.filter((g) => DEX4.has(g.key))
-    return {
-      ...p,
-      allGroups: p.groups,
-      groups,
-      groupCount: groups.length,
-      total: groups.reduce((n, g) => n + g.total, 0),
-    }
-  }
-  const rawPanel = async () =>
+  const panel = async () =>
     page.evaluate(() => {
       const el = document.querySelector('[data-testid="global-search-results"]')
       if (!el) return { present: false }
@@ -375,8 +338,6 @@ try {
           hits: [...g.querySelectorAll('.gs-hit')].map((h) => ({
             id: Number(h.getAttribute('data-entry-id')),
             module: h.getAttribute('data-module'),
-            game: h.getAttribute('data-game'),
-            testId: h.getAttribute('data-testid'),
             name: h.querySelector('.gs-hit-name')?.textContent,
           })),
         })),
@@ -677,10 +638,15 @@ try {
   log(`  panel text: "${p.text}"`)
   check('the panel is still shown', p.present)
   check('no groups are rendered', p.groupCount === 0 && p.groups.length === 0)
-  check('a real message is shown, not a blank panel', (p.emptyText ?? '').length > 10, p.emptyText)
+  check('a real message is shown, not a blank panel', (p.emptyText ?? '').length > 20, p.emptyText)
   check('the message names the query', (p.emptyText ?? '').includes('zzzqq'))
-  // Less text (owner, 2026-12-19): one short line, "No match for “…”", no list of the categories.
-  check('the message is one short line', /^No match for “zzzqq”/.test(p.emptyText ?? '') && (p.emptyText ?? '').length < 40, p.emptyText)
+  check(
+    'the message names all four categories it searched',
+    /species/i.test(p.emptyText) &&
+      /move/i.test(p.emptyText) &&
+      /item/i.test(p.emptyText) &&
+      /abilit/i.test(p.emptyText),
+  )
   await page.screenshot({ path: `${SHOTS}/search-empty.png` })
   // Escape closes it, so an open panel cannot sit over the dex the user is reading.
   await page.keyboard.press('Escape')
@@ -836,69 +802,6 @@ try {
     `(${backOnList.rows})`,
   )
   await withControls(() => page.fill('[data-testid="species-search"]', ''))
-
-  // ================================================================ W2-1
-  hr('W2-1 — berries, natures, egg groups and trainers, scoped to the generation')
-  const groupOf = (p, key) => (p.allGroups ?? []).find((g) => g.key === key)
-  const waitTrainers = async () =>
-    page
-      .waitForSelector('[data-testid="gs-group-trainers"]', { timeout: 20000 })
-      .catch(() => null)
-
-  await selectGame('heartgold-soulsilver') // Gen 4
-  const W21 = [
-    { term: 'Oran', key: 'berries', module: 'berrydex', name: 'Oran Berry', id: 7 },
-    { term: 'Adamant', key: 'natures', module: 'naturedex', name: 'Adamant', id: 11 },
-    { term: 'Fairy', key: 'egg-groups', module: 'breedingdex', name: 'Fairy', id: 6 },
-  ]
-  for (const c of W21) {
-    await setTerm(c.term)
-    const p = await rawPanel().then((r) => ({ ...r, allGroups: r.groups }))
-    const g = groupOf(p, c.key)
-    const hit = g?.hits.find((h) => h.name === c.name)
-    check(`Gen 4: "${c.term}" returns ${c.name} under ${g?.head ?? c.key}`, hit?.id === c.id && hit?.module === c.module, JSON.stringify(g?.hits?.slice(0, 3)))
-  }
-  await setTerm('Cynthia')
-  await waitTrainers()
-  let tp = await rawPanel().then((r) => ({ ...r, allGroups: r.groups }))
-  let tg = groupOf(tp, 'trainers')
-  const cynthia = tg?.hits.find((h) => /Cynthia/.test(h.name) && h.game === 'platinum')
-  check('Gen 4: "Cynthia" returns a Platinum trainer', cynthia != null, JSON.stringify(tg?.hits))
-  check('  every trainer hit is a Gen 4 game', (tg?.hits ?? []).every((h) => ['diamond-pearl', 'platinum', 'heartgold-soulsilver'].includes(h.game)))
-  check('  the hit names its game as text, not a number', /Platinum/.test(tp.text))
-  await page.screenshot({ path: `${SHOTS}/search-w21-trainers.png` })
-  await page.click(`[data-testid="${cynthia?.testId}"]`)
-  await page.waitForSelector('[data-testid="trainerdex-game-platinum"]', { timeout: 30000 })
-  const activeGame = await page.$eval('[data-testid="trainerdex-game-platinum"]', (e) => e.dataset.active)
-  check('clicking it opens the Trainer Dex on Platinum', activeGame === 'true', String(activeGame))
-
-  await setTerm('Adamant')
-  await page.click('[data-testid="gs-hit-natures-11"]')
-  check('clicking a nature opens its Naturedex entry', (await page.waitForSelector('[data-testid="naturedex-likes"]', { timeout: 15000 }).catch(() => null)) != null)
-
-  await selectGame('red-blue') // Gen 1
-  for (const [term, key] of [['Oran', 'berries'], ['Adamant', 'natures'], ['Fairy', 'egg-groups']]) {
-    await setTerm(term)
-    const p = await rawPanel().then((r) => ({ ...r, allGroups: r.present ? r.groups : [] }))
-    check(`Gen 1: no ${key} group for "${term}" (none existed)`, groupOf(p, key) == null)
-  }
-  await setTerm('Brock')
-  await waitTrainers()
-  tp = await rawPanel().then((r) => ({ ...r, allGroups: r.groups }))
-  tg = groupOf(tp, 'trainers')
-  check('Gen 1: "Brock" returns Red/Blue and Yellow trainers only', (tg?.hits.length ?? 0) > 0 && tg.hits.every((h) => ['red-blue', 'yellow'].includes(h.game)), JSON.stringify(tg?.hits))
-
-  await selectGame('gold-silver') // Gen 2: berries exist, natures do not
-  await setTerm('Oran')
-  tp = await rawPanel().then((r) => ({ ...r, allGroups: r.present ? r.groups : [] }))
-  check('Gen 2: "Oran" returns Oran Berry', groupOf(tp, 'berries')?.hits.some((h) => h.id === 7) === true)
-
-  await selectGame('all')
-  await setTerm('Cynthia')
-  await page.waitForTimeout(400)
-  tp = await rawPanel().then((r) => ({ ...r, allGroups: r.present ? r.groups : [] }))
-  check('under All: no trainer group (trainers belong to one game)', groupOf(tp, 'trainers') == null)
-  await setTerm('')
 
   // ================================================================ errors
   hr('CONSOLE / PAGE / HTTP ERRORS')

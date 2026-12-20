@@ -4,11 +4,6 @@
     "example": true,
     "introduced": 4,
     "allGenerations": true,
-    "all": {
-      "name": "Fixture Ribbon",
-      "how": "Fixture."
-    },
-    "group": "memorial",
-    "source": "fixture"
+    "all": { "name": "Fixture Ribbon", "how": "Fixture." }
   }
 ]

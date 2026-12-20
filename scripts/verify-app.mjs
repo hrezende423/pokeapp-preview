@@ -689,15 +689,10 @@ try {
     await tab.goto(APP_URL, { waitUntil: 'load' })
     await tab.waitForSelector('[data-testid="gen-select"]', { state: 'attached', timeout: 60000 })
     v = await tab.$eval('[data-testid="gen-select"]', (el) => el.value)
-    /* U-1 (owner default 11b): the account menu's pick is for this visit; a new tab is a
-       new visit and opens on the base generation (Settings), Gen 4 until one is set. */
-    check('a new tab is a new visit: it opens on the base generation, not the visit’s pick', v === '4', v)
+    check('a new tab opens on the stored generation', v === 'all', v)
     await tab.close()
 
-    await genPage.evaluate(() => {
-      localStorage.setItem('pokeapp:base-generation', 'garbage')
-      sessionStorage.removeItem('pokeapp:generation')
-    })
+    await genPage.evaluate(() => localStorage.setItem('pokeapp:generation', 'garbage'))
     await reloadGen()
     v = await genValue()
     check('an unreadable stored value falls back to Gen 4', v === '4', v)

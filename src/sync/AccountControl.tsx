@@ -15,7 +15,6 @@ import {
   type SyncStatus,
 } from './teamSync'
 import './account.css'
-import { useNav } from '../modules/nav/navContext'
 
 const STATUS_TEXT: Record<SyncStatus, string> = {
   'signed-out': 'Not signed in',
@@ -43,7 +42,6 @@ export function AccountControl() {
   const open = openId === 'account'
   const signedIn = sync.status !== 'signed-out'
   const [editing, setEditing] = useState(false)
-  const { setModule } = useNav()
 
   return (
     <div className="app-controls account" data-open={open} ref={ref} data-testid="account">
@@ -129,21 +127,6 @@ export function AccountControl() {
         <div className="app-controls-field account-theme account-generation">
           <span className="app-controls-label">Generation</span>
           <VersionGroupSelector />
-        </div>
-
-        {/* Settings (U-1): the base generation and the other device preferences. */}
-        <div className="app-controls-field">
-          <button
-            type="button"
-            className="ghost-button"
-            data-testid="account-settings"
-            onClick={() => {
-              setModule('settings')
-              toggle('account')
-            }}
-          >
-            Settings
-          </button>
         </div>
 
         <SavedDocuments />

@@ -14,9 +14,7 @@ PokéAPI and Bulbapedia are co-primary, Serebii and Smogon are cross-check only)
   records sorted by id, keys sorted, LF (`.gitattributes` pins it). Committed;
   never hand-edited.
 
-Types today: `ribbons`, `glossary`, `milestones`. The glossary holds real records
-(W4-4, 2026-12-19): each needs a `category` (one of seven) and a `source`. The rest
-are still placeholders; every record there is
+Types today: `ribbons`, `glossary`, `milestones`. Every record so far is
 `"example": true`, a placeholder. Real records drop that flag.
 
 ## The per-generation rule

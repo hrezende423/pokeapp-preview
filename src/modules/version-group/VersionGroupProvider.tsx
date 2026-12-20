@@ -11,60 +11,28 @@ import { defaultGameOfGeneration } from './games'
 const DEFAULT_GENERATION = 4
 
 /**
- * Two stored values (U-1, owner default 11b, 2026-12-19):
- * - the BASE generation, a saved default set in Settings (localStorage), which
- *   every visit opens on;
- * - this VISIT's pick, from the account menu (sessionStorage): it survives a
- *   reload of the tab, not a new visit.
- * Before Settings existed the account menu's pick was stored in localStorage under
- * the visit key's name; a device that still has it adopts it as its base once.
+ * The selection persists across reloads and sessions, like the theme (theme.ts).
  * Stored as the select's own value: a generation number, or ALL_GENERATIONS.
  * Anything unreadable or out of range falls back to the default. Every access is
  * wrapped: storage can throw (Safari private mode, policy) and a preference is
  * not worth a blank app.
  */
-const VISIT_KEY = 'pokeapp:generation'
-const BASE_KEY = 'pokeapp:base-generation'
+const GENERATION_STORAGE_KEY = 'pokeapp:generation'
 
-type Stored = { ok: true; value: number | null } | { ok: false }
-
-function parse(raw: string | null, generations: number[]): Stored {
-  if (raw === ALL_GENERATIONS) return { ok: true, value: null }
-  const n = Number(raw)
-  return raw != null && generations.includes(n) ? { ok: true, value: n } : { ok: false }
-}
-
-function readBase(generations: number[]): number | null {
+function readStoredGeneration(generations: number[]): number | null {
   try {
-    const base = parse(localStorage.getItem(BASE_KEY), generations)
-    if (base.ok) return base.value
-    if (localStorage.getItem(BASE_KEY) == null) {
-      const legacy = parse(localStorage.getItem(VISIT_KEY), generations)
-      if (legacy.ok) {
-        localStorage.setItem(BASE_KEY, legacy.value == null ? ALL_GENERATIONS : String(legacy.value))
-        localStorage.removeItem(VISIT_KEY)
-        return legacy.value
-      }
-    }
+    const raw = localStorage.getItem(GENERATION_STORAGE_KEY)
+    if (raw === ALL_GENERATIONS) return null
+    const n = Number(raw)
+    return raw != null && generations.includes(n) ? n : DEFAULT_GENERATION
   } catch {
-    /* fall through to the default */
+    return DEFAULT_GENERATION
   }
-  return DEFAULT_GENERATION
 }
 
-function readVisit(generations: number[], base: number | null): number | null {
+function writeStoredGeneration(next: number | null): void {
   try {
-    const visit = parse(sessionStorage.getItem(VISIT_KEY), generations)
-    if (visit.ok) return visit.value
-  } catch {
-    /* fall through to the base */
-  }
-  return base
-}
-
-function write(storage: () => Storage, key: string, next: number | null): void {
-  try {
-    storage().setItem(key, next == null ? ALL_GENERATIONS : String(next))
+    localStorage.setItem(GENERATION_STORAGE_KEY, next == null ? ALL_GENERATIONS : String(next))
   } catch {
     /* the selection still works for this session */
   }
@@ -76,17 +44,13 @@ export function VersionGroupProvider({ children }: { children: ReactNode }) {
     () => GENERATION_RANGES.map((r) => r.generation).filter((g) => g <= LATEST_GENERATION),
     [],
   )
-  const [base, setBase] = useState<number | null>(() => readBase(generations))
-  const [selected, setSelected] = useState<number | null>(() => readVisit(generations, base))
+  const [selected, setSelected] = useState<number | null>(() =>
+    readStoredGeneration(generations),
+  )
 
   const setGeneration = useCallback((next: number | null) => {
     setSelected(next)
-    write(() => sessionStorage, VISIT_KEY, next)
-  }, [])
-
-  const setBaseGeneration = useCallback((next: number | null) => {
-    setBase(next)
-    write(() => localStorage, BASE_KEY, next)
+    writeStoredGeneration(next)
   }, [])
 
   const value = useMemo<VersionGroupState>(() => {
@@ -99,8 +63,6 @@ export function VersionGroupProvider({ children }: { children: ReactNode }) {
         generation: LATEST_GENERATION,
         versionGroup: null,
         setGeneration,
-        baseGeneration: base,
-        setBaseGeneration,
         generations,
         available,
       }
@@ -111,12 +73,10 @@ export function VersionGroupProvider({ children }: { children: ReactNode }) {
       generation: selected,
       versionGroup: defaultGameOfGeneration(selected),
       setGeneration,
-      baseGeneration: base,
-      setBaseGeneration,
       generations,
       available,
     }
-  }, [available, base, generations, selected, setBaseGeneration, setGeneration])
+  }, [available, generations, selected, setGeneration])
 
   return <VersionGroupContext.Provider value={value}>{children}</VersionGroupContext.Provider>
 }

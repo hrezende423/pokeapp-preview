@@ -20,7 +20,6 @@ import type { Ability, Berry, EggGroup, Item, Move, Nature, PokemonType } from '
 import { moveRangeLabel } from '../moveFacts'
 import { TRAINER_KIND_LABEL, type TrainerEntry, type TrainerKind } from '../trainerEntries'
 import { asStrings, type FilterSection, type SortField } from './dexQuery'
-import { GLOSSARY_CATEGORIES, type GlossaryTerm } from '../../../data/glossary'
 
 const titleCase = (value: string) =>
   value.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
@@ -666,37 +665,3 @@ export function trainerdexSections(entries: TrainerEntry[]): FilterSection<Train
   ]
 }
 
-
-// ------------------------------------------------------------------- glossary
-
-/** W4-4: the term's name (and its definition, so "steps" finds Egg cycle) and its category. */
-export function glossarySections(): FilterSection<GlossaryTerm>[] {
-  return [
-    {
-      id: 'name',
-      label: 'Name',
-      filters: [
-        {
-          kind: 'text',
-          key: 'name',
-          label: 'Search terms',
-          testId: 'glossary-search',
-          match: (t, term) => t.term.toLowerCase().includes(term) || t.definition.toLowerCase().includes(term),
-        },
-      ],
-    },
-    {
-      id: 'category',
-      label: 'Category',
-      filters: [
-        {
-          kind: 'select',
-          key: 'category',
-          label: 'Category',
-          options: GLOSSARY_CATEGORIES.map((c) => ({ value: c, label: c })),
-          match: (t, value) => t.category === value,
-        },
-      ],
-    },
-  ]
-}

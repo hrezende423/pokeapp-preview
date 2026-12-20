@@ -2005,11 +2005,8 @@
   position: absolute;
   z-index: 20;
   top: calc(100% + var(--space-gap-sm));
-  /* Right-aligned and at least 22rem (W2-1): the input is narrow, and a trainer
-     hit carries its game beside the name -- at the input's width the names were
-     cut to one letter. Never wider than the window less a gutter. */
+  left: 0;
   right: 0;
-  width: max(100%, min(22rem, calc(100vw - 2 * var(--space-gap-md))));
   max-height: 60svh;
   overflow-y: auto;
   padding: var(--space-gap-sm) var(--space-gap-md) var(--space-gap-md);
@@ -2067,28 +2064,6 @@
 .gs-hit:focus-visible {
   background: var(--accent-bg);
   border-color: var(--accent);
-}
-
-/* Narrow windows: the input sits mid-bar, so a wider right-aligned panel would run
-   off the left edge. Keep the input's width there and let a hit wrap instead. */
-@media (max-width: 600px) {
-  .global-search-panel {
-    left: 0;
-    width: auto;
-  }
-  .global-search-panel .gs-hit {
-    flex-wrap: wrap;
-  }
-  .global-search-panel .gs-hit-name {
-    white-space: normal;
-  }
-}
-
-/* A trainer hit's game: a game name is label text in the muted colour, never a badge. */
-.gs-hit-game {
-  flex: none;
-  color: var(--color-text-muted);
-  font-size: var(--font-style-caption-size);
 }
 
 .gs-hit-name {

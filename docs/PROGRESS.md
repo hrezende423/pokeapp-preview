@@ -27,17 +27,7 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-12 | Frontier: Import run (text/JSON run script -> tracker; docs/frontier-run-script.md) | `feature/run-import` | — | frontier-tracker 435/435; `check --since main` run | preview only |
 | 2026-12-15 | Frontier redesign: Facilities index + articles, Brains rail, Sets/Trainers and Hill/Tower as cards; facility images | `feature/frontier-redesign` | — | frontier-reference 254/254 | not merged |
 | 2026-12-17 | Frontier tracker: "Show artwork" box, a Team Library card above every species picker | `feature/tracker-artwork-cards` | — | frontier-tracker 469/469 | not merged |
-| 2026-12-19 | U-2: hatch steps per game (pret), Flame Body, Gen 2 Marill | `feature/hatch-steps` | — | `check --since main` pass: breeding 24/24, species-page, tools, pokedex, eggmoves, ux, infra, app | not merged |
-| 2026-12-19 | W2-1: universal search covers berries, natures, egg groups, trainers | `feature/universal-search` | — | `check --since main` pass: search (14 new checks), species-page, pokedex, dexes, dex-filters, movedex, collection, eggmoves, frontier-data, infra, app | not merged |
-| 2026-12-19 | U-1 Settings: base generation saved, account-menu switch per visit | `feature/settings` | — | settings 17/17; app, collection 74/74, team-builder, frontier-tracker 469/469 pass | preview only |
-| 2026-12-19 | W2-2 Offline: warm-up progress, Download now, Settings states, curated precache | `feature/offline` | — | offline all pass; settings 17/17; infra, app pass | preview only |
 | 2026-12-19 | Nuzlocke tracker slice 1: Emerald encounter board, species coverage, unlocks, curated areas | `feature/nuzlocke-encounters` | — | nuzlocke 36/36; curated verified | preview only |
-| 2026-12-19 | W4-4 Glossary: 42 sourced terms, a Poképedia dex, search group, species-label links | `feature/glossary` | — | glossary 18/18; curated, entities, search, dexes, ds, scroll-nav, species-page, store pass | preview only |
-| 2026-12-19 | W2-5 Breeding Planner tabs: compatibility, up to four egg moves, Ditto, rules, egg-group bridges | `feature/breeding-gaps` | — | breeding PASS (W2-5 §2, 18 checks); tools 358/358; less-text 58/58 | preview only |
-| 2026-12-19 | W4-1 Training: defeats and vitamins toward a target, per-generation caps, Save to the Collection | `feature/training` | — | training 27/27; tools, ds, less-text, store pass | preview only |
 - Nuzlocke slice 2 (run core: party/box, deaths with cause, revive ban, rules screen; floors per area, prev/next) — `feature/nuzlocke-run-core`, preview only
-| 2026-12-19 | W4-2 Ribbons: sourced Gen 3–4 ribbons, a Collection region, Ribbon Master per game | `feature/ribbons` | — | ribbons 15/15; curated (ribbon counts), collection, tools, less-text pass | preview only |
-| 2026-12-19 | W2-4 Progression Guide (Tools planners): per-game path from the Trainer Dex bundles, badge ticks | `feature/progression` | — | progression, tools, less-text, app, infra | preview only |
 - Nuzlocke slice 3 (Repel planner, Emerald rule verified against pokeemerald) — `feature/nuzlocke-repel`, preview only
 - Nuzlocke slice 4 (level cap + pre-battle prep + run dashboard with bosses, Soul Link partner log) — `feature/nuzlocke-heavy`, preview only
-| 2026-12-20 | W4-3 Achievements (Tools planners): Pokédex completion, trainer card, 21 curated achievements from saved data | `feature/achievements` | — | achievements, curated, tools, app, infra, less-text, pokedex, species-page, ux | preview only |

@@ -10,29 +10,6 @@ export const SUITES_BY_PATH = [
   ['src/modules/team-builder/', ['team-builder', 'team-transfer', 'legal-moveset', 'collection']],
   ['src/modules/collection/', ['collection', 'tools']],
   ['src/sync/', ['team-builder', 'collection', 'store']],
-  // U-1: the base generation and the per-visit pick live in the provider; Settings shows both.
-  ['src/modules/version-group/', ['app', 'settings']],
-  ['src/modules/settings/', ['settings']],
-  // W4-2: ribbons in the Collection entry form and list, and their curated data.
-  ['src/data/ribbons', ['ribbons']],
-  // W2-4: the Progression Guide reads the Trainer Dex bundles.
-  ['src/modules/tools/progression/', ['progression', 'achievements']],
-  // W4-3: Achievements read every saved document and the curated list.
-  ['src/modules/tools/achievements/', ['achievements']],
-  ['src/data/achievements', ['achievements']],
-  ['scripts/curated/achievements/', ['achievements']],
-  ['public/data/curated/achievements', ['achievements']],
-  ['public/data/trainers/', ['progression']],
-  ['src/modules/collection/', ['ribbons']],
-  ['scripts/curated/ribbons/', ['ribbons']],
-  ['public/data/curated/ribbons', ['ribbons']],
-  // W4-4: the Glossary dex, its data, its search group and the species labels that link to it.
-  ['src/data/glossary', ['glossary', 'search', 'entities']],
-  ['src/modules/dex/Glossary', ['glossary']],
-  ['src/modules/dex/glossary', ['glossary']],
-  ['scripts/curated/glossary/', ['glossary']],
-  ['public/data/curated/glossary', ['glossary']],
-  ['src/sync/AccountControl', ['settings']],
   // The generic document store, and the Team Builder document that now lives on it.
   ['src/store/', ['store', 'team-builder', 'collection', 'tools', 'team-transfer']],
   ['src/lib/entities/', ['entities']],
@@ -42,9 +19,6 @@ export const SUITES_BY_PATH = [
   ['src/modules/calculators/damage/', ['team-matchup']],
   ['src/modules/calculators/', ['damage-calc', 'tools', 'collection']],
   ['src/modules/tools/counters/', ['counters']],
-  // Egg cycles -> steps per game (U-2) and the Breeding Planner's mechanics.
-  ['src/data/hatchSteps', ['breeding', 'tools']],
-  ['src/modules/tools/breeding/', ['breeding']],
   ['src/modules/tools/', ['tools']],
   ['src/modules/battle/', ['team-matchup']],
   ['src/modules/team-matchup/', ['team-matchup', 'collection']],

@@ -33,12 +33,8 @@ import {
   moveExistsInGeneration,
   naturesExistInGeneration,
 } from '../../data'
-import type { Ability, Berry, EggGroup, Item, Move, Nature, Species, VersionGroup } from '../../data'
+import type { Ability, Berry, EggGroup, Item, Move, Nature, Species } from '../../data'
 import { moveForGeneration } from '../../data/moveEra'
-import { hasTrainerData, peekTrainers } from '../../data/trainers'
-import { gamesInGeneration } from '../version-group/games'
-import { trainerEntries, type TrainerEntry } from './trainerEntries'
-import { peekGlossary, termInGeneration, type GlossaryTerm } from '../../data/glossary'
 
 /**
  * Which era to scope to. `isAll` is not the same as "generation 4": it means the
@@ -114,16 +110,6 @@ export function natureEntries({ generation, isAll }: EntryScope): Nature[] {
 }
 
 /**
- * Glossary terms of the generation (W4-4): a term with no entry for it (Stat Exp
- * from Gen 3, Abilities before Gen 3) is not in the list. Empty until the curated
- * file has loaded (`loadGlossary`); callers that need it load it first.
- */
-export function glossaryEntries({ generation, isAll }: EntryScope): GlossaryTerm[] {
-  const all = peekGlossary() ?? []
-  return isAll ? all : all.filter((t) => termInGeneration(t, generation))
-}
-
-/**
  * Breeding arrived in Generation 2, and no egg group has been added or removed
  * inside Gen 1-4 -- so, like natures, this is one rule rather than a per-entry
  * test. Gen 1 has no egg groups at all.
@@ -140,30 +126,4 @@ export function eggGroupEntries({ generation, isAll }: EntryScope): EggGroup[] {
 export function berryEntries({ generation, isAll }: EntryScope): Berry[] {
   const all = listBerries()
   return isAll ? all : all.filter((b) => berryExistsInGeneration(b, generation))
-}
-
-/**
- * The games whose trainers a generation lists: the Trainer Dex's own game row
- * (`useTrainerdexGame`). None under "All": trainers belong to one game, and the
- * Trainer Dex asks for a generation there too.
- */
-export function trainerGamesInScope({ generation, isAll }: EntryScope): VersionGroup[] {
-  return isAll ? [] : gamesInGeneration(generation, hasTrainerData)
-}
-
-/**
- * Every trainer the Trainer Dex lists for the generation's games, as its own rows
- * (`trainerEntries`), from the partitions already in memory. The caller loads
- * them (`loadTrainers` per game of `trainerGamesInScope`); a game not loaded yet
- * contributes nothing until it is. Unused records are left out: the game never
- * fields them.
- */
-export function trainerSearchEntries(scope: EntryScope): { game: VersionGroup; entry: TrainerEntry }[] {
-  return trainerGamesInScope(scope).flatMap((game) => {
-    const partition = peekTrainers(game.name)
-    if (!partition) return []
-    return trainerEntries(partition)
-      .filter((entry) => entry.kind !== 'unused')
-      .map((entry) => ({ game, entry }))
-  })
 }

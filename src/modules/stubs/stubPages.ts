@@ -7,10 +7,20 @@
  * Removing an entry here is how a stub graduates: point the nav config at the
  * real component instead and delete the line.
  */
-/* Every stub has graduated; the list stays so a new placeholder is one line.
-   Training and Optimization graduated as the Training tool (W4-1, 2026-12-19),
-   which the owner then parked, unrouted, to rethink (2026-12-20). */
-export const STUB_PAGES: readonly { readonly id: never; readonly label: string }[] = []
+export const STUB_PAGES = [
+  /*
+    GRADUATED, so deliberately absent: new-team, new-build, my-teams (which was
+    "Team Library") and build-library are real Team Building screens now and are
+    registered in ../team-builder/pages.ts. Calculators graduated the same way --
+    it is a real screen now, registered in ../calculators/pages.ts. This is the
+    graduation the note above describes -- the entries left this list and the nav
+    resolves them from that registry instead. Battle Simulator graduated as Team
+    Matchup (../team-matchup/pages.ts). Compare Pokemon graduated as Tools #13
+    (../tools/pages.ts), keeping its id so the dropdown line is unchanged. The
+    Battle Frontier's Challenge Tracker graduated too (../battle-frontier/pages.ts).
+  */
+  { id: 'training-optimization', label: 'Training and Optimization' },
+] as const
 
 export type StubPageId = (typeof STUB_PAGES)[number]['id']
 

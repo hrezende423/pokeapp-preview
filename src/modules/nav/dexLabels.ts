@@ -12,5 +12,4 @@ export const DEX_LABELS = {
   movedex: 'Movedex',
   breedingdex: 'Breeding dex',
   trainerdex: 'Trainer Dex',
-  glossary: 'Glossary',
 } as const

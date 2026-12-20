@@ -314,11 +314,10 @@
     "doneWhen": "a search for a term from each of those categories returns it, scoped to the selected generation",
     "notDoing": "fuzzy/typo matching",
     "steps": [
-      "verify:search (section W2-1)"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "feature/universal-search: verify:search W2-1 section 14/14 (Gen 4 Oran/Adamant/Fairy/Cynthia, Gen 1 empties, Brock in RB/Y only, none under All); static: 8 lists each defined once in entrySources.ts; check --since main PASS. Not merged.",
-    "notes": "A trainer hit opens the Trainer Dex on its game, not the trainer: the nav holds no game (owner default 14). Diamond/Pearl's data labels Cynthia 'Elite Four Cynthia' (trainer data, not the search)."
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "W2-2",
@@ -328,21 +327,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Offline: every partition usable before first view",
-    "doneWhen": [
-      "Curated data is precached",
-      "Settings shows the offline state: ready, downloading with a counter, data saver with Download now, not installed",
-      "Every dex kind and Gen 1 / 4 / 9 learnsets open offline"
-    ],
-    "notDoing": [
-      "Precaching sprites",
-      "Background sync"
-    ],
+    "doneWhen": "airplane mode after install opens any dex entry",
+    "notDoing": "precaching 648 MB of sprites",
     "steps": [
-      "npm run check -- --since <base> on feature/offline",
-      "suites: offline all pass; settings 17/17; infra, app pass"
+      "verify:offline"
     ],
-    "passes": true,
-    "evidence": "verify-offline: curated/*.json precached; Settings reads Ready offline after the warm-up; offline: item, ability, nature, berry, egg group entries, Pikachu Gen 1 and Gen 9 learnsets, curated glossary data; data saver skips, Settings shows Gen 1–4 ready · Gen 5–9 not stored, Download now shows a counter and ends Ready offline"
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "W2-3",
@@ -358,9 +349,7 @@
       "TODO: acceptance checks are written when the slice is specced"
     ],
     "passes": false,
-    "evidence": null,
-    "status": "dropped",
-    "notes": "Dropped by the owner, 2026-12-19 (docs/briefs/waves-2-4-v1.md): no Journal code, stub or nav entry."
+    "evidence": null
   },
   {
     "id": "W2-4",
@@ -370,26 +359,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Progression Guide: per-game milestone path, level checkpoints, cross-links",
-    "doneWhen": [
-      "every Gen 1-4 game has one ordered path: 8 badges (16 in GSC/HGSS), the Elite Four, the Champion",
-      "GSC/HGSS end at Red",
-      "each milestone cross-references its trainer, ace (level check) and location",
-      "only badges tick",
-      "milestones up to the last ticked badge read as done",
-      "ticks persist in their own synced document",
-      "390 px: no sideways scroll"
-    ],
-    "notDoing": [
-      "a Playthrough top tab (placed in Tools: phone bar holds four tabs, phone layout parked)",
-      "post-game areas",
-      "ticking non-badge milestones"
-    ],
+    "doneWhen": "each Gen 1-4 game has a complete ordered path with at least 1 cross-reference per milestone",
+    "notDoing": null,
     "steps": [
-      "npm run check -- --since <base> on feature/progression",
-      "suites: progression, tools, less-text, app, infra"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "npm run check -- --since feature/ribbons: 8/8 PASS (progression 26/26, tools 360/360); screenshots at 1440 light and 390 dark"
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "W2-5",
@@ -399,21 +375,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Breeding gaps: compatibility checker, Ditto reference, egg move planner, per-game ruleset, egg group graph, Sketch planner (last)",
-    "doneWhen": [
-      "The Breeding Planner has Compatibility, Egg moves (up to 4) and Rules tabs inside its game row (the owner removed Ditto and Egg groups, 2026-12-20)",
-      "Answers come from the generation's species, the game's learnsets and encounters, and cited rules"
-    ],
-    "notDoing": [
-      "Sketch",
-      "IV inheritance odds",
-      "A drawn egg-group graph"
-    ],
+    "doneWhen": "pick two species, get compatible/not with the reason, per game",
+    "notDoing": null,
     "steps": [
-      "npm run check -- --since <base> on feature/breeding-gaps",
-      "suites: breeding PASS (W2-5 §2, 18 checks); tools 358/358; less-text 58/58"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "verify-breeding §2: compatibility (shared group, genderless, Undiscovered, Ditto, same-gender), the Egg at its lowest stage, incense babies, rule rows from the pret table; verify-tools: up to four egg moves, Compatibility Charmander + Squirtle in Platinum, Magnemite + Ditto instead, the game's rules column marked, exactly three tabs, 390 px"
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "W3-1",
@@ -422,7 +390,7 @@
     "journey": 4,
     "priority": "Must",
     "category": "functional",
-    "description": "Nuzlocke Tracker: playthroughs, rulesets and presets, encounter log, clauses, Soul Link, deaths and box, dashboard, compare",
+    "description": "Nuzlocke Tracker: playthroughs, rulesets and presets, encounter log, clauses, Soul Link, deaths via Journal, dashboard, compare",
     "doneWhen": "a full Emerald run can be logged end to end offline on a phone",
     "notDoing": "randomizer, stream overlay",
     "steps": [
@@ -481,24 +449,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Training: Stat Exp reference, defeat counter with caps and multipliers, commit gains to a Collection entry, route finder, friendship tips",
-    "doneWhen": [
-      "Training replaces the Training and Optimization stub",
-      "A Collection Pokémon trains toward a target under the generation's caps and multipliers",
-      "The session is its own saved document and Save writes the entry's effort"
-    ],
-    "notDoing": [
-      "A route finder",
-      "Friendship tips",
-      "Exp. Share",
-      "Rare Candy"
-    ],
+    "doneWhen": "train a Collection Pokémon from 0 to a target spread and the Collection entry updates",
+    "notDoing": "Rare Candy counting",
     "steps": [
-      "npm run check -- --since <base> on feature/training",
-      "suites: training 27/27; tools, ds, less-text, store pass",
-      "PARKED by the owner 2026-12-20 (rethink later): page unrouted, verify:training unlisted"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
     "passes": false,
-    "evidence": "verify-training 27/27: Stat Exp from base stats (Gen 2 Special = base Sp. Atk), EV yields, Pokérus and Macho Brace ×2, Power items +4 before doubling, caps 65,535 / 252 / 510, vitamins 2,560 under 25,600 and 10 up to 100; the old stub line opens Training; defeats, Undo and a vitamin add up on screen; the session survives a reload; Save writes the entry's effort and clears the session; 390 px"
+    "evidence": null
   },
   {
     "id": "W4-2",
@@ -508,21 +465,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Ribbons: curated Gen 3-4 ribbon data, eligibility per Pokémon, Ribbon Master progress",
-    "doneWhen": [
-      "A Collection entry has a Ribbons region",
-      "Ribbon Master counts what its game can award",
-      "Ribbons are ticked by hand and saved in the entry"
-    ],
-    "notDoing": [
-      "Automatic ribbon detection",
-      "Gen 5+ ribbons"
-    ],
+    "doneWhen": "each Collection entry shows earned vs obtainable ribbons for its game",
+    "notDoing": null,
     "steps": [
-      "npm run check -- --since <base> on feature/ribbons",
-      "suites: ribbons 15/15; curated (ribbon counts), collection, tools, less-text pass"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "verify-ribbons 15/15: the Ribbons region after Record; Ribbon Master per game (Emerald 25, FRLG 1, Platinum 39, HGSS 15); ticks saved into ribbons[] and shown as earned / total in the list; event ribbons listed, not counted; no game set: one line; Gen 2: no region or column; 390 px. verify-curated: per-game counts from the data"
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "W4-3",
@@ -532,26 +481,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Achievements: Pokédex completion, Trainer-Card stats, curated list, badge/milestone checklist, dashboard",
-    "doneWhen": [
-      "every achievement is computed from saved data",
-      "nothing ticked here (badges come from the Progression Guide)",
-      "Pokédex completion (National range and the default game's regional dex), a trainer card, 21 curated achievements with a rule and a source",
-      "follows the selected generation",
-      "fields a generation lacks are hidden (Shiny/Pokérus before Gen 2, ribbons/EVs before Gen 3, Frontier outside Gen 3)",
-      "empty state",
-      "390 px no sideways scroll"
-    ],
-    "notDoing": [
-      "manual ticking beyond badges",
-      "anything needing the Journal",
-      "Gen 4 Frontier streaks (their logs differ)"
-    ],
+    "doneWhen": "every achievement is computed from data the app already holds (no manual ticking except badges)",
+    "notDoing": null,
     "steps": [
-      "npm run check -- --since <base> on feature/achievements",
-      "suites: achievements, curated, tools, app, infra, less-text, pokedex, species-page, ux"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "npm run check -- --since feature/progression: 12/12 PASS (achievements 20/20); screenshots at 1440 light/dark and 390 dark"
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "W4-4",
@@ -561,21 +497,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Glossary: curated terms by category, search, linked from where terms appear",
-    "doneWhen": [
-      "A Poképedia Glossary dex with about 40 sourced terms in seven categories",
-      "It follows the generation selector",
-      "The global search and the species Info labels reach its terms"
-    ],
-    "notDoing": [
-      "Terms beyond the 42 of V1",
-      "Editing terms in the app"
-    ],
+    "doneWhen": "at least 1 term per category, searchable, with Gen 1-4 differences where they exist",
+    "notDoing": "inline tooltips",
     "steps": [
-      "npm run check -- --since <base> on feature/glossary",
-      "suites: glossary 18/18; curated, entities, search, dexes, ds, scroll-nav, species-page, store pass"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "verify-glossary 18/18: a Poképedia dex after the Trainer Dex, 7 categories; follows the generation (Stat Exp Gen 1–2 only, EVs/natures/abilities from Gen 3); entry: definition, per-generation rows merged, current generation marked, source behind an ⓘ, see-also links; global search group opens the term; the five species Info labels open their terms; 390 px"
+    "passes": false,
+    "evidence": null
   },
   {
     "id": "U-1",
@@ -585,21 +513,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Settings: persisted base generation and a Settings screen (the account menu stays the quick switch)",
-    "doneWhen": [
-      "Settings opens from the account menu with base generation, theme, offline and account rows",
-      "The base generation is a saved default every visit opens on",
-      "The account menu switch changes this visit only, and Settings offers Reset"
-    ],
-    "notDoing": [
-      "Account settings beyond read-only status",
-      "Syncing settings across devices"
-    ],
+    "doneWhen": null,
+    "notDoing": null,
     "steps": [
-      "npm run check -- --since <base> on feature/settings",
-      "suites: settings 17/17; app, collection 74/74, team-builder, frontier-tracker 469/469 pass"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "verify-settings 17/17: opens from the account menu; base saved, a new visit opens on it, an old stored pick adopted once; menu switch is per visit with Reset; theme, offline and account rows; 390 px",
+    "passes": false,
+    "evidence": null,
     "notes": "Committed on the page (Journey 2) but in no wave, and with no Done when."
   },
   {
@@ -610,15 +530,13 @@
     "priority": "Must",
     "category": "functional",
     "description": "Hatch steps are generation-aware (currently a flat 255 per cycle)",
-    "doneWhen": "the egg-cycle -> steps conversion is correct for each Gen 2-4 game (Gen 1 has no eggs), from the disassemblies, used by the Breeding chain and wherever hatch steps are shown; asserted per game",
-    "notDoing": "modifiers beyond Flame Body / Magma Armor (the only one the disassemblies show); Gen 5+ steps",
+    "doneWhen": null,
+    "notDoing": null,
     "steps": [
-      "verify:breeding",
-      "verify:species-page",
-      "verify:tools"
+      "TODO: acceptance checks are written when the slice is specced"
     ],
-    "passes": true,
-    "evidence": "feature/hatch-steps: verify:breeding 24/24 (every Gen 2-4 game literal); species-page and tools assert the screens; check --since main PASS. Not merged.",
-    "notes": "Sources in src/data/hatchSteps.ts. Gen 4's 230-step calendar dates are recorded, not shown."
+    "passes": false,
+    "evidence": null,
+    "notes": "Committed on the page (Journey 3) but in no wave, and with no Done when."
   }
 ]

@@ -27,7 +27,6 @@ const SAMPLES = [
   [{ kind: 'trainer', game: 'platinum', id: 'TRAINER_CHAMPION_CYNTHIA' }, 'trainer:platinum/TRAINER_CHAMPION_CYNTHIA'],
   [{ kind: 'route', id: 7 }, 'route:7'],
   [{ kind: 'game', id: 'heartgold-soulsilver' }, 'game:heartgold-soulsilver'],
-  [{ kind: 'glossary', id: 'egg-cycle' }, 'glossary:egg-cycle'],
   [{ kind: 'playthrough', id: 'p1' }, 'playthrough:p1'],
 ]
 
@@ -75,8 +74,6 @@ hr('2. MALFORMED REFS ARE REJECTED')
     'game:-platinum',
     'playthrough:',
     'playthrough:a:b',
-    'glossary:Egg-Cycle',
-    'glossary:egg_cycle',
   ]
   for (const t of badText) check(`parseRef(${JSON.stringify(t)}) is null`, E.parseRef(t) === null)
   check('parseRef(non-string) is null', E.parseRef(25) === null && E.parseRef(null) === null)
@@ -168,7 +165,6 @@ hr('3. RESOLVE AND LABEL: HIT AND MISS')
     [{ kind: 'trainer', game: 'platinum', id: 'TRAINER_X' }, 'Trainer TRAINER_X (platinum)'],
     [{ kind: 'route', id: 8 }, 'Location #8'],
     [{ kind: 'game', id: 'emerald' }, 'Game emerald'],
-    [{ kind: 'glossary', id: 'egg-cycle' }, 'Glossary term egg-cycle'],
     [{ kind: 'playthrough', id: 'p1' }, 'Playthrough p1'],
   ]
   for (const [ref, text, g] of misses) {
@@ -187,7 +183,6 @@ hr('4. DEEP LINKS (the NavLocation the nav applies)')
     ['trainer:platinum/TRAINER_CHAMPION_CYNTHIA', { page: 'trainerdex', entry: null }],
     ['route:7', null],
     ['game:heartgold-soulsilver', null],
-    ['glossary:egg-cycle', { page: 'glossary', entry: null }],
     ['playthrough:p1', null],
   ]
   check('every kind has an expected deep link', same(expected.map(([t]) => E.parseRef(t).kind), [...E.ENTITY_KINDS]))
