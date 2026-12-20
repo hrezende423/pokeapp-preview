@@ -246,3 +246,10 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Rules: one table across the four Gen 2–4 rule columns, the game's column in the default ink (default 19). Steps and Flame Body read `src/data/hatchSteps.ts`; Everstone, Volt Tackle, incense, Gen 2 shiny-parent odds and the Masuda method from Bulbapedia "Pokémon breeding".
 - Egg groups: a bridge table (default 21), not a graph.
 - Fixed in passing on `feature/less-text`: `.tools-blurb` was removed with the index blurbs but ten screens still use it for muted text; restored and merged up the stack.
+
+## W4-1 Training (2026-12-19, `feature/training`, stacked on `feature/breeding-gaps`)
+
+- Replaces the "Training and Optimization" stub, keeping its id `training-optimization` so the Tools dropdown line stays put; the line now reads "Training". `STUB_PAGES` is now empty (typed so a new stub is still one line).
+- Maths (`trainingMath.ts`, Bulbapedia "Effort values", "Vitamin"): Gen 1–2 Stat Exp from base stats (Gen 2 Special from base Sp. Atk), Pokérus ×2, 65,535 a stat; Gen 3–4 EV yield, Power items +4 before doubling (Gen 4), Macho Brace ×2 (Gen 3+), Pokérus ×2, 252 a stat (the app's Collection cap; the games' 255 is shown behind the ⓘ) and 510 in all, extra effort lost stat by stat. Vitamins: +2,560 while under 25,600 (Gen 1–2), +10 up to 100 (Gen 3–4). Exp. Share is left out (default 26).
+- The session is its own document `training` (versioned, `sync: true`, registered eagerly by tools/pages.ts): per Collection entry, targets, the held item, Pokérus and the event log. "Now" is a replay of the log on the entry's stored effort; Save writes it into the entry and clears the log (default 27).
+- Default target is 0 in every stat: the tool does not guess a spread.
