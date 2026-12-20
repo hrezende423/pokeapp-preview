@@ -1,23 +1,1207 @@
 {
   "records": [
     {
-      "allGenerations": true,
-      "definition": "PLACEHOLDER: not real data.",
-      "example": true,
-      "id": "example-term",
-      "term": "Example term"
+      "category": "Game terms",
+      "definition": "A passive trait each Pokémon has, such as Levitate or Intimidate. A species has one or two possible abilities.",
+      "generations": {
+        "3": {},
+        "4": {},
+        "5": {
+          "note": "Hidden abilities join: a third, rarer ability."
+        },
+        "6": {
+          "note": "A species may also have a hidden ability."
+        },
+        "7": {
+          "note": "A species may also have a hidden ability."
+        },
+        "8": {
+          "note": "A species may also have a hidden ability."
+        },
+        "9": {
+          "note": "A species may also have a hidden ability."
+        }
+      },
+      "id": "ability",
+      "related": [
+        "personality-value"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Ability",
+      "term": "Ability"
     },
     {
-      "definition": "PLACEHOLDER: not real data.",
-      "example": true,
+      "category": "Battle mechanics",
+      "definition": "A move hits with its accuracy, scaled by the user's accuracy stage against the target's evasion stage.",
       "generations": {
         "1": {
-          "note": "PLACEHOLDER: where the meaning differs in this generation."
+          "note": "Even a 100% move misses 1 time in 256."
         },
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "accuracy",
+      "related": [
+        "stat-stages"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Accuracy",
+      "term": "Accuracy and evasion"
+    },
+    {
+      "category": "Breeding",
+      "definition": "The first stage added before an older species, such as Pichu before Pikachu. Babies are in the Undiscovered group: they hatch from Eggs but never breed.",
+      "generations": {
+        "2": {},
+        "3": {
+          "note": "Azurill and Wynaut hatch only when a parent holds Sea Incense or Lax Incense."
+        },
+        "4": {
+          "note": "More babies hatch only when a parent holds the matching incense."
+        },
+        "5": {
+          "note": "More babies hatch only when a parent holds the matching incense."
+        },
+        "6": {
+          "note": "More babies hatch only when a parent holds the matching incense."
+        },
+        "7": {
+          "note": "More babies hatch only when a parent holds the matching incense."
+        },
+        "8": {
+          "note": "More babies hatch only when a parent holds the matching incense."
+        },
+        "9": {}
+      },
+      "id": "baby-pokemon",
+      "related": [
+        "egg-group"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Baby_Pok%C3%A9mon",
+      "term": "Baby Pokémon"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "A species' fixed value for each stat. With the level, IVs, EVs and nature they give a Pokémon's actual stats.",
+      "generations": {
+        "1": {
+          "note": "One Special stat, for both attacking and defending."
+        },
+        "2": {
+          "note": "Special splits into Sp. Atk and Sp. Def."
+        },
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "base-stats",
+      "related": [
+        "dvs-and-ivs",
+        "effort-values",
+        "nature"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Base_stats",
+      "term": "Base stats"
+    },
+    {
+      "category": "Items",
+      "definition": "A fruit a Pokémon can hold and eat by itself in battle, to heal or cure a condition.",
+      "generations": {
+        "2": {
+          "note": "Named by effect (Berry, PSNCureBerry, MiracleBerry…)."
+        },
+        "3": {
+          "note": "Named Berries (Oran, Sitrus…), also used for Pokéblocks."
+        },
+        "4": {
+          "note": "Named Berries, also used for Poffins."
+        },
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "berry",
+      "related": [
+        "held-item"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Berry",
+      "term": "Berry"
+    },
+    {
+      "category": "Status conditions",
+      "definition": "The Pokémon loses HP at the end of each turn, and its physical attacks do half damage. Fire types cannot be burned.",
+      "generations": {
+        "1": {
+          "note": "1/16 of its maximum HP each turn."
+        },
+        "2": {
+          "note": "1/8 of its maximum HP each turn."
+        },
+        "3": {
+          "note": "1/8 of its maximum HP each turn."
+        },
+        "4": {
+          "note": "1/8 of its maximum HP each turn."
+        },
+        "5": {
+          "note": "1/8 of its maximum HP each turn."
+        },
+        "6": {
+          "note": "1/8 of its maximum HP each turn."
+        },
+        "7": {
+          "note": "1/16 of its maximum HP each turn."
+        },
+        "8": {
+          "note": "1/16 of its maximum HP each turn."
+        },
+        "9": {
+          "note": "1/16 of its maximum HP each turn."
+        }
+      },
+      "id": "burn",
+      "related": [
+        "poison"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Burn_(status_condition)",
+      "term": "Burn"
+    },
+    {
+      "category": "Status conditions",
+      "definition": "For a few turns the Pokémon may hit itself instead of using its move. It wears off on its own or when the Pokémon switches out.",
+      "generations": {
+        "1": {
+          "note": "A 50% chance to hit itself."
+        },
+        "2": {
+          "note": "A 50% chance to hit itself."
+        },
+        "3": {
+          "note": "A 50% chance to hit itself."
+        },
+        "4": {
+          "note": "A 50% chance to hit itself."
+        },
+        "5": {
+          "note": "A 50% chance to hit itself."
+        },
+        "6": {
+          "note": "A 50% chance to hit itself."
+        },
+        "7": {
+          "note": "A 33% chance to hit itself."
+        },
+        "8": {
+          "note": "A 33% chance to hit itself."
+        },
+        "9": {
+          "note": "A 33% chance to hit itself."
+        }
+      },
+      "id": "confusion",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Confusion_(status_condition)",
+      "term": "Confusion"
+    },
+    {
+      "category": "Battle mechanics",
+      "definition": "A hit that does extra damage and ignores some stat changes. Its chance and its bonus changed over the generations.",
+      "generations": {
+        "1": {
+          "note": "The chance comes from the user's base Speed. The damage roughly doubles (the level counts twice), and every stat stage is ignored."
+        },
+        "2": {
+          "note": "2× damage; base chance 17/256."
+        },
+        "3": {
+          "note": "2× damage; base chance 1/16."
+        },
+        "4": {
+          "note": "2× damage; base chance 1/16."
+        },
+        "5": {
+          "note": "2× damage; base chance 1/16."
+        },
+        "6": {
+          "note": "1.5× damage; base chance 1/16."
+        },
+        "7": {
+          "note": "1.5× damage; base chance 1/24."
+        },
+        "8": {
+          "note": "1.5× damage; base chance 1/24."
+        },
+        "9": {
+          "note": "1.5× damage; base chance 1/24."
+        }
+      },
+      "id": "critical-hit",
+      "related": [
+        "stat-stages"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Critical_hit",
+      "term": "Critical hit"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "Each Pokémon's own per-stat potential, fixed when it is caught or hatched.",
+      "generations": {
+        "1": {
+          "note": "DVs, 0–15, for Attack, Defense, Speed and Special; the HP DV is built from the other four."
+        },
+        "2": {
+          "note": "DVs, 0–15, as in Gen 1; they also decide gender, shininess and Hidden Power."
+        },
+        "3": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        },
+        "4": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        },
+        "5": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        },
+        "6": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        },
+        "7": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        },
+        "8": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        },
+        "9": {
+          "note": "IVs, 0–31, one for each of the six stats."
+        }
+      },
+      "id": "dvs-and-ivs",
+      "related": [
+        "hidden-power",
+        "shiny",
+        "base-stats"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Individual_values",
+      "term": "DVs and IVs"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "From Gen 3, the training value: each Pokémon defeated gives its EV yield. Every 4 EVs is one stat point at level 100; 510 in all.",
+      "generations": {
+        "3": {
+          "note": "Up to 255 in one stat."
+        },
+        "4": {
+          "note": "Up to 255 in one stat."
+        },
+        "5": {
+          "note": "Up to 255 in one stat."
+        },
+        "6": {
+          "note": "Up to 252 in one stat."
+        },
+        "7": {
+          "note": "Up to 252 in one stat."
+        },
+        "8": {
+          "note": "Up to 252 in one stat."
+        },
+        "9": {
+          "note": "Up to 252 in one stat."
+        }
+      },
+      "id": "effort-values",
+      "related": [
+        "ev-yield",
+        "stat-exp",
+        "vitamin",
+        "pokerus"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Effort_values",
+      "term": "Effort values (EVs)"
+    },
+    {
+      "category": "Breeding",
+      "definition": "The unit an Egg's hatch time is counted in, fixed by its species. The game counts your steps and, at the end of each cycle, takes one off every Egg in the party.",
+      "generations": {
+        "2": {
+          "note": "256 steps per cycle; the step counter is never reset, so the first cycle can be shorter."
+        },
+        "3": {
+          "note": "256 steps per cycle, and one more cycle after the count reaches 0. In Emerald, Flame Body or Magma Armor in the party takes two cycles at a time."
+        },
+        "4": {
+          "note": "255 steps per cycle; Flame Body or Magma Armor in the party takes two at a time."
+        },
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "egg-cycle",
+      "related": [
+        "egg-group",
+        "egg-move"
+      ],
+      "source": "pret disassemblies: pokecrystal (CountStep, DoEggStep), pokeemerald src/daycare.c, pokeplatinum src/overlay005/daycare.c, pokeheartgold src/get_egg.c; https://bulbapedia.bulbagarden.net/wiki/Egg_cycle",
+      "term": "Egg cycle"
+    },
+    {
+      "category": "Breeding",
+      "definition": "Two Pokémon of opposite gender can breed when they share an egg group. Ditto breeds with anything outside the Undiscovered group, which never breeds.",
+      "generations": {
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "egg-group",
+      "related": [
+        "egg-cycle",
+        "egg-move",
+        "baby-pokemon",
+        "gender"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Egg_Group",
+      "term": "Egg group"
+    },
+    {
+      "category": "Breeding",
+      "definition": "A move a species learns only from a parent that knows it when the Egg is made.",
+      "generations": {
+        "2": {
+          "note": "Only the father passes it; Ditto passes none."
+        },
+        "3": {
+          "note": "Only the father passes it; Ditto passes none."
+        },
+        "4": {
+          "note": "Only the father passes it; Ditto passes none."
+        },
+        "5": {
+          "note": "Only the father passes it; Ditto passes none."
+        },
+        "6": {
+          "note": "Either parent passes it."
+        },
+        "7": {
+          "note": "Either parent passes it."
+        },
+        "8": {
+          "note": "Either parent passes it."
+        },
+        "9": {
+          "note": "Either parent passes it."
+        }
+      },
+      "id": "egg-move",
+      "related": [
+        "egg-group"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Egg_move",
+      "term": "Egg move"
+    },
+    {
+      "category": "Battle mechanics",
+      "definition": "Traps laid on the opponent's side that hurt or affect each Pokémon as it switches in.",
+      "generations": {
+        "2": {
+          "note": "Spikes only, one layer."
+        },
+        "3": {
+          "note": "Spikes, up to three layers."
+        },
+        "4": {
+          "note": "Stealth Rock and Toxic Spikes join Spikes."
+        },
+        "5": {
+          "note": "Spikes, Stealth Rock and Toxic Spikes."
+        },
+        "6": {
+          "note": "Sticky Web joins."
+        },
+        "7": {
+          "note": "Spikes, Stealth Rock, Toxic Spikes and Sticky Web."
+        },
+        "8": {
+          "note": "Spikes, Stealth Rock, Toxic Spikes and Sticky Web."
+        },
+        "9": {
+          "note": "Spikes, Stealth Rock, Toxic Spikes and Sticky Web."
+        }
+      },
+      "id": "entry-hazards",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Entry_hazard",
+      "term": "Entry hazards"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "The effort values a species gives when it is defeated: 1 to 3 points in one or more stats.",
+      "generations": {
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "ev-yield",
+      "related": [
+        "effort-values"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_effort_value_yield",
+      "term": "EV yield"
+    },
+    {
+      "allGenerations": true,
+      "category": "Items",
+      "definition": "A stone that makes certain species evolve at once when used on them.",
+      "id": "evolution-stone",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Evolution_stone",
+      "term": "Evolution stone"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "The experience a Pokémon gives when it is defeated, from its species' base experience and its level.",
+      "generations": {
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {
+          "note": "Scaled by the two Pokémon's levels: a lower-level winner gets more."
+        },
+        "6": {
+          "note": "No level scaling."
+        },
+        "7": {
+          "note": "Scaled by the two Pokémon's levels again."
+        },
+        "8": {
+          "note": "Scaled by the two Pokémon's levels."
+        },
+        "9": {
+          "note": "Scaled by the two Pokémon's levels."
+        }
+      },
+      "id": "experience-yield",
+      "related": [
+        "growth-rate"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+      "term": "Experience yield"
+    },
+    {
+      "category": "Status conditions",
+      "definition": "The Pokémon cannot move until it thaws. Being hit by a Fire move thaws it. Ice types cannot be frozen.",
+      "generations": {
+        "1": {
+          "note": "It never thaws on its own."
+        },
+        "2": {
+          "note": "About a 10% chance (25 in 256) to thaw each turn."
+        },
+        "3": {
+          "note": "A 20% chance to thaw each turn."
+        },
+        "4": {
+          "note": "A 20% chance to thaw each turn."
+        },
+        "5": {
+          "note": "A 20% chance to thaw each turn."
+        },
+        "6": {
+          "note": "A 20% chance to thaw each turn."
+        },
+        "7": {
+          "note": "A 20% chance to thaw each turn."
+        },
+        "8": {
+          "note": "A 20% chance to thaw each turn."
+        },
+        "9": {
+          "note": "A 20% chance to thaw each turn."
+        }
+      },
+      "id": "freeze",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Freeze_(status_condition)",
+      "term": "Freeze"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "How attached a Pokémon is to its trainer, from 0 to 255. Some species evolve by it, and Return and Frustration take their power from it.",
+      "generations": {
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "friendship",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Friendship",
+      "term": "Friendship"
+    },
+    {
+      "category": "Game terms",
+      "definition": "Male, female or genderless. Each species has its own ratio, and breeding needs one of each (or Ditto).",
+      "generations": {
+        "2": {
+          "note": "Decided by the Attack DV."
+        },
+        "3": {
+          "note": "Decided by the personality value."
+        },
+        "4": {
+          "note": "Decided by the personality value."
+        },
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "gender",
+      "related": [
+        "egg-group",
+        "dvs-and-ivs",
+        "personality-value"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Gender",
+      "term": "Gender"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "How much experience a species needs to level up: each group has its own total for level 100.",
+      "generations": {
+        "1": {
+          "note": "Four groups: Fast, Medium Fast, Medium Slow and Slow."
+        },
+        "2": {
+          "note": "Four groups: Fast, Medium Fast, Medium Slow and Slow."
+        },
+        "3": {
+          "note": "Erratic and Fluctuating join: six groups."
+        },
+        "4": {
+          "note": "Six groups."
+        },
+        "5": {
+          "note": "Six groups."
+        },
+        "6": {
+          "note": "Six groups."
+        },
+        "7": {
+          "note": "Six groups."
+        },
+        "8": {
+          "note": "Six groups."
+        },
+        "9": {
+          "note": "Six groups."
+        }
+      },
+      "id": "growth-rate",
+      "related": [
+        "experience-yield"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+      "term": "Growth rate"
+    },
+    {
+      "category": "Items",
+      "definition": "An item a Pokémon carries into battle, where it can act on its own: a Berry, a type booster, Leftovers.",
+      "generations": {
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "held-item",
+      "related": [
+        "berry"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Held_item",
+      "term": "Held item"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "A move whose type, and in early games its power, comes from the user's DVs or IVs.",
+      "generations": {
+        "2": {
+          "note": "Power 31–70, from the DVs."
+        },
+        "3": {
+          "note": "Power 30–70, from the IVs."
+        },
+        "4": {
+          "note": "Power 30–70, from the IVs."
+        },
+        "5": {
+          "note": "Power 30–70, from the IVs."
+        },
+        "6": {
+          "note": "Power is always 60."
+        },
+        "7": {
+          "note": "Power is always 60."
+        }
+      },
+      "id": "hidden-power",
+      "related": [
+        "dvs-and-ivs"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Hidden_Power_(move)",
+      "term": "Hidden Power"
+    },
+    {
+      "category": "Move categories",
+      "definition": "Hidden Machine: a reusable item that teaches a move also used outside battle, such as Surf. An HM move cannot normally be forgotten.",
+      "generations": {
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {}
+      },
+      "id": "hm",
+      "related": [
+        "tm"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/HM",
+      "term": "HM"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "One of 25 personalities: it raises one stat by 10% and lowers another by 10%. Five are neutral and change nothing.",
+      "generations": {
+        "3": {
+          "note": "Decided by the personality value."
+        },
+        "4": {
+          "note": "Decided by the personality value."
+        },
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {
+          "note": "Mints change which stats a nature affects."
+        },
+        "9": {
+          "note": "Mints change which stats a nature affects."
+        }
+      },
+      "id": "nature",
+      "related": [
+        "personality-value",
+        "base-stats"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Nature",
+      "term": "Nature"
+    },
+    {
+      "category": "Status conditions",
+      "definition": "The Pokémon is slowed and, each turn, has a 25% chance of being unable to move.",
+      "generations": {
+        "1": {
+          "note": "Speed ×¼."
+        },
+        "2": {
+          "note": "Speed ×¼."
+        },
+        "3": {
+          "note": "Speed ×¼."
+        },
+        "4": {
+          "note": "Speed ×¼."
+        },
+        "5": {
+          "note": "Speed ×¼."
+        },
+        "6": {
+          "note": "Speed ×¼; Electric types cannot be paralysed."
+        },
+        "7": {
+          "note": "Speed ×½; Electric types cannot be paralysed."
+        },
+        "8": {
+          "note": "Speed ×½; Electric types cannot be paralysed."
+        },
+        "9": {
+          "note": "Speed ×½; Electric types cannot be paralysed."
+        }
+      },
+      "id": "paralysis",
+      "related": [
+        "stat-stages"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Paralysis_(status_condition)",
+      "term": "Paralysis"
+    },
+    {
+      "category": "Game terms",
+      "definition": "A hidden 32-bit number every Pokémon gets when it is created; it decides several of its traits.",
+      "generations": {
+        "3": {
+          "note": "It decides the nature (the value modulo 25), gender, ability and, with the trainer's IDs, shininess."
+        },
+        "4": {
+          "note": "It decides the nature (the value modulo 25), gender, ability and, with the trainer's IDs, shininess."
+        },
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "personality-value",
+      "related": [
+        "nature",
+        "gender",
+        "shiny",
+        "ability"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Personality_value",
+      "term": "Personality value"
+    },
+    {
+      "category": "Move categories",
+      "definition": "A physical move uses Attack against Defense; a special move uses Sp. Atk (Special in Gen 1) against Sp. Def.",
+      "generations": {
+        "1": {
+          "note": "The move's type decides: Fire, Water, Grass, Electric, Ice, Psychic and Dragon moves are special, the rest physical."
+        },
+        "2": {
+          "note": "The move's type decides; Dark moves are special, Steel moves physical."
+        },
+        "3": {
+          "note": "The move's type decides; Dark moves are special, Steel moves physical."
+        },
+        "4": {
+          "note": "Each move has its own category, whatever its type."
+        },
+        "5": {
+          "note": "Each move has its own category, whatever its type."
+        },
+        "6": {
+          "note": "Each move has its own category, whatever its type."
+        },
+        "7": {
+          "note": "Each move has its own category, whatever its type."
+        },
+        "8": {
+          "note": "Each move has its own category, whatever its type."
+        },
+        "9": {
+          "note": "Each move has its own category, whatever its type."
+        }
+      },
+      "id": "physical-special-split",
+      "related": [
+        "status-move",
+        "base-stats"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Damage_category",
+      "term": "Physical and special moves"
+    },
+    {
+      "category": "Status conditions",
+      "definition": "The Pokémon loses HP at the end of each turn. Bad poison (Toxic) takes a growing share: 1/16, then 2/16, and so on. Poison and Steel types cannot be poisoned.",
+      "generations": {
+        "1": {
+          "note": "Regular poison: 1/16 of its maximum HP each turn. No Steel type yet."
+        },
+        "2": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "3": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "4": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "5": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "6": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "7": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "8": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        },
+        "9": {
+          "note": "Regular poison: 1/8 of its maximum HP each turn."
+        }
+      },
+      "id": "poison",
+      "related": [
+        "burn"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Poison_(status_condition)",
+      "term": "Poison"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "A rare, harmless virus that doubles the Stat Exp or EVs a Pokémon gains. It spreads to party neighbours and wears off after a few days; a cured Pokémon gains normally again and cannot catch it twice.",
+      "generations": {
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {},
+        "7": {},
+        "8": {},
+        "9": {}
+      },
+      "id": "pokerus",
+      "related": [
+        "stat-exp",
+        "effort-values"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9rus",
+      "term": "Pokérus"
+    },
+    {
+      "allGenerations": true,
+      "category": "Battle mechanics",
+      "definition": "Moves with higher priority go first, whatever the Speed; within the same priority the faster Pokémon moves first.",
+      "id": "priority",
+      "related": [
+        "speed-tie"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Priority",
+      "term": "Priority"
+    },
+    {
+      "category": "Game terms",
+      "definition": "A rare alternate colouring. It changes nothing in battle.",
+      "generations": {
+        "2": {
+          "note": "Decided by the DVs: Defense, Speed and Special 10, Attack 2, 3, 6, 7, 10, 11, 14 or 15. About 1 in 8,192."
+        },
+        "3": {
+          "note": "Decided by the personality value and the trainer's IDs: 1 in 8,192."
+        },
+        "4": {
+          "note": "Decided by the personality value and the trainer's IDs: 1 in 8,192."
+        },
+        "5": {
+          "note": "Decided by the personality value and the trainer's IDs: 1 in 8,192."
+        },
+        "6": {
+          "note": "1 in 4,096."
+        },
+        "7": {
+          "note": "1 in 4,096."
+        },
+        "8": {
+          "note": "1 in 4,096."
+        },
+        "9": {
+          "note": "1 in 4,096."
+        }
+      },
+      "id": "shiny",
+      "related": [
+        "dvs-and-ivs",
+        "personality-value"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Shiny_Pok%C3%A9mon",
+      "term": "Shiny"
+    },
+    {
+      "category": "Status conditions",
+      "definition": "The Pokémon cannot move for a number of turns, unless it uses Sleep Talk or Snore.",
+      "generations": {
+        "1": {
+          "note": "1–7 turns, and it cannot act on the turn it wakes up."
+        },
+        "2": {},
+        "3": {
+          "note": "2–5 turns."
+        },
+        "4": {
+          "note": "2–5 turns."
+        },
+        "5": {
+          "note": "1–3 turns."
+        },
+        "6": {
+          "note": "1–3 turns."
+        },
+        "7": {
+          "note": "1–3 turns."
+        },
+        "8": {
+          "note": "1–3 turns."
+        },
+        "9": {
+          "note": "1–3 turns."
+        }
+      },
+      "id": "sleep",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Sleep_(status_condition)",
+      "term": "Sleep"
+    },
+    {
+      "allGenerations": true,
+      "category": "Battle mechanics",
+      "definition": "Two Pokémon with the same Speed and priority: which one moves first is decided at random, 50/50, each turn.",
+      "id": "speed-tie",
+      "related": [
+        "priority"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Speed",
+      "term": "Speed tie"
+    },
+    {
+      "category": "Battle mechanics",
+      "definition": "Same-type attack bonus: a move of one of the user's own types does 1.5× damage.",
+      "generations": {
+        "1": {},
+        "2": {},
+        "3": {},
+        "4": {
+          "note": "Adaptability makes the bonus 2×."
+        },
+        "5": {
+          "note": "Adaptability makes the bonus 2×."
+        },
+        "6": {
+          "note": "Adaptability makes the bonus 2×."
+        },
+        "7": {
+          "note": "Adaptability makes the bonus 2×."
+        },
+        "8": {
+          "note": "Adaptability makes the bonus 2×."
+        },
+        "9": {
+          "note": "Adaptability makes the bonus 2×."
+        }
+      },
+      "id": "stab",
+      "related": [
+        "type-effectiveness",
+        "ability"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Same-type_attack_bonus",
+      "term": "STAB"
+    },
+    {
+      "category": "Stats & training",
+      "definition": "Gen 1–2's training value: each Pokémon defeated adds its base stats to the winner's Stat Exp, up to 65,535 in each stat.",
+      "generations": {
+        "1": {},
         "2": {}
       },
-      "id": "example-term-per-generation",
-      "term": "Example per-generation term"
+      "id": "stat-exp",
+      "related": [
+        "effort-values",
+        "vitamin",
+        "pokerus"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Effort_values",
+      "term": "Stat Exp"
+    },
+    {
+      "allGenerations": true,
+      "category": "Battle mechanics",
+      "definition": "In-battle boosts and drops, from −6 to +6. Each stage up multiplies the stat by (2 + n) / 2, each stage down by 2 / (2 + n). They end when the Pokémon switches out.",
+      "id": "stat-stages",
+      "related": [
+        "critical-hit",
+        "accuracy"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Stat_modifier",
+      "term": "Stat stages"
+    },
+    {
+      "allGenerations": true,
+      "category": "Move categories",
+      "definition": "A move that deals no direct damage: it changes stats, inflicts a condition, heals or sets up the field.",
+      "id": "status-move",
+      "related": [
+        "physical-special-split"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Status_move",
+      "term": "Status move"
+    },
+    {
+      "category": "Move categories",
+      "definition": "Technical Machine: an item that teaches a move to any Pokémon able to learn it.",
+      "generations": {
+        "1": {
+          "note": "Used up when taught."
+        },
+        "2": {
+          "note": "Used up when taught."
+        },
+        "3": {
+          "note": "Used up when taught."
+        },
+        "4": {
+          "note": "Used up when taught."
+        },
+        "5": {
+          "note": "Reusable."
+        },
+        "6": {
+          "note": "Reusable."
+        },
+        "7": {
+          "note": "Reusable."
+        },
+        "8": {
+          "note": "Reusable; single-use Technical Records (TRs) join them in Sword and Shield."
+        },
+        "9": {
+          "note": "Used up when taught; more can be made at a TM Machine."
+        }
+      },
+      "id": "tm",
+      "related": [
+        "hm"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/TM",
+      "term": "TM"
+    },
+    {
+      "category": "Battle mechanics",
+      "definition": "A move does 2× damage to a type weak to it, ½× to one that resists it and nothing to one immune to it. Against two types the two multiply.",
+      "generations": {
+        "1": {
+          "note": "15 types. Ghost moves do nothing to Psychic (a bug), Bug and Poison are super effective on each other, and Ice is neutral on Fire."
+        },
+        "2": {
+          "note": "Dark and Steel join: 17 types."
+        },
+        "3": {
+          "note": "17 types."
+        },
+        "4": {
+          "note": "17 types."
+        },
+        "5": {
+          "note": "17 types."
+        },
+        "6": {
+          "note": "Fairy joins: 18 types. Steel no longer resists Ghost or Dark."
+        },
+        "7": {
+          "note": "18 types."
+        },
+        "8": {
+          "note": "18 types."
+        },
+        "9": {
+          "note": "18 types."
+        }
+      },
+      "id": "type-effectiveness",
+      "related": [
+        "stab"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Type",
+      "term": "Type effectiveness"
+    },
+    {
+      "category": "Items",
+      "definition": "HP Up, Protein, Iron, Calcium, Zinc and Carbos: each raises one stat's training value.",
+      "generations": {
+        "1": {
+          "note": "+2,560 Stat Exp each, while it is under 25,600. Calcium raises Special; there is no Zinc."
+        },
+        "2": {
+          "note": "+2,560 Stat Exp each, while it is under 25,600; Calcium raises Special for both halves."
+        },
+        "3": {
+          "note": "+10 EVs each, up to 100 in a stat; Zinc raises Sp. Def."
+        },
+        "4": {
+          "note": "+10 EVs each, up to 100 in a stat."
+        },
+        "5": {
+          "note": "+10 EVs each, up to 100 in a stat."
+        },
+        "6": {
+          "note": "+10 EVs each, up to 100 in a stat."
+        },
+        "7": {
+          "note": "+10 EVs each, up to 100 in a stat."
+        },
+        "8": {
+          "note": "+10 EVs each, up to the 252 cap."
+        },
+        "9": {
+          "note": "+10 EVs each, up to the 252 cap."
+        }
+      },
+      "id": "vitamin",
+      "related": [
+        "stat-exp",
+        "effort-values"
+      ],
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Vitamin",
+      "term": "Vitamin"
+    },
+    {
+      "category": "Battle mechanics",
+      "definition": "A field condition that changes damage and some moves and abilities while it lasts.",
+      "generations": {
+        "2": {
+          "note": "Rain, harsh sunlight and sandstorm, from moves only, for 5 turns."
+        },
+        "3": {
+          "note": "Hail joins, and abilities such as Drizzle start weather."
+        },
+        "4": {
+          "note": "Rain, sunlight, sandstorm and hail."
+        },
+        "5": {
+          "note": "Rain, sunlight, sandstorm and hail."
+        },
+        "6": {
+          "note": "Rain, sunlight, sandstorm and hail."
+        },
+        "7": {
+          "note": "Rain, sunlight, sandstorm and hail."
+        },
+        "8": {
+          "note": "Rain, sunlight, sandstorm and hail."
+        },
+        "9": {
+          "note": "Snow replaces hail: no damage, Ice types' Defense ×1.5."
+        }
+      },
+      "id": "weather",
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Weather",
+      "term": "Weather"
     }
   ],
   "type": "glossary"

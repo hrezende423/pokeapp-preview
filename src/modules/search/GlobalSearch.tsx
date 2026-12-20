@@ -5,6 +5,7 @@ import { useNav } from '../nav/navContext'
 import { useVersionGroup } from '../version-group/context'
 import { setGameInGeneration } from '../version-group/gameInGeneration'
 import { MAX_HITS_PER_CATEGORY, searchAllDexes } from './searchCategories'
+import { loadGlossary } from '../../data/glossary'
 
 /**
  * One search box, eight dexes.
@@ -33,6 +34,10 @@ export function GlobalSearch() {
   useEffect(() => {
     if (!hasTerm) return
     let live = true
+    loadGlossary().then(
+      () => live && setTrainersLoaded((n) => n + 1),
+      () => {},
+    )
     for (const game of trainerGamesInScope({ generation, isAll })) {
       loadTrainers(game.name).then(
         () => live && setTrainersLoaded((n) => n + 1),
@@ -101,9 +106,8 @@ export function GlobalSearch() {
         >
           {groups.length === 0 ? (
             <p className="subtitle" data-testid="global-search-empty" role="status">
-              No species, move, item, ability, berry, nature, egg group or trainer matches “
-              {term.trim()}”
-              {isAll ? ' in Generations 1-4' : ` in Generation ${generation}`}.
+              No match for “{term.trim()}”
+              {isAll ? '' : ` in Gen ${generation}`}
             </p>
           ) : (
             groups.map(({ category, hits, total: groupTotal }) => (

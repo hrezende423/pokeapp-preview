@@ -22,7 +22,8 @@ import type { ReactNode } from 'react'
  * is that file's compact rendering.
  */
 
-export function StatRow({ label, value }: { label: string; value: ReactNode }) {
+/** `label` may be a link (the species Info labels open their Glossary term, W4-4). */
+export function StatRow({ label, value }: { label: ReactNode; value: ReactNode }) {
   return (
     <div className="ds-stat-row" data-ds="stat-row">
       <span className="ds-stat-label">{label}</span>

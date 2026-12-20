@@ -25,6 +25,7 @@ import {
   natureEntries,
   speciesEntries,
   trainerSearchEntries,
+  glossaryEntries,
 } from '../dex/entrySources'
 import type { DexModuleId } from '../nav/registry'
 import { gameLabel } from '../version-group/games'
@@ -116,6 +117,13 @@ export const SEARCH_CATEGORIES: readonly SearchCategory[] = [
         label: entry.label,
         game: { name: game.name, label: gameLabel(game.name) },
       })),
+  },
+  {
+    key: 'glossary',
+    label: 'Glossary',
+    moduleId: 'glossary',
+    // Empty until the curated file has loaded: GlobalSearch loads it on the first keystroke.
+    entries: (scope) => glossaryEntries(scope).map((t) => ({ id: t.no, label: t.term, game: { name: t.category, label: t.category } })),
   },
 ]
 

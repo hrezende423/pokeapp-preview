@@ -213,3 +213,13 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - `public/data/curated/*.json` joined the precache.
 - Fixed in passing: `verify-offline`'s "no sprite or artwork is precached" matched `mockups/frontier-tracker-artwork.html` (already on main) by substring; it now matches a path segment.
 - Found, not fixed (not this slice): an open species page keeps the game it opened on across a generation switch (Gen 1 Pikachu page → switch to Gen 9 → still the Yellow learnset). Reproduced on `feature/less-text` too, so it is on main. The offline suite reloads after switching.
+
+## W4-4 Glossary (2026-12-19, `feature/glossary`, stacked on `feature/offline` + `feature/universal-search`)
+
+- 42 terms in 7 categories (owner default 16), each with a `source` (Bulbapedia page; pret routines for the egg cycle) and, where the meaning differs, a note per generation. The schema now requires `category` and `source`; `related` links terms. Generations whose definition holds as written have no note; equal notes merge in the entry ("Gen 6–9").
+- Gen 2 sleep length and Gen 5+ egg-cycle steps are left without a note rather than guessed.
+- A term's dex number is its place in the id-sorted list; the entity ref is `glossary:<id>` and its deepLink is page-only (like Collection and Trainer Dex). In-app links (search, see also, species labels) open the exact term.
+- The Glossary keeps its definitions in plain sight: the owner's "obvious exception" to less text. The source sits behind an ⓘ.
+- The global search's empty state is now one line ("No match for “…”"); `verify-search` asserts that instead of the four category names.
+- `StatRow`'s label may now be a node (a link); no locked screen uses it.
+- Suite routing: `npm run verify:ds` is `verify-design-system.mjs` (my earlier loop ran a non-existent `verify-ds.mjs` for U-1); re-run here, on a branch that includes U-1: PASS.

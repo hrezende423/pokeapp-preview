@@ -40,6 +40,7 @@
     "verify:tools": "node scripts/verify-tools.mjs",
     "verify:less-text": "node scripts/verify-less-text.mjs",
     "verify:settings": "node scripts/verify-settings.mjs",
+    "verify:glossary": "node scripts/verify-glossary.mjs",
     "verify:team-transfer": "node scripts/verify-team-transfer.mjs",
     "verify:collection": "node scripts/verify-collection.mjs",
     "audit:bw-sprites": "node scripts/audit-bw-sprites.mjs",

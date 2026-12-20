@@ -8,6 +8,7 @@ import { Movedex } from '../dex/Movedex'
 import { Naturedex } from '../dex/Naturedex'
 import { Trainerdex } from '../dex/Trainerdex'
 import { DEX_LABELS } from './dexLabels'
+import { Glossarydex } from '../dex/Glossarydex'
 
 export interface DexModule {
   /** Stable slug: the switcher's test id and the active-module key. */
@@ -45,6 +46,8 @@ export const DEX_MODULES = [
   { id: 'naturedex', label: DEX_LABELS.naturedex, Component: Naturedex },
   { id: 'breedingdex', label: DEX_LABELS.breedingdex, Component: Breedingdex },
   { id: 'trainerdex', label: DEX_LABELS.trainerdex, Component: Trainerdex },
+  /* W4-4: terms by category, after Trainers (owner default 5). */
+  { id: 'glossary', label: DEX_LABELS.glossary, Component: Glossarydex },
 ] as const satisfies readonly DexModule[]
 
 /** Union of the registered ids, so a reference to an unregistered module fails to compile. */

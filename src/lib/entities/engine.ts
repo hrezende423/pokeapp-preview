@@ -13,6 +13,7 @@ import type { Trainer } from '../../data/trainers'
 import type { CollectionEntry } from '../../modules/team-builder/model'
 import type { NavLocation } from '../../modules/nav/navHistory'
 import { refKey, type EntityKind, type EntityRef, type RefOf } from './ref'
+import type { GlossaryTerm } from '../../data/glossary'
 
 /** What each kind resolves to. `playthrough` has no owner yet. */
 export interface EntityMap {
@@ -24,6 +25,7 @@ export interface EntityMap {
   trainer: Trainer
   route: LocationArea
   game: VersionGroup
+  glossary: GlossaryTerm
   playthrough: unknown
 }
 
@@ -79,6 +81,8 @@ export function fallbackLabel(ref: EntityRef): string {
       return `Location #${ref.id}`
     case 'game':
       return `Game ${ref.id}`
+    case 'glossary':
+      return `Glossary term ${ref.id}`
     case 'playthrough':
       return `Playthrough ${ref.id}`
   }
@@ -122,6 +126,10 @@ export function deepLink(ref: EntityRef): NavLocation | null {
       return { page: 'collection', entry: null }
     case 'trainer':
       return { page: 'trainerdex', entry: null }
+    case 'glossary':
+      // Page only: a term's dex number is its place in the loaded list, which this
+      // pure module cannot see; in-app links navigate with the number (GlossaryLink).
+      return { page: 'glossary', entry: null }
     case 'route':
     case 'game':
     case 'playthrough':

@@ -18,6 +18,7 @@ string form, and four operations. Suite: `npm run verify:entities`
 | trainer | `trainer:platinum/TRAINER_CHAMPION_CYNTHIA` | `{ page: 'trainerdex', entry: null }` |
 | route (location area) | `route:1` | null |
 | game (version group) | `game:platinum` | null |
+| glossary (W4-4) | `glossary:egg-cycle` | `{ page: 'glossary', entry: null }` (in-app links use the term's list number) |
 | playthrough (reserved) | `playthrough:<id>` | null |
 
 ## Rules

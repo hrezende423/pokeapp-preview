@@ -30,7 +30,14 @@ const real = buildCurated()
   for (const type of EXPECTED_TYPES) {
     const records = JSON.parse(real.outputs.get(type) ?? '{"records":[]}').records
     check(`${type}: at least one record`, records.length > 0, `${records.length}`)
-    check(`${type}: every record is marked "example": true (no real data yet)`, records.every((r) => r.example === true))
+    // The glossary holds real, sourced records since W4-4 (2026-12-19); the other types are still placeholders.
+    if (type === 'glossary') {
+      check('glossary: no record is an example, every one names its source and category', records.every((r) => r.example !== true && r.source && r.category), `${records.length} terms`)
+      check('glossary: about 40 terms in seven categories (owner default 16)', records.length >= 35 && new Set(records.map((r) => r.category)).size === 7, `${records.length} / ${new Set(records.map((r) => r.category)).size}`)
+      const ids = new Set(records.map((r) => r.id))
+      const dangling = records.flatMap((r) => (r.related ?? []).filter((x) => !ids.has(x)).map((x) => `${r.id}→${x}`))
+      check('glossary: every "related" id exists', dangling.length === 0, dangling.join(', '))
+    } else check(`${type}: every record is marked "example": true (no real data yet)`, records.every((r) => r.example === true))
     check(`${type}: records sorted by id`, records.every((r, i) => i === 0 || records[i - 1].id < r.id))
   }
 }
