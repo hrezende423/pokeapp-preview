@@ -1,0 +1,169 @@
+[
+  {
+    "id": "physical-special-split",
+    "term": "Physical and special moves",
+    "category": "Move categories",
+    "definition": "A physical move uses Attack against Defense; a special move uses Sp. Atk (Special in Gen 1) against Sp. Def.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Damage_category",
+    "related": ["status-move", "base-stats"],
+    "generations": {
+      "1": { "note": "The move's type decides: Fire, Water, Grass, Electric, Ice, Psychic and Dragon moves are special, the rest physical." },
+      "2": { "note": "The move's type decides; Dark moves are special, Steel moves physical." },
+      "3": { "note": "The move's type decides; Dark moves are special, Steel moves physical." },
+      "4": { "note": "Each move has its own category, whatever its type." },
+      "5": { "note": "Each move has its own category, whatever its type." },
+      "6": { "note": "Each move has its own category, whatever its type." },
+      "7": { "note": "Each move has its own category, whatever its type." },
+      "8": { "note": "Each move has its own category, whatever its type." },
+      "9": { "note": "Each move has its own category, whatever its type." }
+    }
+  },
+  {
+    "id": "status-move",
+    "term": "Status move",
+    "category": "Move categories",
+    "definition": "A move that deals no direct damage: it changes stats, inflicts a condition, heals or sets up the field.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Status_move",
+    "related": ["physical-special-split"],
+    "allGenerations": true
+  },
+  {
+    "id": "tm",
+    "term": "TM",
+    "category": "Move categories",
+    "definition": "Technical Machine: an item that teaches a move to any Pokémon able to learn it.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/TM",
+    "related": ["hm"],
+    "generations": {
+      "1": { "note": "Used up when taught." },
+      "2": { "note": "Used up when taught." },
+      "3": { "note": "Used up when taught." },
+      "4": { "note": "Used up when taught." },
+      "5": { "note": "Reusable." },
+      "6": { "note": "Reusable." },
+      "7": { "note": "Reusable." },
+      "8": { "note": "Reusable; single-use Technical Records (TRs) join them in Sword and Shield." },
+      "9": { "note": "Used up when taught; more can be made at a TM Machine." }
+    }
+  },
+  {
+    "id": "hm",
+    "term": "HM",
+    "category": "Move categories",
+    "definition": "Hidden Machine: a reusable item that teaches a move also used outside battle, such as Surf. An HM move cannot normally be forgotten.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/HM",
+    "related": ["tm"],
+    "generations": { "1": {}, "2": {}, "3": {}, "4": {}, "5": {}, "6": {} }
+  },
+  {
+    "id": "held-item",
+    "term": "Held item",
+    "category": "Items",
+    "definition": "An item a Pokémon carries into battle, where it can act on its own: a Berry, a type booster, Leftovers.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Held_item",
+    "related": ["berry"],
+    "generations": { "2": {}, "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {} }
+  },
+  {
+    "id": "berry",
+    "term": "Berry",
+    "category": "Items",
+    "definition": "A fruit a Pokémon can hold and eat by itself in battle, to heal or cure a condition.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Berry",
+    "related": ["held-item"],
+    "generations": {
+      "2": { "note": "Named by effect (Berry, PSNCureBerry, MiracleBerry…)." },
+      "3": { "note": "Named Berries (Oran, Sitrus…), also used for Pokéblocks." },
+      "4": { "note": "Named Berries, also used for Poffins." },
+      "5": {}, "6": {}, "7": {}, "8": {}, "9": {}
+    }
+  },
+  {
+    "id": "evolution-stone",
+    "term": "Evolution stone",
+    "category": "Items",
+    "definition": "A stone that makes certain species evolve at once when used on them.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Evolution_stone",
+    "allGenerations": true
+  },
+  {
+    "id": "vitamin",
+    "term": "Vitamin",
+    "category": "Items",
+    "definition": "HP Up, Protein, Iron, Calcium, Zinc and Carbos: each raises one stat's training value.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Vitamin",
+    "related": ["stat-exp", "effort-values"],
+    "generations": {
+      "1": { "note": "+2,560 Stat Exp each, while it is under 25,600. Calcium raises Special; there is no Zinc." },
+      "2": { "note": "+2,560 Stat Exp each, while it is under 25,600; Calcium raises Special for both halves." },
+      "3": { "note": "+10 EVs each, up to 100 in a stat; Zinc raises Sp. Def." },
+      "4": { "note": "+10 EVs each, up to 100 in a stat." },
+      "5": { "note": "+10 EVs each, up to 100 in a stat." },
+      "6": { "note": "+10 EVs each, up to 100 in a stat." },
+      "7": { "note": "+10 EVs each, up to 100 in a stat." },
+      "8": { "note": "+10 EVs each, up to the 252 cap." },
+      "9": { "note": "+10 EVs each, up to the 252 cap." }
+    }
+  },
+  {
+    "id": "shiny",
+    "term": "Shiny",
+    "category": "Game terms",
+    "definition": "A rare alternate colouring. It changes nothing in battle.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Shiny_Pok%C3%A9mon",
+    "related": ["dvs-and-ivs", "personality-value"],
+    "generations": {
+      "2": { "note": "Decided by the DVs: Defense, Speed and Special 10, Attack 2, 3, 6, 7, 10, 11, 14 or 15. About 1 in 8,192." },
+      "3": { "note": "Decided by the personality value and the trainer's IDs: 1 in 8,192." },
+      "4": { "note": "Decided by the personality value and the trainer's IDs: 1 in 8,192." },
+      "5": { "note": "Decided by the personality value and the trainer's IDs: 1 in 8,192." },
+      "6": { "note": "1 in 4,096." },
+      "7": { "note": "1 in 4,096." },
+      "8": { "note": "1 in 4,096." },
+      "9": { "note": "1 in 4,096." }
+    }
+  },
+  {
+    "id": "gender",
+    "term": "Gender",
+    "category": "Game terms",
+    "definition": "Male, female or genderless. Each species has its own ratio, and breeding needs one of each (or Ditto).",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Gender",
+    "related": ["egg-group", "dvs-and-ivs", "personality-value"],
+    "generations": {
+      "2": { "note": "Decided by the Attack DV." },
+      "3": { "note": "Decided by the personality value." },
+      "4": { "note": "Decided by the personality value." },
+      "5": {}, "6": {}, "7": {}, "8": {}, "9": {}
+    }
+  },
+  {
+    "id": "ability",
+    "term": "Ability",
+    "category": "Game terms",
+    "definition": "A passive trait each Pokémon has, such as Levitate or Intimidate. A species has one or two possible abilities.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Ability",
+    "related": ["personality-value"],
+    "generations": {
+      "3": {}, "4": {},
+      "5": { "note": "Hidden abilities join: a third, rarer ability." },
+      "6": { "note": "A species may also have a hidden ability." },
+      "7": { "note": "A species may also have a hidden ability." },
+      "8": { "note": "A species may also have a hidden ability." },
+      "9": { "note": "A species may also have a hidden ability." }
+    }
+  },
+  {
+    "id": "personality-value",
+    "term": "Personality value",
+    "category": "Game terms",
+    "definition": "A hidden 32-bit number every Pokémon gets when it is created; it decides several of its traits.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Personality_value",
+    "related": ["nature", "gender", "shiny", "ability"],
+    "generations": {
+      "3": { "note": "It decides the nature (the value modulo 25), gender, ability and, with the trainer's IDs, shininess." },
+      "4": { "note": "It decides the nature (the value modulo 25), gender, ability and, with the trainer's IDs, shininess." },
+      "5": {}, "6": {}, "7": {}, "8": {}, "9": {}
+    }
+  }
+]

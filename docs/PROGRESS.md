@@ -32,3 +32,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-19 | U-1 Settings: base generation saved, account-menu switch per visit | `feature/settings` | — | settings 17/17; app, collection 74/74, team-builder, frontier-tracker 469/469 pass | preview only |
 | 2026-12-19 | W2-2 Offline: warm-up progress, Download now, Settings states, curated precache | `feature/offline` | — | offline all pass; settings 17/17; infra, app pass | preview only |
 | 2026-12-19 | Nuzlocke tracker slice 1: Emerald encounter board, species coverage, unlocks, curated areas | `feature/nuzlocke-encounters` | — | nuzlocke 36/36; curated verified | preview only |
+| 2026-12-19 | W4-4 Glossary: 42 sourced terms, a Poképedia dex, search group, species-label links | `feature/glossary` | — | glossary 18/18; curated, entities, search, dexes, ds, scroll-nav, species-page, store pass | preview only |

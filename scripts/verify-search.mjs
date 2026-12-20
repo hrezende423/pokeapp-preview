@@ -97,8 +97,8 @@ const CATEGORIES = [
   own section at the end. The leak proofs above it count the original four only:
   `panel()` reports those four's groups and totals, `allGroups` every group.
 */
-const ALL_CATEGORY_KEYS = [...CATEGORIES.map((c) => c.key), 'berries', 'natures', 'egg-groups', 'trainers']
-const ALL_CATEGORY_MODULES = [...CATEGORIES.map((c) => c.moduleId), 'berrydex', 'naturedex', 'breedingdex', 'trainerdex']
+const ALL_CATEGORY_KEYS = [...CATEGORIES.map((c) => c.key), 'berries', 'natures', 'egg-groups', 'trainers', 'glossary']
+const ALL_CATEGORY_MODULES = [...CATEGORIES.map((c) => c.moduleId), 'berrydex', 'naturedex', 'breedingdex', 'trainerdex', 'glossary']
 
 /** Expected match count per category for a term under a selection. */
 function expectedCounts(term, sel) {
@@ -172,9 +172,11 @@ const ENTRY_FNS = [
   'natureEntries',
   'eggGroupEntries',
   'trainerSearchEntries',
+  // W4-4
+  'glossaryEntries',
 ]
 
-hr('STATIC — the eight lists have exactly one definition each')
+hr('STATIC — the nine lists have exactly one definition each')
 for (const fn of ENTRY_FNS) {
   const defs = srcFiles.filter((f) => new RegExp(`export function ${fn}\\b`).test(read(f)))
   log(`  ${fn.padEnd(16)} defined in: ${defs.join(', ') || '(nowhere)'}`)
@@ -260,7 +262,7 @@ log('')
 log(`  registry ids     : ${registryIds.join(', ')}`)
 log(`  category keys    : ${catKeys.join(', ')}`)
 log(`  category targets : ${catModules.join(', ')}`)
-check('eight categories are declared', catKeys.length === 8, `(${catKeys.length})`)
+check('nine categories are declared (W4-4 adds the glossary)', catKeys.length === 9, `(${catKeys.length})`)
 check(
   'they are species, moves, items, abilities, berries, natures, egg groups, trainers',
   JSON.stringify(catKeys) === JSON.stringify(ALL_CATEGORY_KEYS),
@@ -675,15 +677,10 @@ try {
   log(`  panel text: "${p.text}"`)
   check('the panel is still shown', p.present)
   check('no groups are rendered', p.groupCount === 0 && p.groups.length === 0)
-  check('a real message is shown, not a blank panel', (p.emptyText ?? '').length > 20, p.emptyText)
+  check('a real message is shown, not a blank panel', (p.emptyText ?? '').length > 10, p.emptyText)
   check('the message names the query', (p.emptyText ?? '').includes('zzzqq'))
-  check(
-    'the message names all four categories it searched',
-    /species/i.test(p.emptyText) &&
-      /move/i.test(p.emptyText) &&
-      /item/i.test(p.emptyText) &&
-      /abilit/i.test(p.emptyText),
-  )
+  // Less text (owner, 2026-12-19): one short line, "No match for “…”", no list of the categories.
+  check('the message is one short line', /^No match for “zzzqq”/.test(p.emptyText ?? '') && (p.emptyText ?? '').length < 40, p.emptyText)
   await page.screenshot({ path: `${SHOTS}/search-empty.png` })
   // Escape closes it, so an open panel cannot sit over the dex the user is reading.
   await page.keyboard.press('Escape')

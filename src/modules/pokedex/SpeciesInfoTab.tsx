@@ -1,6 +1,8 @@
 import { IconArrowsDiagonal, IconArrowsDiagonalMinimize2 } from '@tabler/icons-react'
 import { useMemo, useState } from 'react'
 import { StatList, StatRow } from '../../components/ds/DataRows'
+import { GlossaryLink } from '../dex/GlossaryLink'
+import '../dex/glossary.css'
 import {
   ABILITIES_INTRODUCED_IN_GENERATION,
   EFFORT_VALUES_INTRODUCED_IN_GENERATION,
@@ -349,7 +351,7 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label="XP yield"
+            label={<GlossaryLink id="experience-yield">XP yield</GlossaryLink>}
             value={
               variety.base_experience != null ? (
                 <span className="num" data-testid="base-xp">
@@ -361,11 +363,11 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label="Growth rate"
+            label={<GlossaryLink id="growth-rate">Growth rate</GlossaryLink>}
             value={<span data-testid="growth-rate">{titleCase(species.growth_rate)}</span>}
           />
           <StatRow
-            label="Gender ratio"
+            label={<GlossaryLink id="gender">Gender ratio</GlossaryLink>}
             value={<GenderRatioBar genderRate={species.gender_rate} />}
           />
           <StatRow
@@ -410,7 +412,7 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label="Hatch time"
+            label={<GlossaryLink id="egg-cycle">Hatch time</GlossaryLink>}
             value={
               !breedingExists ? (
                 <span className="species-meta-none">—</span>
@@ -468,7 +470,11 @@ export function SpeciesInfoTab({
             }
           />
           <StatRow
-            label="EV yield"
+            label={
+              <GlossaryLink id={generation < EFFORT_VALUES_INTRODUCED_IN_GENERATION ? 'stat-exp' : 'ev-yield'}>
+                EV yield
+              </GlossaryLink>
+            }
             value={
               generation < EFFORT_VALUES_INTRODUCED_IN_GENERATION ? (
                 /* Gens 1-2 had Stat Experience, not EVs -- a different mechanic

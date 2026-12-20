@@ -1814,6 +1814,8 @@ try {
         'nav-naturedex',
         'nav-breedingdex',
         'nav-trainerdex',
+        // W4-4: the Glossary, after the Trainer Dex (owner default 5).
+        'nav-glossary',
         // Type Coverage moved to Tools on 2026-10-11 (owner).
       ]),
     hovered.items.join(','),

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "egg-cycle",
+    "term": "Egg cycle",
+    "category": "Breeding",
+    "definition": "The unit an Egg's hatch time is counted in, fixed by its species. The game counts your steps and, at the end of each cycle, takes one off every Egg in the party.",
+    "source": "pret disassemblies: pokecrystal (CountStep, DoEggStep), pokeemerald src/daycare.c, pokeplatinum src/overlay005/daycare.c, pokeheartgold src/get_egg.c; https://bulbapedia.bulbagarden.net/wiki/Egg_cycle",
+    "related": ["egg-group", "egg-move"],
+    "generations": {
+      "2": { "note": "256 steps per cycle; the step counter is never reset, so the first cycle can be shorter." },
+      "3": { "note": "256 steps per cycle, and one more cycle after the count reaches 0. In Emerald, Flame Body or Magma Armor in the party takes two cycles at a time." },
+      "4": { "note": "255 steps per cycle; Flame Body or Magma Armor in the party takes two at a time." },
+      "5": {}, "6": {}, "7": {}, "8": {}, "9": {}
+    }
+  },
+  {
+    "id": "egg-group",
+    "term": "Egg group",
+    "category": "Breeding",
+    "definition": "Two Pokémon of opposite gender can breed when they share an egg group. Ditto breeds with anything outside the Undiscovered group, which never breeds.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Egg_Group",
+    "related": ["egg-cycle", "egg-move", "baby-pokemon", "gender"],
+    "generations": { "2": {}, "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {} }
+  },
+  {
+    "id": "egg-move",
+    "term": "Egg move",
+    "category": "Breeding",
+    "definition": "A move a species learns only from a parent that knows it when the Egg is made.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Egg_move",
+    "related": ["egg-group"],
+    "generations": {
+      "2": { "note": "Only the father passes it; Ditto passes none." },
+      "3": { "note": "Only the father passes it; Ditto passes none." },
+      "4": { "note": "Only the father passes it; Ditto passes none." },
+      "5": { "note": "Only the father passes it; Ditto passes none." },
+      "6": { "note": "Either parent passes it." },
+      "7": { "note": "Either parent passes it." },
+      "8": { "note": "Either parent passes it." },
+      "9": { "note": "Either parent passes it." }
+    }
+  },
+  {
+    "id": "baby-pokemon",
+    "term": "Baby Pokémon",
+    "category": "Breeding",
+    "definition": "The first stage added before an older species, such as Pichu before Pikachu. Babies are in the Undiscovered group: they hatch from Eggs but never breed.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Baby_Pok%C3%A9mon",
+    "related": ["egg-group"],
+    "generations": {
+      "2": {},
+      "3": { "note": "Azurill and Wynaut hatch only when a parent holds Sea Incense or Lax Incense." },
+      "4": { "note": "More babies hatch only when a parent holds the matching incense." },
+      "5": { "note": "More babies hatch only when a parent holds the matching incense." },
+      "6": { "note": "More babies hatch only when a parent holds the matching incense." },
+      "7": { "note": "More babies hatch only when a parent holds the matching incense." },
+      "8": { "note": "More babies hatch only when a parent holds the matching incense." },
+      "9": {}
+    }
+  }
+]

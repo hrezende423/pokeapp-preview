@@ -38,6 +38,7 @@ import { moveForGeneration } from '../../data/moveEra'
 import { hasTrainerData, peekTrainers } from '../../data/trainers'
 import { gamesInGeneration } from '../version-group/games'
 import { trainerEntries, type TrainerEntry } from './trainerEntries'
+import { peekGlossary, termInGeneration, type GlossaryTerm } from '../../data/glossary'
 
 /**
  * Which era to scope to. `isAll` is not the same as "generation 4": it means the
@@ -110,6 +111,16 @@ export function abilityEntries({ generation, isAll }: EntryScope): Ability[] {
  */
 export function natureEntries({ generation, isAll }: EntryScope): Nature[] {
   return isAll || naturesExistInGeneration(generation) ? listNatures() : []
+}
+
+/**
+ * Glossary terms of the generation (W4-4): a term with no entry for it (Stat Exp
+ * from Gen 3, Abilities before Gen 3) is not in the list. Empty until the curated
+ * file has loaded (`loadGlossary`); callers that need it load it first.
+ */
+export function glossaryEntries({ generation, isAll }: EntryScope): GlossaryTerm[] {
+  const all = peekGlossary() ?? []
+  return isAll ? all : all.filter((t) => termInGeneration(t, generation))
 }
 
 /**

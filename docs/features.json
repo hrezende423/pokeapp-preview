@@ -508,13 +508,21 @@
     "priority": "Must",
     "category": "functional",
     "description": "Glossary: curated terms by category, search, linked from where terms appear",
-    "doneWhen": "at least 1 term per category, searchable, with Gen 1-4 differences where they exist",
-    "notDoing": "inline tooltips",
-    "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+    "doneWhen": [
+      "A Poképedia Glossary dex with about 40 sourced terms in seven categories",
+      "It follows the generation selector",
+      "The global search and the species Info labels reach its terms"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "Terms beyond the 42 of V1",
+      "Editing terms in the app"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/glossary",
+      "suites: glossary 18/18; curated, entities, search, dexes, ds, scroll-nav, species-page, store pass"
+    ],
+    "passes": true,
+    "evidence": "verify-glossary 18/18: a Poképedia dex after the Trainer Dex, 7 categories; follows the generation (Stat Exp Gen 1–2 only, EVs/natures/abilities from Gen 3); entry: definition, per-generation rows merged, current generation marked, source behind an ⓘ, see-also links; global search group opens the term; the five species Info labels open their terms; 390 px"
   },
   {
     "id": "U-1",

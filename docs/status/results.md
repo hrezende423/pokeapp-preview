@@ -226,3 +226,13 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Open: Repel rule per game is unverified (`repel.ts`); `feebas-tile-fishing` has no unlock; curated areas artisan-cave, mirage-island, roaming-hoenn are `verified:false`.
 - Fixed in browser pass at 390 px: the shell nav covered the last row (`.nz-page` bottom padding) and the log sheet (now a portal to `<body>`).
 - Checked: tsc, eslint, `verify:curated`, `verify:nuzlocke` 36/36 (run from a Linux copy); browser: save a catch, reload persistence, Old Rod unlock (open areas 38 → 62), species tabs, `?layout=1`, dark theme, no shadows, no horizontal scroll. Not run here: `npm run check -- --since <base>` (Windows tooling), offline.
+
+## W4-4 Glossary (2026-12-19, `feature/glossary`, stacked on `feature/offline` + `feature/universal-search`)
+
+- 42 terms in 7 categories (owner default 16), each with a `source` (Bulbapedia page; pret routines for the egg cycle) and, where the meaning differs, a note per generation. The schema now requires `category` and `source`; `related` links terms. Generations whose definition holds as written have no note; equal notes merge in the entry ("Gen 6–9").
+- Gen 2 sleep length and Gen 5+ egg-cycle steps are left without a note rather than guessed.
+- A term's dex number is its place in the id-sorted list; the entity ref is `glossary:<id>` and its deepLink is page-only (like Collection and Trainer Dex). In-app links (search, see also, species labels) open the exact term.
+- The Glossary keeps its definitions in plain sight: the owner's "obvious exception" to less text. The source sits behind an ⓘ.
+- The global search's empty state is now one line ("No match for “…”"); `verify-search` asserts that instead of the four category names.
+- `StatRow`'s label may now be a node (a link); no locked screen uses it.
+- Suite routing: `npm run verify:ds` is `verify-design-system.mjs` (my earlier loop ran a non-existent `verify-ds.mjs` for U-1); re-run here, on a branch that includes U-1: PASS.

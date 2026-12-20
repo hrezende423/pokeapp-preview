@@ -22,7 +22,7 @@ function check(label, ok, detail = '') {
 const FIXTURES = join(CURATED_ROOT, '__fixtures__')
 const EXPECTED_TYPES = ['glossary', 'milestones', 'nuzlocke-areas', 'nuzlocke-unlocks', 'ribbons']
 // Types that still hold only placeholders. The Nuzlocke types carry real, sourced records.
-const PLACEHOLDER_TYPES = ['glossary', 'milestones', 'ribbons']
+const PLACEHOLDER_TYPES = ['milestones', 'ribbons']
 
 hr('1. THE REAL DATASETS PASS')
 const real = buildCurated()
@@ -32,7 +32,14 @@ const real = buildCurated()
   for (const type of EXPECTED_TYPES) {
     const records = JSON.parse(real.outputs.get(type) ?? '{"records":[]}').records
     check(`${type}: at least one record`, records.length > 0, `${records.length}`)
-    if (PLACEHOLDER_TYPES.includes(type)) check(`${type}: every record is marked "example": true (no real data yet)`, records.every((r) => r.example === true))
+    // The glossary holds real, sourced records since W4-4 (2026-12-19).
+    if (type === 'glossary') {
+      check('glossary: no record is an example, every one names its source and category', records.every((r) => r.example !== true && r.source && r.category), `${records.length} terms`)
+      check('glossary: about 40 terms in seven categories (owner default 16)', records.length >= 35 && new Set(records.map((r) => r.category)).size === 7, `${records.length} / ${new Set(records.map((r) => r.category)).size}`)
+      const ids = new Set(records.map((r) => r.id))
+      const dangling = records.flatMap((r) => (r.related ?? []).filter((x) => !ids.has(x)).map((x) => `${r.id}→${x}`))
+      check('glossary: every "related" id exists', dangling.length === 0, dangling.join(', '))
+    } else if (PLACEHOLDER_TYPES.includes(type)) check(`${type}: every record is marked "example": true (no real data yet)`, records.every((r) => r.example === true))
     else check(`${type}: no record is marked "example"`, records.every((r) => r.example !== true))
     check(`${type}: records sorted by id`, records.every((r, i) => i === 0 || records[i - 1].id < r.id))
   }
