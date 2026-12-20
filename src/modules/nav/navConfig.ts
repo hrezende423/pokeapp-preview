@@ -160,6 +160,8 @@ export const NAV_TABS: readonly NavTab[] = [
       { id: 'breeding-planner', label: 'Breeding Planner' },
       /* W2-4: in the dropdown too, not only the Tools index (owner, 2026-12-20). */
       { id: 'tool-progression', label: 'Progression Guide' },
+      /* W4-3, the same way. */
+      { id: 'tool-achievements', label: 'Achievements' },
     ],
   },
 ]

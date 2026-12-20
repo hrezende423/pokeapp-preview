@@ -1959,6 +1959,7 @@ try {
           'Team Matchup',
           'Breeding Planner',
           'Progression Guide',
+          'Achievements',
         ]),
     tools.labels.join(','),
   )
