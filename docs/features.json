@@ -494,9 +494,10 @@
     ],
     "steps": [
       "npm run check -- --since <base> on feature/training",
-      "suites: training 27/27; tools, ds, less-text, store pass"
+      "suites: training 27/27; tools, ds, less-text, store pass",
+      "PARKED by the owner 2026-12-20 (rethink later): page unrouted, verify:training unlisted"
     ],
-    "passes": true,
+    "passes": false,
     "evidence": "verify-training 27/27: Stat Exp from base stats (Gen 2 Special = base Sp. Atk), EV yields, Pokérus and Macho Brace ×2, Power items +4 before doubling, caps 65,535 / 252 / 510, vitamins 2,560 under 25,600 and 10 up to 100; the old stub line opens Training; defeats, Undo and a vitamin add up on screen; the session survives a reload; Save writes the entry's effort and clears the session; 390 px"
   },
   {
