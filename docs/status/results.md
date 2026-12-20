@@ -287,3 +287,13 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Assumption: level cap = the boss's highest party level (Roxanne 15 ... Wallace 58), shown as a note; the rule only informs, nothing is enforced.
 - Not done: over-cap warning on party levels (the run does not store party levels after the catch); Collection link.
 - Checked: tsc, eslint, `verify:nuzlocke` 60/60; browser at 390 px: boss/undo/prep, Soul Link catch, partner died note, no horizontal scroll.
+
+## W4-3 Achievements (2026-12-20, `feature/achievements`, stacked on `feature/progression`)
+
+- 21 curated achievements (`scripts/curated/achievements/`), each naming a coded rule and a source; the rules are in `tools/achievements/achievementRules.ts`. Nothing is ticked on the page; badges come from the Progression Guide.
+- Placed in Tools → planners beside the Progression Guide, not a Playthrough tab (same reason as W2-4).
+- Scope is the selected generation: Collection entries, teams and Builds of that generation; badges of its games; Nuzlocke runs whose game is in it.
+- Not built on the Nuzlocke branch: the page reads the `nuzlocke` document through the registry when it is defined, else its storage key (`pokeapp:nuzlocke:v1`), counting runs and those with status `completed`. Once both branches meet, nothing changes.
+- Frontier streak = wins logged in one Emerald Challenge Tracker run (a loss ends a run). Gen 3 only; Gen 4 game logs have another shape and are not counted.
+- Regional dex = the generation's default game's (PokéAPI): Yellow Kanto 151, Crystal Johto 251, Emerald Hoenn 202, HeartGold/SoulSilver Johto 256.
+- Ribbon Master = the Collection Pokémon nearest to every ribbon earnable in its own game (W4-2 counts).

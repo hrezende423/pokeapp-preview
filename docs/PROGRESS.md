@@ -40,3 +40,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-19 | W2-4 Progression Guide (Tools planners): per-game path from the Trainer Dex bundles, badge ticks | `feature/progression` | — | progression, tools, less-text, app, infra | preview only |
 - Nuzlocke slice 3 (Repel planner, Emerald rule verified against pokeemerald) — `feature/nuzlocke-repel`, preview only
 - Nuzlocke slice 4 (level cap + pre-battle prep + run dashboard with bosses, Soul Link partner log) — `feature/nuzlocke-heavy`, preview only
+| 2026-12-20 | W4-3 Achievements (Tools planners): Pokédex completion, trainer card, 21 curated achievements from saved data | `feature/achievements` | — | achievements, curated, tools, app, infra, less-text, pokedex, species-page, ux | preview only |

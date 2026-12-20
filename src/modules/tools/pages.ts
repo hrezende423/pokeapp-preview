@@ -40,6 +40,7 @@ export const TOOLS_PAGES = [
   { id: 'tool-counters', label: 'Counters' },
   { id: 'training-optimization', label: 'Training' },
   { id: 'tool-progression', label: 'Progression Guide' },
+  { id: 'tool-achievements', label: 'Achievements' },
 ] as const
 
 export type ToolsPageId = (typeof TOOLS_PAGES)[number]['id']
@@ -111,6 +112,9 @@ const COMPONENTS: Record<ToolsPageId, ComponentType> = {
   'tool-pike': lazyTool(() => import('./pike/PikeTool').then((m) => ({ default: m.PikeTool }))),
   'tool-progression': lazyTool(() =>
     import('./progression/ProgressionTool').then((m) => ({ default: m.ProgressionTool })),
+  ),
+  'tool-achievements': lazyTool(() =>
+    import('./achievements/AchievementsTool').then((m) => ({ default: m.AchievementsTool })),
   ),
   'training-optimization': lazyTool(() =>
     import('./training/TrainingTool').then((m) => ({ default: m.TrainingTool })),

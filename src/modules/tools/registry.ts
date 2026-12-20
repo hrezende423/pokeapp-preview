@@ -201,6 +201,15 @@ export const TOOLS: readonly ToolEntry[] = [
     target: { kind: 'page', id: 'tool-progression' },
   },
   {
+    key: 'achievements',
+    n: 28,
+    label: 'Achievements',
+    group: 'planners',
+    blurb: 'Pokédex completion, a trainer card and about twenty achievements, worked out from what you have saved.',
+    gate: GEN_1_4,
+    target: { kind: 'page', id: 'tool-achievements' },
+  },
+  {
     key: 'training',
     n: 26,
     label: 'Training',

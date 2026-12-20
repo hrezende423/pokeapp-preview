@@ -20,7 +20,7 @@ function check(label, ok, detail = '') {
 }
 
 const FIXTURES = join(CURATED_ROOT, '__fixtures__')
-const EXPECTED_TYPES = ['glossary', 'milestones', 'nuzlocke-areas', 'nuzlocke-unlocks', 'ribbons']
+const EXPECTED_TYPES = ['achievements', 'glossary', 'milestones', 'nuzlocke-areas', 'nuzlocke-unlocks', 'ribbons']
 // Types that still hold only placeholders. The Nuzlocke types carry real, sourced records.
 const PLACEHOLDER_TYPES = ['milestones']
 
@@ -45,6 +45,9 @@ const real = buildCurated()
       check('ribbons: no record is an example, every one names its source and group', records.every((r) => r.example !== true && r.source && r.group))
       check('ribbons: earnable per game — RS 25, Emerald 25, FRLG 1, DPPt 39, HGSS 15', earnable('ruby-sapphire') === 25 && earnable('emerald') === 25 && earnable('firered-leafgreen') === 1 && earnable('platinum') === 39 && earnable('heartgold-soulsilver') === 15, ['ruby-sapphire', 'emerald', 'firered-leafgreen', 'platinum', 'heartgold-soulsilver'].map(earnable).join('/'))
       check('ribbons: event ribbons are earnable nowhere (listed, not counted)', records.filter((r) => r.group === 'event').every((r) => Object.values(r.generations).every((g) => (g.games ?? []).length === 0)))
+    } else if (type === 'achievements') {
+      // Real records since W4-3 (2026-12-20): each a coded rule over saved data (owner default 35).
+      check('achievements: about 20, none an example, every one names its rule and source', records.length >= 18 && records.every((r) => r.example !== true && r.rule && r.source), `${records.length}`)
     } else if (PLACEHOLDER_TYPES.includes(type)) check(`${type}: every record is marked "example": true (no real data yet)`, records.every((r) => r.example === true))
     else check(`${type}: no record is marked "example"`, records.every((r) => r.example !== true))
     check(`${type}: records sorted by id`, records.every((r, i) => i === 0 || records[i - 1].id < r.id))
