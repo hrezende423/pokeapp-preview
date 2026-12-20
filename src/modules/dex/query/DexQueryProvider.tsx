@@ -15,6 +15,7 @@ import {
   itemEntries,
   moveEntries,
   natureEntries,
+  glossaryEntries,
   speciesEntries,
 } from '../entrySources'
 import { trainerEntries, useTrainerPartition, useTrainerdexGame } from '../trainerEntries'
@@ -43,8 +44,10 @@ import {
   itemdexSections,
   movedexSections,
   trainerdexSections,
+  glossarySections,
 } from './registries'
 import { useDexQuery } from './useDexQuery'
+import { useGlossary } from '../../../data/glossary'
 
 /**
  * One query for whichever dex is on screen, owned above the app bar.
@@ -125,6 +128,12 @@ export function DexQueryProvider({ children }: { children: ReactNode }) {
     () => (trainerPartition ? trainerEntries(trainerPartition) : []),
     [trainerPartition],
   )
+  /* The Glossary's rows: its curated file loads the first time the dex opens. */
+  const glossaryLoad = useGlossary(moduleId === 'glossary')
+  const glossaryRows = useMemo(
+    () => (glossaryLoad.status === 'ready' ? glossaryEntries({ generation, isAll }) : []),
+    [glossaryLoad.status, generation, isAll],
+  )
 
   /*
     THE TEAM BUILDER'S TWO LIBRARIES, which are lists too. Which one is on screen
@@ -203,6 +212,9 @@ export function DexQueryProvider({ children }: { children: ReactNode }) {
         return erase('naturedex', natureEntries(scope), [], [], null)
       case 'breedingdex':
         return erase('breedingdex', eggGroupEntries(scope), breedingdexSections(), [], null)
+      case 'glossary':
+        // No sort fields: grouped by category, alphabetical within each.
+        return erase('glossary', glossaryRows, glossarySections(), [], null)
       case 'trainerdex':
         return erase(
           'trainerdex',
@@ -217,7 +229,7 @@ export function DexQueryProvider({ children }: { children: ReactNode }) {
         // bar shows no filters and no sort.
         return EMPTY
     }
-  }, [moduleId, generation, isAll, availableTypes, trainerRows, tbList, tbData])
+  }, [moduleId, generation, isAll, availableTypes, trainerRows, glossaryRows, tbList, tbData])
 
   const query = useDexQuery({
     entries: config.entries,

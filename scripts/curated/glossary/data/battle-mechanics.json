@@ -1,0 +1,130 @@
+[
+  {
+    "id": "stab",
+    "term": "STAB",
+    "category": "Battle mechanics",
+    "definition": "Same-type attack bonus: a move of one of the user's own types does 1.5× damage.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Same-type_attack_bonus",
+    "related": ["type-effectiveness", "ability"],
+    "generations": {
+      "1": {}, "2": {}, "3": {},
+      "4": { "note": "Adaptability makes the bonus 2×." },
+      "5": { "note": "Adaptability makes the bonus 2×." },
+      "6": { "note": "Adaptability makes the bonus 2×." },
+      "7": { "note": "Adaptability makes the bonus 2×." },
+      "8": { "note": "Adaptability makes the bonus 2×." },
+      "9": { "note": "Adaptability makes the bonus 2×." }
+    }
+  },
+  {
+    "id": "critical-hit",
+    "term": "Critical hit",
+    "category": "Battle mechanics",
+    "definition": "A hit that does extra damage and ignores some stat changes. Its chance and its bonus changed over the generations.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Critical_hit",
+    "related": ["stat-stages"],
+    "generations": {
+      "1": { "note": "The chance comes from the user's base Speed. The damage roughly doubles (the level counts twice), and every stat stage is ignored." },
+      "2": { "note": "2× damage; base chance 17/256." },
+      "3": { "note": "2× damage; base chance 1/16." },
+      "4": { "note": "2× damage; base chance 1/16." },
+      "5": { "note": "2× damage; base chance 1/16." },
+      "6": { "note": "1.5× damage; base chance 1/16." },
+      "7": { "note": "1.5× damage; base chance 1/24." },
+      "8": { "note": "1.5× damage; base chance 1/24." },
+      "9": { "note": "1.5× damage; base chance 1/24." }
+    }
+  },
+  {
+    "id": "type-effectiveness",
+    "term": "Type effectiveness",
+    "category": "Battle mechanics",
+    "definition": "A move does 2× damage to a type weak to it, ½× to one that resists it and nothing to one immune to it. Against two types the two multiply.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Type",
+    "related": ["stab"],
+    "generations": {
+      "1": { "note": "15 types. Ghost moves do nothing to Psychic (a bug), Bug and Poison are super effective on each other, and Ice is neutral on Fire." },
+      "2": { "note": "Dark and Steel join: 17 types." },
+      "3": { "note": "17 types." },
+      "4": { "note": "17 types." },
+      "5": { "note": "17 types." },
+      "6": { "note": "Fairy joins: 18 types. Steel no longer resists Ghost or Dark." },
+      "7": { "note": "18 types." },
+      "8": { "note": "18 types." },
+      "9": { "note": "18 types." }
+    }
+  },
+  {
+    "id": "accuracy",
+    "term": "Accuracy and evasion",
+    "category": "Battle mechanics",
+    "definition": "A move hits with its accuracy, scaled by the user's accuracy stage against the target's evasion stage.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Accuracy",
+    "related": ["stat-stages"],
+    "generations": {
+      "1": { "note": "Even a 100% move misses 1 time in 256." },
+      "2": {}, "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {}
+    }
+  },
+  {
+    "id": "priority",
+    "term": "Priority",
+    "category": "Battle mechanics",
+    "definition": "Moves with higher priority go first, whatever the Speed; within the same priority the faster Pokémon moves first.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Priority",
+    "related": ["speed-tie"],
+    "allGenerations": true
+  },
+  {
+    "id": "speed-tie",
+    "term": "Speed tie",
+    "category": "Battle mechanics",
+    "definition": "Two Pokémon with the same Speed and priority: which one moves first is decided at random, 50/50, each turn.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Speed",
+    "related": ["priority"],
+    "allGenerations": true
+  },
+  {
+    "id": "weather",
+    "term": "Weather",
+    "category": "Battle mechanics",
+    "definition": "A field condition that changes damage and some moves and abilities while it lasts.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Weather",
+    "generations": {
+      "2": { "note": "Rain, harsh sunlight and sandstorm, from moves only, for 5 turns." },
+      "3": { "note": "Hail joins, and abilities such as Drizzle start weather." },
+      "4": { "note": "Rain, sunlight, sandstorm and hail." },
+      "5": { "note": "Rain, sunlight, sandstorm and hail." },
+      "6": { "note": "Rain, sunlight, sandstorm and hail." },
+      "7": { "note": "Rain, sunlight, sandstorm and hail." },
+      "8": { "note": "Rain, sunlight, sandstorm and hail." },
+      "9": { "note": "Snow replaces hail: no damage, Ice types' Defense ×1.5." }
+    }
+  },
+  {
+    "id": "entry-hazards",
+    "term": "Entry hazards",
+    "category": "Battle mechanics",
+    "definition": "Traps laid on the opponent's side that hurt or affect each Pokémon as it switches in.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Entry_hazard",
+    "generations": {
+      "2": { "note": "Spikes only, one layer." },
+      "3": { "note": "Spikes, up to three layers." },
+      "4": { "note": "Stealth Rock and Toxic Spikes join Spikes." },
+      "5": { "note": "Spikes, Stealth Rock and Toxic Spikes." },
+      "6": { "note": "Sticky Web joins." },
+      "7": { "note": "Spikes, Stealth Rock, Toxic Spikes and Sticky Web." },
+      "8": { "note": "Spikes, Stealth Rock, Toxic Spikes and Sticky Web." },
+      "9": { "note": "Spikes, Stealth Rock, Toxic Spikes and Sticky Web." }
+    }
+  },
+  {
+    "id": "stat-stages",
+    "term": "Stat stages",
+    "category": "Battle mechanics",
+    "definition": "In-battle boosts and drops, from −6 to +6. Each stage up multiplies the stat by (2 + n) / 2, each stage down by 2 / (2 + n). They end when the Pokémon switches out.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Stat_modifier",
+    "related": ["critical-hit", "accuracy"],
+    "allGenerations": true
+  }
+]

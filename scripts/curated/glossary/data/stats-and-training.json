@@ -1,0 +1,152 @@
+[
+  {
+    "id": "base-stats",
+    "term": "Base stats",
+    "category": "Stats & training",
+    "definition": "A species' fixed value for each stat. With the level, IVs, EVs and nature they give a Pokémon's actual stats.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Base_stats",
+    "related": ["dvs-and-ivs", "effort-values", "nature"],
+    "generations": {
+      "1": { "note": "One Special stat, for both attacking and defending." },
+      "2": { "note": "Special splits into Sp. Atk and Sp. Def." },
+      "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {}
+    }
+  },
+  {
+    "id": "dvs-and-ivs",
+    "term": "DVs and IVs",
+    "category": "Stats & training",
+    "definition": "Each Pokémon's own per-stat potential, fixed when it is caught or hatched.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Individual_values",
+    "related": ["hidden-power", "shiny", "base-stats"],
+    "generations": {
+      "1": { "note": "DVs, 0–15, for Attack, Defense, Speed and Special; the HP DV is built from the other four." },
+      "2": { "note": "DVs, 0–15, as in Gen 1; they also decide gender, shininess and Hidden Power." },
+      "3": { "note": "IVs, 0–31, one for each of the six stats." },
+      "4": { "note": "IVs, 0–31, one for each of the six stats." },
+      "5": { "note": "IVs, 0–31, one for each of the six stats." },
+      "6": { "note": "IVs, 0–31, one for each of the six stats." },
+      "7": { "note": "IVs, 0–31, one for each of the six stats." },
+      "8": { "note": "IVs, 0–31, one for each of the six stats." },
+      "9": { "note": "IVs, 0–31, one for each of the six stats." }
+    }
+  },
+  {
+    "id": "stat-exp",
+    "term": "Stat Exp",
+    "category": "Stats & training",
+    "definition": "Gen 1–2's training value: each Pokémon defeated adds its base stats to the winner's Stat Exp, up to 65,535 in each stat.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Effort_values",
+    "related": ["effort-values", "vitamin", "pokerus"],
+    "generations": { "1": {}, "2": {} }
+  },
+  {
+    "id": "effort-values",
+    "term": "Effort values (EVs)",
+    "category": "Stats & training",
+    "definition": "From Gen 3, the training value: each Pokémon defeated gives its EV yield. Every 4 EVs is one stat point at level 100; 510 in all.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Effort_values",
+    "related": ["ev-yield", "stat-exp", "vitamin", "pokerus"],
+    "generations": {
+      "3": { "note": "Up to 255 in one stat." },
+      "4": { "note": "Up to 255 in one stat." },
+      "5": { "note": "Up to 255 in one stat." },
+      "6": { "note": "Up to 252 in one stat." },
+      "7": { "note": "Up to 252 in one stat." },
+      "8": { "note": "Up to 252 in one stat." },
+      "9": { "note": "Up to 252 in one stat." }
+    }
+  },
+  {
+    "id": "ev-yield",
+    "term": "EV yield",
+    "category": "Stats & training",
+    "definition": "The effort values a species gives when it is defeated: 1 to 3 points in one or more stats.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_effort_value_yield",
+    "related": ["effort-values"],
+    "generations": { "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {} }
+  },
+  {
+    "id": "nature",
+    "term": "Nature",
+    "category": "Stats & training",
+    "definition": "One of 25 personalities: it raises one stat by 10% and lowers another by 10%. Five are neutral and change nothing.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Nature",
+    "related": ["personality-value", "base-stats"],
+    "generations": {
+      "3": { "note": "Decided by the personality value." },
+      "4": { "note": "Decided by the personality value." },
+      "5": {}, "6": {}, "7": {},
+      "8": { "note": "Mints change which stats a nature affects." },
+      "9": { "note": "Mints change which stats a nature affects." }
+    }
+  },
+  {
+    "id": "hidden-power",
+    "term": "Hidden Power",
+    "category": "Stats & training",
+    "definition": "A move whose type, and in early games its power, comes from the user's DVs or IVs.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Hidden_Power_(move)",
+    "related": ["dvs-and-ivs"],
+    "generations": {
+      "2": { "note": "Power 31–70, from the DVs." },
+      "3": { "note": "Power 30–70, from the IVs." },
+      "4": { "note": "Power 30–70, from the IVs." },
+      "5": { "note": "Power 30–70, from the IVs." },
+      "6": { "note": "Power is always 60." },
+      "7": { "note": "Power is always 60." }
+    }
+  },
+  {
+    "id": "growth-rate",
+    "term": "Growth rate",
+    "category": "Stats & training",
+    "definition": "How much experience a species needs to level up: each group has its own total for level 100.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+    "related": ["experience-yield"],
+    "generations": {
+      "1": { "note": "Four groups: Fast, Medium Fast, Medium Slow and Slow." },
+      "2": { "note": "Four groups: Fast, Medium Fast, Medium Slow and Slow." },
+      "3": { "note": "Erratic and Fluctuating join: six groups." },
+      "4": { "note": "Six groups." },
+      "5": { "note": "Six groups." },
+      "6": { "note": "Six groups." },
+      "7": { "note": "Six groups." },
+      "8": { "note": "Six groups." },
+      "9": { "note": "Six groups." }
+    }
+  },
+  {
+    "id": "experience-yield",
+    "term": "Experience yield",
+    "category": "Stats & training",
+    "definition": "The experience a Pokémon gives when it is defeated, from its species' base experience and its level.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Experience",
+    "related": ["growth-rate"],
+    "generations": {
+      "1": {}, "2": {}, "3": {}, "4": {},
+      "5": { "note": "Scaled by the two Pokémon's levels: a lower-level winner gets more." },
+      "6": { "note": "No level scaling." },
+      "7": { "note": "Scaled by the two Pokémon's levels again." },
+      "8": { "note": "Scaled by the two Pokémon's levels." },
+      "9": { "note": "Scaled by the two Pokémon's levels." }
+    }
+  },
+  {
+    "id": "friendship",
+    "term": "Friendship",
+    "category": "Stats & training",
+    "definition": "How attached a Pokémon is to its trainer, from 0 to 255. Some species evolve by it, and Return and Frustration take their power from it.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Friendship",
+    "generations": { "2": {}, "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {} }
+  },
+  {
+    "id": "pokerus",
+    "term": "Pokérus",
+    "category": "Stats & training",
+    "definition": "A rare, harmless virus that doubles the Stat Exp or EVs a Pokémon gains. It spreads to party neighbours and wears off after a few days; a cured Pokémon gains normally again and cannot catch it twice.",
+    "source": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9rus",
+    "related": ["stat-exp", "effort-values"],
+    "generations": { "2": {}, "3": {}, "4": {}, "5": {}, "6": {}, "7": {}, "8": {}, "9": {} }
+  }
+]

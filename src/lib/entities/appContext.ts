@@ -36,6 +36,7 @@ import type { NavLocation } from '../../modules/nav/navHistory'
 import { readData } from '../../modules/team-builder/store'
 import { gameLabel, gamesInGeneration } from '../../modules/version-group/games'
 import type { EntityContext } from './engine'
+import { peekGlossary, termInGeneration } from '../../data/glossary'
 
 const scopedIndex = new Map<string, Map<number, unknown>>()
 
@@ -114,6 +115,15 @@ export const appContext: EntityContext = {
       return gamesInGeneration(generation).find((v) => v.name === id) ?? null
     },
     label: (v) => gameLabel(v.name),
+  },
+
+  /* A term resolves once the Glossary has loaded, and only in a generation it covers. */
+  glossary: {
+    get: ({ id }, generation) => {
+      const t = peekGlossary()?.find((x) => x.id === id) ?? null
+      return t && (generation == null || termInGeneration(t, generation)) ? t : null
+    },
+    label: (t) => t.term,
   },
 }
 

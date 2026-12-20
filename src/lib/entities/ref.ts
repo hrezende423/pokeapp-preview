@@ -27,6 +27,7 @@ export const ENTITY_KINDS = [
   'trainer',
   'route',
   'game',
+  'glossary',
   'playthrough',
 ] as const
 
@@ -41,6 +42,7 @@ export type EntityRef =
   | { kind: 'trainer'; game: string; id: string }
   | { kind: 'route'; id: number }
   | { kind: 'game'; id: string }
+  | { kind: 'glossary'; id: string }
   | { kind: 'playthrough'; id: string }
 
 export type RefOf<K extends EntityKind> = Extract<EntityRef, { kind: K }>
@@ -79,6 +81,7 @@ export function isValidRef(ref: EntityRef): boolean {
         TRAINER_ID.test(ref.id)
       )
     case 'game':
+    case 'glossary':
       return typeof ref.id === 'string' && GAME.test(ref.id)
   }
 }
