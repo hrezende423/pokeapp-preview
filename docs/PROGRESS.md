@@ -39,3 +39,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-19 | W4-2 Ribbons: sourced Gen 3–4 ribbons, a Collection region, Ribbon Master per game | `feature/ribbons` | — | ribbons 15/15; curated (ribbon counts), collection, tools, less-text pass | preview only |
 | 2026-12-19 | W2-4 Progression Guide (Tools planners): per-game path from the Trainer Dex bundles, badge ticks | `feature/progression` | — | progression, tools, less-text, app, infra | preview only |
 - Nuzlocke slice 3 (Repel planner, Emerald rule verified against pokeemerald) — `feature/nuzlocke-repel`, preview only
+- Nuzlocke slice 4 (level cap + pre-battle prep + run dashboard with bosses, Soul Link partner log) — `feature/nuzlocke-heavy`, preview only
