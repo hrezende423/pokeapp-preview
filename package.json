@@ -43,6 +43,7 @@
     "verify:glossary": "node scripts/verify-glossary.mjs",
     "verify:training": "node scripts/verify-training.mjs",
     "verify:ribbons": "node scripts/verify-ribbons.mjs",
+    "verify:progression": "node scripts/verify-progression.mjs",
     "verify:team-transfer": "node scripts/verify-team-transfer.mjs",
     "verify:collection": "node scripts/verify-collection.mjs",
     "audit:bw-sprites": "node scripts/audit-bw-sprites.mjs",

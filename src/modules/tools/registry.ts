@@ -192,6 +192,15 @@ export const TOOLS: readonly ToolEntry[] = [
     target: { kind: 'page', id: 'tool-threats' },
   },
   {
+    key: 'progression',
+    n: 27,
+    label: 'Progression Guide',
+    group: 'planners',
+    blurb: 'A game’s path to the Champion: rivals, villains, every Gym with its level check, the Elite Four; tick your badges.',
+    gate: GEN_1_4,
+    target: { kind: 'page', id: 'tool-progression' },
+  },
+  {
     key: 'training',
     n: 26,
     label: 'Training',

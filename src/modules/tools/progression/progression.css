@@ -1,0 +1,93 @@
+/* W2-4 Progression Guide (mockup public/mockups/progression-guide.html). Milestones are
+   hairline rows with no row gap; a done milestone is muted (no colour, no badge). */
+.pg {
+  display: grid;
+  gap: var(--space-4);
+}
+.pg-summary {
+  display: grid;
+  grid-template-areas: 'count bar info';
+  grid-template-columns: auto minmax(0, 20rem) auto;
+  align-items: center;
+  justify-content: start;
+  gap: var(--space-4);
+  font-size: var(--font-style-label-size);
+}
+.pg-bar {
+  grid-area: bar;
+  display: block;
+  height: var(--size-bar-height);
+  background: var(--color-data-track);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.pg-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-data-fill);
+}
+.pg-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg-ms {
+  display: grid;
+  grid-template-areas:
+    'tick no title kind'
+    'tick no refs refs';
+  grid-template-columns: var(--space-6) var(--space-8) minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width-thin) solid var(--color-border-hairline);
+  font-size: var(--font-style-label-size);
+}
+.pg-tick {
+  grid-area: tick;
+  align-self: center;
+}
+.pg-tick input {
+  accent-color: var(--color-text-default);
+  margin: 0;
+}
+.pg-no {
+  grid-area: no;
+  color: var(--color-text-muted);
+}
+.pg-title {
+  grid-area: title;
+}
+.pg-kind {
+  grid-area: kind;
+  text-align: right;
+  font-size: var(--font-style-label-caps-size);
+  letter-spacing: var(--font-tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.pg-refs {
+  grid-area: refs;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+}
+.pg-refs .num {
+  font-size: inherit;
+}
+.pg-ms[data-done='true'] .pg-title {
+  color: var(--color-text-muted);
+}
+@media (max-width: 600px) {
+  .pg-ms {
+    grid-template-areas:
+      'tick no title'
+      'tick no kind'
+      'tick no refs';
+    grid-template-columns: var(--space-6) var(--space-6) minmax(0, 1fr);
+  }
+  .pg-kind {
+    text-align: left;
+  }
+}
