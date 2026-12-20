@@ -61,7 +61,7 @@ hr('1. HATCH STEPS PER GAME (U-2)')
   check('other species read PokeAPI unchanged', H.eggCyclesForGeneration(bulbasaur, 2) === 20)
 }
 
-hr('2. BREEDING PLANNER TABS (W2-5): compatibility, the Egg, bridges, rules')
+hr('2. BREEDING PLANNER TABS (W2-5): compatibility, the Egg, rules')
 {
   const R = await importTs('src/modules/tools/breeding/breedingRules.ts')
   // Minimal species, with the bundle's ids and fields (egg groups: 1 Monster, 2 Water 1, 5 Field, 6 Fairy, 13 Ditto, 14 Dragon, 15 Undiscovered).
@@ -91,9 +91,6 @@ hr('2. BREEDING PLANNER TABS (W2-5): compatibility, the Egg, bridges, rules')
   const az3 = R.eggOf(g(183), byId, 3)
   check('Gen 3: a Marill mother lays Marill, Azurill only with Sea Incense', az3.species === 183 && az3.incense?.species === 298 && az3.incense.item === 'Sea Incense')
   check('Gen 2 has no incense rule: Marill lays… its lowest stage in the list (Azurill absent in Gen 2 lists)', R.eggOf(g(183), new Map([[183, g(183)]]), 2).species === 183)
-  const bridges = R.eggGroupBridges(list)
-  check('bridges: Monster–Water 1 is one species (Squirtle), Field–Fairy one (Pikachu)', bridges.some((b) => b.a === 1 && b.b === 2 && same(b.species, [7])) && bridges.some((b) => b.a === 5 && b.b === 6 && same(b.species, [25])))
-  check('bridges skip Ditto and Undiscovered', !bridges.some((b) => [13, 15].includes(b.a) || [13, 15].includes(b.b)))
   const steps = R.RULE_ROWS.find((r) => r.label === 'Steps per cycle').values
   check('rules: steps per cycle read the pret table (256, 256, 256, 255)', same([steps.gen2, steps.gen3, steps.emerald, steps.gen4], ['256', '256', '256', '255']))
   const fb = R.RULE_ROWS.find((r) => r.label === 'Flame Body halves').values

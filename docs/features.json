@@ -400,7 +400,7 @@
     "category": "functional",
     "description": "Breeding gaps: compatibility checker, Ditto reference, egg move planner, per-game ruleset, egg group graph, Sketch planner (last)",
     "doneWhen": [
-      "The Breeding Planner has Compatibility, Egg moves (up to 4), Ditto, Rules and Egg groups tabs inside its game row",
+      "The Breeding Planner has Compatibility, Egg moves (up to 4) and Rules tabs inside its game row (the owner removed Ditto and Egg groups, 2026-12-20)",
       "Answers come from the generation's species, the game's learnsets and encounters, and cited rules"
     ],
     "notDoing": [
@@ -413,7 +413,7 @@
       "suites: breeding PASS (W2-5 §2, 18 checks); tools 358/358; less-text 58/58"
     ],
     "passes": true,
-    "evidence": "verify-breeding §2: compatibility (shared group, genderless, Undiscovered, Ditto, same-gender), the Egg at its lowest stage, incense babies, bridges, rule rows from the pret table; verify-tools: up to four egg moves, Compatibility Charmander + Squirtle in Platinum, Magnemite + Ditto instead, Ditto's HGSS locations from the encounters, the game's rules column marked, bridges most first, 390 px"
+    "evidence": "verify-breeding §2: compatibility (shared group, genderless, Undiscovered, Ditto, same-gender), the Egg at its lowest stage, incense babies, rule rows from the pret table; verify-tools: up to four egg moves, Compatibility Charmander + Squirtle in Platinum, Magnemite + Ditto instead, the game's rules column marked, exactly three tabs, 390 px"
   },
   {
     "id": "W3-1",

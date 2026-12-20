@@ -1,32 +1,25 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { InfoTip } from '../../../components/ds/InfoTip'
 import { Tabs } from '../../../components/ds/Navigation'
 import { SelectField } from '../../../components/ds/SelectField'
-import { getEggGroup, getLocation, getMove, getSpecies, loadEncounters, type Species } from '../../../data'
+import { getEggGroup, getMove, getSpecies, type Species } from '../../../data'
 import { speciesEntries } from '../../dex/entrySources'
 import { hatchFacts } from '../../pokedex/speciesFacts'
 import { findTool } from '../registry'
 import { ToolInputs, ToolResult, ToolShell } from '../ToolShell'
 import { useLearnRows } from '../useLearnRows'
 import { breedingChain, eggMovesOf, hatchlings, type BreedingResult, type Chain } from './breedingMath'
-import {
-  columnOf,
-  compatibility,
-  DITTO_ID,
-  eggGroupBridges,
-  RULE_COLUMNS,
-  RULE_ROWS,
-  type EggSpecies,
-} from './breedingRules'
+import { columnOf, compatibility, RULE_COLUMNS, RULE_ROWS, type EggSpecies } from './breedingRules'
 
 const TOOL = findTool('16')!
 
 /**
  * #16 Breeding Planner (W2-5, mockup public/mockups/breeding-planner.html,
- * owner-approved 2026-12-19): five tabs inside the tool's game row (no new
+ * owner-approved 2026-12-19): three tabs inside the tool's game row (no new
  * selector). Egg moves is the original breeding chain, now for up to four moves.
+ * The Ditto and Egg groups tabs were removed by the owner (2026-12-20).
  */
-const TABS = ['Compatibility', 'Egg moves', 'Ditto', 'Rules', 'Egg groups'] as const
+const TABS = ['Compatibility', 'Egg moves', 'Rules'] as const
 type Tab = (typeof TABS)[number]
 
 export function BreedingTool() {
@@ -42,9 +35,7 @@ export function BreedingTool() {
             <div data-layout="breeding-body" data-testid={`brd-panel-${tab.toLowerCase().replace(/\s+/g, '-')}`}>
               {tab === 'Compatibility' && <CompatibilityTab key={`${generation}-${game.name}`} generation={generation} game={game.name} />}
               {tab === 'Egg moves' && <EggMovesTab key={`${generation}-${game.name}`} generation={generation} game={game.name} />}
-              {tab === 'Ditto' && <DittoTab key={game.name} game={game.name} />}
               {tab === 'Rules' && <RulesTab game={game.name} />}
-              {tab === 'Egg groups' && <EggGroupsTab generation={generation} />}
             </div>
           </>
         ) : null
@@ -308,59 +299,6 @@ function ChainRow({ chain, target, index, prefix = 'brd-chain' }: { chain: Chain
   )
 }
 
-// ---------------------------------------------------------------------- Ditto
-
-function DittoTab({ game }: { game: string }) {
-  const [places, setPlaces] = useState<string[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  useEffect(() => {
-    let live = true
-    loadEncounters(game).then(
-      (p) => {
-        if (!live) return
-        const ids = [...new Set((p.bySpecies.get(DITTO_ID) ?? []).map((r) => r.location_id))]
-        setPlaces(ids.map((id) => getLocation(id)?.display_name ?? `#${id}`).sort())
-      },
-      (e: unknown) => live && setError(e instanceof Error ? e.message : String(e)),
-    )
-    return () => {
-      live = false
-    }
-  }, [game])
-  return (
-    <ToolResult reason={error}>
-      <div data-testid="brd-ditto">
-        <h2 className="calc-section-heading">
-          Ditto
-          <InfoTip label="About Ditto">
-            <p>
-              Breeds with any Pokémon outside the Undiscovered group, genderless ones included, and
-              never with another Ditto. The Egg is the other parent’s species, at its lowest stage.
-              Ditto passes no egg moves.
-            </p>
-          </InfoTip>
-        </h2>
-        <ul className="fact-rows">
-          <li>
-            <span className="fact-label">Breeds with</span>
-            <span className="fact-value">Any but Undiscovered and Ditto</span>
-          </li>
-          <li>
-            <span className="fact-label">Egg moves</span>
-            <span className="fact-value">None</span>
-          </li>
-          <li>
-            <span className="fact-label">Locations</span>
-            <span className="fact-value" data-testid="brd-ditto-places" data-count={places?.length ?? ''}>
-              {places == null ? 'Loading…' : places.length ? places.join(' · ') : 'Not found in the wild'}
-            </span>
-          </li>
-        </ul>
-      </div>
-    </ToolResult>
-  )
-}
-
 // ---------------------------------------------------------------------- Rules
 
 function RulesTab({ game }: { game: string }) {
@@ -396,47 +334,6 @@ function RulesTab({ game }: { game: string }) {
                     {r.values[c.id]}
                   </td>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </ToolResult>
-  )
-}
-
-// ----------------------------------------------------------------- Egg groups
-
-function EggGroupsTab({ generation }: { generation: number }) {
-  const { list } = useGenerationSpecies(generation)
-  const bridges = useMemo(() => eggGroupBridges(list), [list])
-  return (
-    <ToolResult>
-      <div className="tools-compare-scroll">
-        <table className="tools-compare" data-testid="brd-bridges">
-          <thead>
-            <tr>
-              <th scope="col">Group</th>
-              <th scope="col">Group</th>
-              <th scope="col" className="num">
-                Bridges
-                <InfoTip label="About bridges">
-                  <p>Species in both groups: the links a breeding chain crosses between them.</p>
-                </InfoTip>
-              </th>
-              <th scope="col">Species</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bridges.map((b) => (
-              <tr key={`${b.a}-${b.b}`} data-pair={`${b.a}-${b.b}`} data-count={b.species.length}>
-                <td>{groupName(b.a)}</td>
-                <td>{groupName(b.b)}</td>
-                <td className="num">{b.species.length}</td>
-                <td className="tools-blurb">
-                  {b.species.slice(0, 4).map(name).join(', ')}
-                  {b.species.length > 4 ? '…' : ''}
-                </td>
               </tr>
             ))}
           </tbody>
