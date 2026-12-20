@@ -140,6 +140,7 @@ export const NAV_TABS: readonly NavTab[] = [
       { id: 'nuzlocke-run', label: 'Run' },
       { id: 'nuzlocke-areas', label: 'Areas' },
       { id: 'nuzlocke-species', label: 'Species' },
+      { id: 'nuzlocke-repel', label: 'Repel' },
     ],
   },
   {

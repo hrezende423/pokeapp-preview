@@ -267,3 +267,8 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Inference, flagged in the records' source: the six Battle Tower Ability ribbons are given for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower, so HGSS counts them. Their "how" lines (Double / Multi / Pair / World) are short and generic, not exact streak counts.
 - A Gen 4 entry lists the Gen 3 ribbons as "other games" (carried over, not counted), behind "Events · other games (n)".
 - Contest ranks show in the games' order (Normal, Super/Great, Hyper/Ultra, Master), not by id.
+## Nuzlocke tracker, slice 3 Repel planner (`feature/nuzlocke-repel`)
+- Built: Repel tab (By lead level / By species) over walk, surf and Rock Smash rows; reproduces the mockup (Route 119 surf, lead 31 = Tentacool only; Pelipper cannot be isolated, overlap named).
+- Repel rule VERIFIED for Emerald against pret/pokeemerald `wild_encounter.c`: lead = first non-fainted, non-egg mon; walking, surfing and Rock Smash check it; fishing does NOT, so rods are not offered. Other games stay unverified.
+- Not done: time-of-day / swarm rows (Emerald has none; they arrive with a Gen 2/4 game); "manual override" (undefined beyond the existing Failed / Fled / Skip and unlock ticks: owner to say what is missing); route map overlay is the Areas map.
+- Checked: tsc, eslint, `verify:nuzlocke` 52/52; browser at 390 px.
