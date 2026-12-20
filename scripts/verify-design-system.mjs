@@ -1957,8 +1957,8 @@ try {
           'Type Coverage',
           'Compare Pokemon',
           'Team Matchup',
-          'Training',
           'Breeding Planner',
+          'Progression Guide',
         ]),
     tools.labels.join(','),
   )

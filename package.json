@@ -41,7 +41,6 @@
     "verify:less-text": "node scripts/verify-less-text.mjs",
     "verify:settings": "node scripts/verify-settings.mjs",
     "verify:glossary": "node scripts/verify-glossary.mjs",
-    "verify:training": "node scripts/verify-training.mjs",
     "verify:ribbons": "node scripts/verify-ribbons.mjs",
     "verify:progression": "node scripts/verify-progression.mjs",
     "verify:achievements": "node scripts/verify-achievements.mjs",
