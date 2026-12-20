@@ -13,8 +13,6 @@ export const SUITES_BY_PATH = [
   // U-1: the base generation and the per-visit pick live in the provider; Settings shows both.
   ['src/modules/version-group/', ['app', 'settings']],
   ['src/modules/settings/', ['settings']],
-  // W4-1: the Training tool, its maths and its session document.
-  ['src/modules/tools/training/', ['training']],
   // W4-4: the Glossary dex, its data, its search group and the species labels that link to it.
   ['src/data/glossary', ['glossary', 'search', 'entities']],
   ['src/modules/dex/Glossary', ['glossary']],
