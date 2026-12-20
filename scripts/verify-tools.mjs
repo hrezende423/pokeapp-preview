@@ -1170,6 +1170,8 @@ try {
   await page.waitForSelector('[data-testid="brd-result"]', { timeout: 60000 })
   const brdSteps = await page.$eval('[data-testid="brd-result"]', (e) => e.dataset.steps)
   check('on the page: Larvitar + Dragon Dance in Platinum is two breedings', brdSteps === '2', String(brdSteps))
+  const brdHatch = await page.$eval('[data-testid="brd-hatch"]', (e) => ({ steps: e.dataset.steps, text: e.textContent })).catch(() => null)
+  check('the target’s hatch steps for the game: Larvitar, 40 cycles in Platinum = 41 x 255', brdHatch?.steps === '10455' && /5,355 with Flame Body/.test(brdHatch.text), JSON.stringify(brdHatch))
   await page.screenshot({ path: shot('tool-16-breeding.png') })
   await selectGeneration(page, 1)
   await goToPage(page, 'tools', 'breeding-planner')

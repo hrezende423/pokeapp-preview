@@ -24,7 +24,7 @@ import {
   MAX_BASE_STAT,
   STAT_LABELS,
   evYield,
-  hatchSteps,
+  hatchFacts,
   heldItemsForScope,
   statTotal,
   titleCase,
@@ -256,7 +256,7 @@ export function SpeciesInfoTab({
     return raw ? chainForGeneration(raw, generation, species.id) : undefined
   }, [species.evolution_chain_id, species.id, generation])
   const ev = evYield(stats)
-  const steps = hatchSteps(species.hatch_counter)
+  const hatch = hatchFacts(species, generation, versionGroup?.name)
 
   /*
     EXPANDED: the chart alone, at the column's width. An early return rather than
@@ -416,13 +416,26 @@ export function SpeciesInfoTab({
             value={
               !breedingExists ? (
                 <span className="species-meta-none">—</span>
-              ) : species.hatch_counter != null ? (
-                <span data-testid="hatch-time">
-                  <span className="num">{species.hatch_counter}</span>
+              ) : hatch.cycles != null ? (
+                <span
+                  data-testid="hatch-time"
+                  data-cycles={hatch.cycles}
+                  data-steps={hatch.steps?.steps ?? ''}
+                  data-steps-flame-body={hatch.steps?.flameBody ?? ''}
+                >
+                  <span className="num">{hatch.cycles}</span>
                   <span className="move-unit">cycles</span>
-                  {steps != null && (
+                  {hatch.steps && (
                     <span className="species-meta-aside">
-                      ~<span className="num">{steps.toLocaleString('en-US')}</span> steps
+                      {hatch.steps.atMost && 'up to '}
+                      <span className="num">{hatch.steps.steps.toLocaleString('en-US')}</span> steps
+                      {hatch.steps.flameBody != null && (
+                        <>
+                          {' · '}
+                          <span className="num">{hatch.steps.flameBody.toLocaleString('en-US')}</span>{' '}
+                          with Flame Body
+                        </>
+                      )}
                     </span>
                   )}
                 </span>
