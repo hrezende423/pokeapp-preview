@@ -64,6 +64,8 @@ export interface EntryDraft {
   acquiredDate?: string
   acquiredMethod?: AcquireMethod | null
   pokerus?: Pokerus
+  /** Ribbon ids, ticked by hand (W4-2). */
+  ribbons?: string[]
 }
 
 export type EntryCheck =

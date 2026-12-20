@@ -259,3 +259,11 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Assumption: all six presets keep identical toggles until the variant screens (slice 4) give them something to differ on.
 - Not done: linking a catch to a Collection entry (needs a UX decision on how to pick the entry; the Collection schema stays untouched).
 - Checked: tsc, eslint, `verify:nuzlocke` 50/50; browser at 390 px: catch, to box, mark dead with cause, graveyard text, rules toggle, revive, counts.
+
+## W4-2 Ribbons (2026-12-19, `feature/ribbons`, stacked on `feature/training`)
+
+- Data: Bulbapedia "List of Ribbons in the games", read through the wiki's own API in a Chrome tab (owner, "use chrome"; scripts get a Cloudflare 403). Each `{{ribbon}}` template's 3l / 4l location field gives the games per generation. `scripts/curated/ribbons/generate.py` writes the records; the schema now requires `group` and `source` and takes `games` per generation.
+- Earnable per game: Ruby/Sapphire 25, Emerald 25, FireRed/LeafGreen 1 (Champion), Diamond/Pearl and Platinum 39, HeartGold/SoulSilver 15 (no league ribbon and no contests there; Legend Ribbon from Red). 19 event ribbons are listed, never counted.
+- Inference, flagged in the records' source: the six Battle Tower Ability ribbons are given for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower, so HGSS counts them. Their "how" lines (Double / Multi / Pair / World) are short and generic, not exact streak counts.
+- A Gen 4 entry lists the Gen 3 ribbons as "other games" (carried over, not counted), behind "Events · other games (n)".
+- Contest ranks show in the games' order (Normal, Super/Great, Hyper/Ultra, Master), not by id.

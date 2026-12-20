@@ -16,7 +16,8 @@
     'spread'
     'moves'
     'origin'
-    'record';
+    'record'
+    'ribbons';
   row-gap: var(--space-6);
   margin-top: var(--space-3);
   margin-bottom: var(--space-4);
@@ -90,4 +91,73 @@
 .col-mono {
   font-family: var(--font-family-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* W4-2 Ribbons: the sixth region, after Record (mockup public/mockups/ribbons.html). */
+.col-region-ribbons {
+  grid-area: ribbons;
+  display: grid;
+  grid-template-areas: none;
+  gap: var(--space-3);
+}
+.col-ribbons-label,
+.col-ribbons-caps {
+  font-size: var(--font-style-label-caps-size);
+  line-height: var(--font-style-label-caps-line-height);
+  letter-spacing: var(--font-tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.col-ribbons-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-style-label-size);
+}
+.col-ribbons-summary {
+  display: grid;
+  grid-template-areas: 'count bar';
+  grid-template-columns: auto minmax(0, 20rem);
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-style-label-size);
+}
+.col-ribbons-bar {
+  grid-area: bar;
+  display: block;
+  height: var(--size-bar-height);
+  background: var(--color-data-track);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.col-ribbons-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-data-fill);
+}
+.col-ribbons-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+.col-ribbons-group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+.col-ribbon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-style-label-size);
+  cursor: pointer;
+}
+.col-ribbon input {
+  accent-color: var(--color-text-default);
+  margin: 0;
+}
+.col-ribbons-other-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-2);
 }

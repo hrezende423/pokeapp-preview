@@ -1,0 +1,658 @@
+[
+  {
+    "id": "sinnoh-champion",
+    "group": "league",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Sinnoh Champion Ribbon",
+        "how": "Beat the Sinnoh Champion",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sinnoh-cool",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cool Ribbon",
+        "how": "Win a Normal Rank Cool Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cool"
+  },
+  {
+    "id": "sinnoh-cool-great",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cool Ribbon Great",
+        "how": "Win a Great Rank Cool Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cool"
+  },
+  {
+    "id": "sinnoh-cool-ultra",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cool Ribbon Ultra",
+        "how": "Win a Ultra Rank Cool Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cool"
+  },
+  {
+    "id": "sinnoh-cool-master",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cool Ribbon Master",
+        "how": "Win a Master Rank Cool Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cool"
+  },
+  {
+    "id": "sinnoh-beauty",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Beauty Ribbon",
+        "how": "Win a Normal Rank Beauty Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "beauty"
+  },
+  {
+    "id": "sinnoh-beauty-great",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Beauty Ribbon Great",
+        "how": "Win a Great Rank Beauty Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "beauty"
+  },
+  {
+    "id": "sinnoh-beauty-ultra",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Beauty Ribbon Ultra",
+        "how": "Win a Ultra Rank Beauty Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "beauty"
+  },
+  {
+    "id": "sinnoh-beauty-master",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Beauty Ribbon Master",
+        "how": "Win a Master Rank Beauty Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "beauty"
+  },
+  {
+    "id": "sinnoh-cute",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cute Ribbon",
+        "how": "Win a Normal Rank Cute Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cute"
+  },
+  {
+    "id": "sinnoh-cute-great",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cute Ribbon Great",
+        "how": "Win a Great Rank Cute Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cute"
+  },
+  {
+    "id": "sinnoh-cute-ultra",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cute Ribbon Ultra",
+        "how": "Win a Ultra Rank Cute Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cute"
+  },
+  {
+    "id": "sinnoh-cute-master",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Cute Ribbon Master",
+        "how": "Win a Master Rank Cute Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "cute"
+  },
+  {
+    "id": "sinnoh-smart",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Smart Ribbon",
+        "how": "Win a Normal Rank Smart Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "smart"
+  },
+  {
+    "id": "sinnoh-smart-great",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Smart Ribbon Great",
+        "how": "Win a Great Rank Smart Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "smart"
+  },
+  {
+    "id": "sinnoh-smart-ultra",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Smart Ribbon Ultra",
+        "how": "Win a Ultra Rank Smart Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "smart"
+  },
+  {
+    "id": "sinnoh-smart-master",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Smart Ribbon Master",
+        "how": "Win a Master Rank Smart Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "smart"
+  },
+  {
+    "id": "sinnoh-tough",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Tough Ribbon",
+        "how": "Win a Normal Rank Tough Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "tough"
+  },
+  {
+    "id": "sinnoh-tough-great",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Tough Ribbon Great",
+        "how": "Win a Great Rank Tough Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "tough"
+  },
+  {
+    "id": "sinnoh-tough-ultra",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Tough Ribbon Ultra",
+        "how": "Win a Ultra Rank Tough Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "tough"
+  },
+  {
+    "id": "sinnoh-tough-master",
+    "group": "contest",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Tough Ribbon Master",
+        "how": "Win a Master Rank Tough Super Contest",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    },
+    "contest": "tough"
+  },
+  {
+    "id": "ability",
+    "group": "tower",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games (the Battle Tower ribbons are for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower)",
+    "generations": {
+      "4": {
+        "name": "Ability Ribbon",
+        "how": "Battle Tower: beat the Tower Tycoon",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "great-ability",
+    "group": "tower",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games (the Battle Tower ribbons are for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower)",
+    "generations": {
+      "4": {
+        "name": "Great Ability Ribbon",
+        "how": "Battle Tower: beat the Tower Tycoon again",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "double-ability",
+    "group": "tower",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games (the Battle Tower ribbons are for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower)",
+    "generations": {
+      "4": {
+        "name": "Double Ability Ribbon",
+        "how": "Battle Tower: Double Battles",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "multi-ability",
+    "group": "tower",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games (the Battle Tower ribbons are for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower)",
+    "generations": {
+      "4": {
+        "name": "Multi Ability Ribbon",
+        "how": "Battle Tower: Multi Battles with a partner",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "pair-ability",
+    "group": "tower",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games (the Battle Tower ribbons are for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower)",
+    "generations": {
+      "4": {
+        "name": "Pair Ability Ribbon",
+        "how": "Battle Tower: Multi Battles with a friend",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "world-ability",
+    "group": "tower",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games (the Battle Tower ribbons are for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower)",
+    "generations": {
+      "4": {
+        "name": "World Ability Ribbon",
+        "how": "Battle Tower: Wi-Fi Battle Room",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "alert",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Alert Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "shock",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Shock Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "downcast",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Downcast Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "careless",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Careless Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "relax",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Relax Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "snooze",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Snooze Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "smile",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Smile Ribbon",
+        "how": "Julia in Sunyshore City (DPPt), or a Week Sibling (HGSS)",
+        "games": [
+          "diamond-pearl",
+          "platinum",
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  },
+  {
+    "id": "gorgeous",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Gorgeous Ribbon",
+        "how": "Buy it at the Ribbon Syndicate",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    }
+  },
+  {
+    "id": "royal",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Royal Ribbon",
+        "how": "Buy it at the Ribbon Syndicate",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    }
+  },
+  {
+    "id": "gorgeous-royal",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Gorgeous Royal Ribbon",
+        "how": "Buy it at the Ribbon Syndicate",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    }
+  },
+  {
+    "id": "footprint",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Footprint Ribbon",
+        "how": "Dr. Footstep on Route 213",
+        "games": [
+          "diamond-pearl",
+          "platinum"
+        ]
+      }
+    }
+  },
+  {
+    "id": "legend",
+    "group": "memorial",
+    "introduced": 4,
+    "source": "https://bulbapedia.bulbagarden.net/wiki/List_of_Ribbons_in_the_games",
+    "generations": {
+      "4": {
+        "name": "Legend Ribbon",
+        "how": "Defeat Red at Mt. Silver",
+        "games": [
+          "heartgold-soulsilver"
+        ]
+      }
+    }
+  }
+]
