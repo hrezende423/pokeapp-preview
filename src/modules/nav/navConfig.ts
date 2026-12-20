@@ -158,6 +158,8 @@ export const NAV_TABS: readonly NavTab[] = [
       /* Training (W4-1) is parked: the owner hid it to rethink it (2026-12-20). */
       /* Graduated as Tools #16; same id, same line. */
       { id: 'breeding-planner', label: 'Breeding Planner' },
+      /* W2-4: in the dropdown too, not only the Tools index (owner, 2026-12-20). */
+      { id: 'tool-progression', label: 'Progression Guide' },
     ],
   },
 ]

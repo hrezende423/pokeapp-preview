@@ -1958,6 +1958,7 @@ try {
           'Compare Pokemon',
           'Team Matchup',
           'Breeding Planner',
+          'Progression Guide',
         ]),
     tools.labels.join(','),
   )
