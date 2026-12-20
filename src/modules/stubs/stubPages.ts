@@ -9,7 +9,7 @@
  */
 /* Every stub has graduated; the list stays so a new placeholder is one line.
    Training and Optimization graduated as the Training tool (W4-1, 2026-12-19),
-   keeping its id so the dropdown line stays where it was (../tools/pages.ts). */
+   which the owner then parked, unrouted, to rethink (2026-12-20). */
 export const STUB_PAGES: readonly { readonly id: never; readonly label: string }[] = []
 
 export type StubPageId = (typeof STUB_PAGES)[number]['id']

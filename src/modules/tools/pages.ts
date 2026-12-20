@@ -13,6 +13,7 @@
 import { createElement, lazy, Suspense, type ComponentType } from 'react'
 import { ToolsIndex } from './ToolsIndex'
 // The training sessions are a saved document: registered eagerly, for Saved-documents imports.
+// The Training page itself is parked (owner, 2026-12-20): training/TrainingTool.tsx is kept, unrouted.
 import './training/trainingStore'
 
 export const TOOLS_PAGES = [
@@ -37,7 +38,6 @@ export const TOOLS_PAGES = [
   { id: 'tool-rental', label: 'Rental set comparator' },
   { id: 'tool-pike', label: 'Battle Pike room odds' },
   { id: 'tool-counters', label: 'Counters' },
-  { id: 'training-optimization', label: 'Training' },
 ] as const
 
 export type ToolsPageId = (typeof TOOLS_PAGES)[number]['id']
@@ -107,9 +107,6 @@ const COMPONENTS: Record<ToolsPageId, ComponentType> = {
     import('./rental/RentalTool').then((m) => ({ default: m.RentalTool })),
   ),
   'tool-pike': lazyTool(() => import('./pike/PikeTool').then((m) => ({ default: m.PikeTool }))),
-  'training-optimization': lazyTool(() =>
-    import('./training/TrainingTool').then((m) => ({ default: m.TrainingTool })),
-  ),
   'tool-counters': lazyTool(() =>
     import('./counters/CountersPage').then((m) => ({ default: m.CountersTool })),
   ),

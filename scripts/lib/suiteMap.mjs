@@ -13,8 +13,6 @@ export const SUITES_BY_PATH = [
   // U-1: the base generation and the per-visit pick live in the provider; Settings shows both.
   ['src/modules/version-group/', ['app', 'settings']],
   ['src/modules/settings/', ['settings']],
-  // W4-1: the Training tool, its maths and its session document.
-  ['src/modules/tools/training/', ['training']],
   // W4-2: ribbons in the Collection entry form and list, and their curated data.
   ['src/data/ribbons', ['ribbons']],
   ['src/modules/collection/', ['ribbons']],
