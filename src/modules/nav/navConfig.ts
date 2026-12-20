@@ -81,10 +81,6 @@ export interface NavTab {
   alsoActiveFor?: readonly PageId[]
 }
 
-/** Entries from STUB_PAGES, in the order named here rather than declaration order. */
-const stubs = (...ids: readonly StubPageId[]): readonly NavEntry[] =>
-  ids.map((id) => ({ id, label: findStub(id)?.label ?? id }))
-
 /** Entries from the Team Building registry, same pattern as `stubs`. */
 const teamBuilding = (...ids: readonly TbPageId[]): readonly NavEntry[] =>
   ids.map((id) => ({ id, label: findTeamBuildingPage(id)?.label ?? id }))
@@ -159,7 +155,8 @@ export const NAV_TABS: readonly NavTab[] = [
       /* Graduated as Tools #13; same id, same line. */
       { id: 'compare-pokemon', label: 'Compare Pokemon' },
       { id: 'team-matchup', label: 'Team Matchup' },
-      ...stubs('training-optimization'),
+      /* Graduated as the Training tool (W4-1); same id, same line. */
+      { id: 'training-optimization', label: 'Training' },
       /* Graduated as Tools #16; same id, same line. */
       { id: 'breeding-planner', label: 'Breeding Planner' },
     ],

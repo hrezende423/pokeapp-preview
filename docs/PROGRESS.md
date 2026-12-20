@@ -33,3 +33,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-19 | W4-4 Glossary: 42 sourced terms, a Poképedia dex, search group, species-label links | `feature/glossary` | — | glossary 18/18; curated, entities, search, dexes, ds, scroll-nav, species-page, store pass | preview only |
 | 2026-12-19 | U-2: hatch steps per game (pret), Flame Body, Gen 2 Marill | `feature/hatch-steps` | — | `check --since main` pass: breeding 24/24, species-page, tools, pokedex, eggmoves, ux, infra, app | not merged |
 | 2026-12-19 | W2-5 Breeding Planner tabs: compatibility, up to four egg moves, Ditto, rules, egg-group bridges | `feature/breeding-gaps` | — | breeding PASS (W2-5 §2, 18 checks); tools 358/358; less-text 58/58 | preview only |
+| 2026-12-19 | W4-1 Training: defeats and vitamins toward a target, per-generation caps, Save to the Collection | `feature/training` | — | training 27/27; tools, ds, less-text, store pass | preview only |

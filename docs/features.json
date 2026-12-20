@@ -466,13 +466,23 @@
     "priority": "Must",
     "category": "functional",
     "description": "Training: Stat Exp reference, defeat counter with caps and multipliers, commit gains to a Collection entry, route finder, friendship tips",
-    "doneWhen": "train a Collection Pokémon from 0 to a target spread and the Collection entry updates",
-    "notDoing": "Rare Candy counting",
-    "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+    "doneWhen": [
+      "Training replaces the Training and Optimization stub",
+      "A Collection Pokémon trains toward a target under the generation's caps and multipliers",
+      "The session is its own saved document and Save writes the entry's effort"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "A route finder",
+      "Friendship tips",
+      "Exp. Share",
+      "Rare Candy"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/training",
+      "suites: training 27/27; tools, ds, less-text, store pass"
+    ],
+    "passes": true,
+    "evidence": "verify-training 27/27: Stat Exp from base stats (Gen 2 Special = base Sp. Atk), EV yields, Pokérus and Macho Brace ×2, Power items +4 before doubling, caps 65,535 / 252 / 510, vitamins 2,560 under 25,600 and 10 up to 100; the old stub line opens Training; defeats, Undo and a vitamin add up on screen; the session survives a reload; Save writes the entry's effort and clears the session; 390 px"
   },
   {
     "id": "W4-2",
