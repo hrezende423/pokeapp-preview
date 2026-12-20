@@ -33,8 +33,11 @@ import {
   moveExistsInGeneration,
   naturesExistInGeneration,
 } from '../../data'
-import type { Ability, Berry, EggGroup, Item, Move, Nature, Species } from '../../data'
+import type { Ability, Berry, EggGroup, Item, Move, Nature, Species, VersionGroup } from '../../data'
 import { moveForGeneration } from '../../data/moveEra'
+import { hasTrainerData, peekTrainers } from '../../data/trainers'
+import { gamesInGeneration } from '../version-group/games'
+import { trainerEntries, type TrainerEntry } from './trainerEntries'
 
 /**
  * Which era to scope to. `isAll` is not the same as "generation 4": it means the
@@ -126,4 +129,30 @@ export function eggGroupEntries({ generation, isAll }: EntryScope): EggGroup[] {
 export function berryEntries({ generation, isAll }: EntryScope): Berry[] {
   const all = listBerries()
   return isAll ? all : all.filter((b) => berryExistsInGeneration(b, generation))
+}
+
+/**
+ * The games whose trainers a generation lists: the Trainer Dex's own game row
+ * (`useTrainerdexGame`). None under "All": trainers belong to one game, and the
+ * Trainer Dex asks for a generation there too.
+ */
+export function trainerGamesInScope({ generation, isAll }: EntryScope): VersionGroup[] {
+  return isAll ? [] : gamesInGeneration(generation, hasTrainerData)
+}
+
+/**
+ * Every trainer the Trainer Dex lists for the generation's games, as its own rows
+ * (`trainerEntries`), from the partitions already in memory. The caller loads
+ * them (`loadTrainers` per game of `trainerGamesInScope`); a game not loaded yet
+ * contributes nothing until it is. Unused records are left out: the game never
+ * fields them.
+ */
+export function trainerSearchEntries(scope: EntryScope): { game: VersionGroup; entry: TrainerEntry }[] {
+  return trainerGamesInScope(scope).flatMap((game) => {
+    const partition = peekTrainers(game.name)
+    if (!partition) return []
+    return trainerEntries(partition)
+      .filter((entry) => entry.kind !== 'unused')
+      .map((entry) => ({ game, entry }))
+  })
 }
