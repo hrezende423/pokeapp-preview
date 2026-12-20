@@ -4,8 +4,15 @@
     "example": true,
     "introduced": 3,
     "generations": {
-      "3": { "name": "Fixture Ribbon", "how": "Fixture." },
-      "4": { "name": "Fixture Ribbon" }
-    }
+      "3": {
+        "name": "Fixture Ribbon",
+        "how": "Fixture."
+      },
+      "4": {
+        "name": "Fixture Ribbon"
+      }
+    },
+    "group": "memorial",
+    "source": "fixture"
   }
 ]

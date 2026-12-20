@@ -492,13 +492,21 @@
     "priority": "Must",
     "category": "functional",
     "description": "Ribbons: curated Gen 3-4 ribbon data, eligibility per Pokémon, Ribbon Master progress",
-    "doneWhen": "each Collection entry shows earned vs obtainable ribbons for its game",
-    "notDoing": null,
-    "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+    "doneWhen": [
+      "A Collection entry has a Ribbons region",
+      "Ribbon Master counts what its game can award",
+      "Ribbons are ticked by hand and saved in the entry"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "Automatic ribbon detection",
+      "Gen 5+ ribbons"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/ribbons",
+      "suites: ribbons 15/15; curated (ribbon counts), collection, tools, less-text pass"
+    ],
+    "passes": true,
+    "evidence": "verify-ribbons 15/15: the Ribbons region after Record; Ribbon Master per game (Emerald 25, FRLG 1, Platinum 39, HGSS 15); ticks saved into ribbons[] and shown as earned / total in the list; event ribbons listed, not counted; no game set: one line; Gen 2: no region or column; 390 px. verify-curated: per-game counts from the data"
   },
   {
     "id": "W4-3",

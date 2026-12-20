@@ -15,6 +15,11 @@ export const SUITES_BY_PATH = [
   ['src/modules/settings/', ['settings']],
   // W4-1: the Training tool, its maths and its session document.
   ['src/modules/tools/training/', ['training']],
+  // W4-2: ribbons in the Collection entry form and list, and their curated data.
+  ['src/data/ribbons', ['ribbons']],
+  ['src/modules/collection/', ['ribbons']],
+  ['scripts/curated/ribbons/', ['ribbons']],
+  ['public/data/curated/ribbons', ['ribbons']],
   // W4-4: the Glossary dex, its data, its search group and the species labels that link to it.
   ['src/data/glossary', ['glossary', 'search', 'entities']],
   ['src/modules/dex/Glossary', ['glossary']],

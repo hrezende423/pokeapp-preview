@@ -37,6 +37,12 @@ const real = buildCurated()
       const ids = new Set(records.map((r) => r.id))
       const dangling = records.flatMap((r) => (r.related ?? []).filter((x) => !ids.has(x)).map((x) => `${r.id}→${x}`))
       check('glossary: every "related" id exists', dangling.length === 0, dangling.join(', '))
+    } else if (type === 'ribbons') {
+      // Real, sourced records since W4-2 (2026-12-19): Bulbapedia's per-game locations.
+      const earnable = (game) => records.filter((r) => Object.values(r.generations ?? {}).some((g) => (g.games ?? []).includes(game))).length
+      check('ribbons: no record is an example, every one names its source and group', records.every((r) => r.example !== true && r.source && r.group))
+      check('ribbons: earnable per game — RS 25, Emerald 25, FRLG 1, DPPt 39, HGSS 15', earnable('ruby-sapphire') === 25 && earnable('emerald') === 25 && earnable('firered-leafgreen') === 1 && earnable('platinum') === 39 && earnable('heartgold-soulsilver') === 15, ['ruby-sapphire', 'emerald', 'firered-leafgreen', 'platinum', 'heartgold-soulsilver'].map(earnable).join('/'))
+      check('ribbons: event ribbons are earnable nowhere (listed, not counted)', records.filter((r) => r.group === 'event').every((r) => Object.values(r.generations).every((g) => (g.games ?? []).length === 0)))
     } else check(`${type}: every record is marked "example": true (no real data yet)`, records.every((r) => r.example === true))
     check(`${type}: records sorted by id`, records.every((r, i) => i === 0 || records[i - 1].id < r.id))
   }

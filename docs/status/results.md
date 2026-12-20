@@ -246,3 +246,11 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Maths (`trainingMath.ts`, Bulbapedia "Effort values", "Vitamin"): Gen 1–2 Stat Exp from base stats (Gen 2 Special from base Sp. Atk), Pokérus ×2, 65,535 a stat; Gen 3–4 EV yield, Power items +4 before doubling (Gen 4), Macho Brace ×2 (Gen 3+), Pokérus ×2, 252 a stat (the app's Collection cap; the games' 255 is shown behind the ⓘ) and 510 in all, extra effort lost stat by stat. Vitamins: +2,560 while under 25,600 (Gen 1–2), +10 up to 100 (Gen 3–4). Exp. Share is left out (default 26).
 - The session is its own document `training` (versioned, `sync: true`, registered eagerly by tools/pages.ts): per Collection entry, targets, the held item, Pokérus and the event log. "Now" is a replay of the log on the entry's stored effort; Save writes it into the entry and clears the log (default 27).
 - Default target is 0 in every stat: the tool does not guess a spread.
+
+## W4-2 Ribbons (2026-12-19, `feature/ribbons`, stacked on `feature/training`)
+
+- Data: Bulbapedia "List of Ribbons in the games", read through the wiki's own API in a Chrome tab (owner, "use chrome"; scripts get a Cloudflare 403). Each `{{ribbon}}` template's 3l / 4l location field gives the games per generation. `scripts/curated/ribbons/generate.py` writes the records; the schema now requires `group` and `source` and takes `games` per generation.
+- Earnable per game: Ruby/Sapphire 25, Emerald 25, FireRed/LeafGreen 1 (Champion), Diamond/Pearl and Platinum 39, HeartGold/SoulSilver 15 (no league ribbon and no contests there; Legend Ribbon from Red). 19 event ribbons are listed, never counted.
+- Inference, flagged in the records' source: the six Battle Tower Ability ribbons are given for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower, so HGSS counts them. Their "how" lines (Double / Multi / Pair / World) are short and generic, not exact streak counts.
+- A Gen 4 entry lists the Gen 3 ribbons as "other games" (carried over, not counted), behind "Events · other games (n)".
+- Contest ranks show in the games' order (Normal, Super/Great, Hyper/Ultra, Master), not by id.
