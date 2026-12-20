@@ -68,6 +68,11 @@
   outline-offset: 2px;
 }
 
+/* Muted secondary text: tool results and lists still use it (the index blurbs moved to an ⓘ). */
+.tools-blurb {
+  color: var(--color-text-muted);
+}
+
 .tools-reason {
   grid-column: 3;
   color: var(--color-text-default);
@@ -179,5 +184,41 @@
 
 /* The highest number in a row: weight, never colour. */
 .tools-compare td[data-best] {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* #16 Breeding Planner tabs (W2-5). The game's own column reads in the default
+   ink; the other three stay muted, so a difference is visible at a glance. */
+/* The tabs take their own row across the tool's grid; the panel's inputs and result
+   fall into the grid's own areas (its wrapper is display: contents). A tab with no
+   inputs spreads its result across both columns. */
+.tool-body:has(> .brd-tabs) {
+  grid-template-areas:
+    'tabs'
+    'inputs'
+    'result';
+}
+.brd-tabs {
+  grid-area: tabs;
+}
+[data-layout='breeding-body'] {
+  display: contents;
+}
+@media (min-width: 1100px) {
+  .tool-body:has(> .brd-tabs) {
+    grid-template-areas:
+      'tabs tabs'
+      'inputs result';
+  }
+  .tool-body:has(> .brd-tabs):not(:has(.tool-inputs)) .tool-result {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+.brd-rules td:not([data-current='true']),
+.brd-rules thead th[data-column]:not([data-current='true']) {
+  color: var(--color-text-muted);
+}
+.brd-rules [data-current='true'] {
   font-weight: var(--font-weight-semibold);
 }

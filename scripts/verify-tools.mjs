@@ -1161,6 +1161,9 @@ try {
 
   await selectGeneration(page, 4)
   await goToPage(page, 'tools', 'breeding-planner')
+  // W2-5: the planner opens on Compatibility; the chain is the Egg moves tab.
+  await page.waitForSelector('[data-testid="brd-tabs"]', { timeout: 60000 })
+  await page.click('[data-testid="brd-tabs"] .ds-tab:has-text("Egg moves")')
   await page.waitForSelector('[data-testid="brd-species"]', { timeout: 60000 })
   check('the Tools dropdown\'s "Breeding Planner" opens the tool (no placeholder)', (await page.$('[data-stub-id]')) === null)
   await page.click('[data-testid="tool-game-row-platinum"]').catch(() => {})
@@ -1173,6 +1176,37 @@ try {
   const brdHatch = await page.$eval('[data-testid="brd-hatch"]', (e) => ({ steps: e.dataset.steps, text: e.textContent })).catch(() => null)
   check('the target’s hatch steps for the game: Larvitar, 40 cycles in Platinum = 41 x 255', brdHatch?.steps === '10455' && /5,355 with Flame Body/.test(brdHatch.text), JSON.stringify(brdHatch))
   await page.screenshot({ path: shot('tool-16-breeding.png') })
+
+  // W2-5: the other four tabs, on the page (their rules are verify-breeding's §2).
+  await page.selectOption('[data-testid="brd-move-2"]', { label: 'Outrage' }).catch(() => {})
+  const second = await page.waitForSelector('[data-testid="brd-result-2"]', { timeout: 30000 }).then(() => true, () => false)
+  check('W2-5: a second egg move gets its own chain', second)
+  const tab = async (t) => {
+    await page.click(`[data-testid="brd-tabs"] .ds-tab:has-text("${t}")`)
+    await page.waitForSelector(`[data-testid="brd-panel-${t.toLowerCase().replace(/\s+/g, '-')}"]`)
+  }
+  await tab('Compatibility')
+  await page.waitForSelector('[data-testid="brd-compat"]')
+  const compat = await page.$eval('[data-testid="brd-compat"]', (e) => ({ ok: e.dataset.ok, egg: e.querySelector('[data-testid="brd-compat-egg"]')?.textContent, hatch: e.querySelector('[data-testid="brd-compat-hatch"]')?.dataset.steps }))
+  check('W2-5 Compatibility: Charmander + Squirtle in Platinum, the Egg either line, 5,355 steps', compat.ok === 'true' && /Charmander or Squirtle/.test(compat.egg ?? '') && compat.hatch === '5355', JSON.stringify(compat))
+  await page.selectOption('[data-testid="brd-parent-2"]', { label: 'Magnemite' })
+  check('W2-5 Compatibility: Magnemite is genderless, "Instead: Magnemite + Ditto"', (await page.$eval('[data-testid="brd-compat"]', (e) => e.dataset.ok)) === 'false' && /Magnemite \+ Ditto/.test(await page.textContent('[data-testid="brd-compat-instead"]')))
+  await page.click('[data-testid="tool-game-row-heartgold-soulsilver"]').catch(() => {})
+  await tab('Ditto')
+  await page.waitForFunction(() => Number(document.querySelector('[data-testid="brd-ditto-places"]')?.dataset.count) > 0, null, { timeout: 30000 })
+  const places = await page.textContent('[data-testid="brd-ditto-places"]')
+  check('W2-5 Ditto: HeartGold/SoulSilver locations from the encounter data', /Route 34/.test(places) && /Cerulean Cave/.test(places), places)
+  await tab('Rules')
+  check('W2-5 Rules: the game’s column is marked (HGSS → DPPt · HGSS)', (await page.$eval('[data-testid="brd-rules"] th[data-current="true"]', (e) => e.textContent).catch(() => null)) === 'DPPt · HGSS')
+  await tab('Egg groups')
+  const bridges = await page.$$eval('[data-testid="brd-bridges"] tbody tr', (rs) => rs.map((r) => Number(r.dataset.count)))
+  check('W2-5 Egg groups: bridge rows, most first', bridges.length > 10 && bridges.every((n, i) => i === 0 || bridges[i - 1] >= n), `${bridges.length} rows, top ${bridges[0]}`)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.waitForTimeout(300)
+  const brdFit = await page.evaluate(() => ({ body: document.querySelector('.tool-body').getBoundingClientRect().right, vw: document.documentElement.clientWidth }))
+  check('W2-5: 390 px, the planner fits (wide tables scroll in their own wrapper)', brdFit.body <= brdFit.vw + 1, JSON.stringify(brdFit))
+  await page.setViewportSize({ width: 1440, height: 1000 })
+
   await selectGeneration(page, 1)
   await goToPage(page, 'tools', 'breeding-planner')
   const brdGen1 = await page.textContent('[data-testid="tool-reason"]').catch(() => null)
