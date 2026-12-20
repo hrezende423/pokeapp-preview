@@ -2,8 +2,8 @@ import type { Species } from '../../../data'
 import { hatchRuleForGame } from '../../../data/hatchSteps'
 
 /**
- * W2-5 Breeding Planner tabs: compatibility, the Egg's species, egg-group
- * bridges and the per-game rules. Pure: species come in from the caller (the
+ * W2-5 Breeding Planner tabs: compatibility, the Egg's species and the
+ * per-game rules. Pure: species come in from the caller (the
  * generation's list, entrySources.speciesEntries), so a suite can run it in Node.
  *
  * Sources: Bulbapedia "Pokémon breeding", "Egg Group", "Incense"; the steps and
@@ -12,7 +12,6 @@ import { hatchRuleForGame } from '../../../data/hatchSteps'
 
 export const UNDISCOVERED = 15
 export const DITTO_GROUP = 13
-export const DITTO_ID = 132
 const MALE_ONLY = 0
 const FEMALE_ONLY = 8
 const GENDERLESS = -1
@@ -113,20 +112,6 @@ export function compatibility(
     shared,
     eggs: mothers.map((m) => eggOf(m, byId, generation)),
   }
-}
-
-/** Species in exactly two groups, counted per pair of groups: the links a chain crosses. */
-export function eggGroupBridges(species: Species[]): { a: number; b: number; species: number[] }[] {
-  const pairs = new Map<string, { a: number; b: number; species: number[] }>()
-  for (const s of species) {
-    const g = s.egg_group_ids.filter((x) => x !== UNDISCOVERED && x !== DITTO_GROUP)
-    if (g.length !== 2) continue
-    const [a, b] = [...g].sort((x, y) => x - y)
-    const key = `${a}-${b}`
-    if (!pairs.has(key)) pairs.set(key, { a, b, species: [] })
-    pairs.get(key)!.species.push(s.id)
-  }
-  return [...pairs.values()].sort((x, y) => y.species.length - x.species.length || x.a - y.a || x.b - y.b)
 }
 
 /** The four rule columns of Gen 2-4: which one a game reads. */
