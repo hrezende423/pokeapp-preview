@@ -1,0 +1,103 @@
+/*
+  Settings (mockup public/mockups/settings.html). One column, at most 640px:
+  a title over hairline rows, each row a name beside its value. The rows carry
+  their own border-bottom, so the list has no row gap (the hairline-band rule).
+*/
+.settings {
+  display: grid;
+  grid-template-areas:
+    'head'
+    'generation'
+    'theme'
+    'offline'
+    'account';
+  max-width: 640px;
+  padding: var(--space-6) var(--space-4);
+}
+.settings > [data-layout='settings-head'] { grid-area: head; }
+.settings > [data-layout='settings-generation'] { grid-area: generation; }
+.settings > [data-layout='settings-theme'] { grid-area: theme; }
+.settings > [data-layout='settings-offline'] { grid-area: offline; }
+.settings > [data-layout='settings-account'] { grid-area: account; }
+
+.settings-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-style-h2-size);
+  line-height: var(--font-style-h2-line-height);
+  font-weight: var(--font-weight-regular);
+}
+
+.settings-row {
+  display: grid;
+  grid-template-areas: 'name value';
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  column-gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width-thin) solid var(--color-border-hairline);
+}
+.settings-name {
+  grid-area: name;
+  margin: 0;
+  font-size: var(--font-style-label-size);
+  line-height: var(--font-style-label-line-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-default);
+}
+.settings-value {
+  grid-area: value;
+  margin: 0;
+  min-width: 0;
+  font-size: var(--font-style-label-size);
+  line-height: var(--font-style-label-line-height);
+}
+.settings-generation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.settings-generation > :first-child {
+  flex: 0 1 12rem;
+  min-width: 0;
+}
+.settings-muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-style-label-size);
+}
+
+@media (max-width: 600px) {
+  .settings-row {
+    grid-template-areas:
+      'name'
+      'value';
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+}
+
+/* The offline row (W2-2): status, then an action or the download's bar below it. */
+.settings-offline {
+  display: grid;
+  grid-template-areas:
+    'status action'
+    'bar bar';
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.settings-offline > :first-child { grid-area: status; }
+.settings-offline > .ghost-button { grid-area: action; }
+.settings-bar {
+  grid-area: bar;
+  display: block;
+  height: var(--size-bar-height);
+  background: var(--color-data-track);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.settings-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-data-fill);
+}

@@ -215,3 +215,19 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Parallel work seen in this working tree, not mine, left uncommitted: the Nuzlocke Tracker (`src/modules/nuzlocke/`, curated nuzlocke data, CLAUDE.md lines naming it the fifth selector exception and a phone-first exception).
 - Team Building (owner, 2026-12-19: "yes" to the locked screens). Measured with seeded teams: My Teams, the Team Display, the Build Library and the Build Form show no explanatory sentence in plain sight (move lists only, and the Build Form already keeps its notes in label tooltips, `LabelTip`, by the owner's 2026-10-04 design). Cut: the team coverage panel's empty state ("No weaknesses, no immunities."), the transfer modal's two notes (the lossy-export reason behind an ⓘ). Layout, sizes and the confirmation dialogs unchanged.
 - `verify-team-builder`: Chrome 159 reports `justify-content: flex-start` as `flow-start`; the two Team Display alignment checks accept both (owner, 2026-12-19).
+
+## U-1 Settings (2026-12-19, `feature/settings`, stacked on `feature/less-text`)
+
+- Base generation: localStorage `pokeapp:base-generation`; the account menu's pick: sessionStorage `pokeapp:generation` (survives a reload, not a new visit). A device with the old localStorage pick adopts it as its base once, then the old key is removed.
+- `verify-app`'s "a new tab opens on the stored generation" now reads "a new tab is a new visit: it opens on the base generation" (owner default 11b).
+- Settings rows are hairline bands of `div`s with `span` names: the old global `.panel section` / `.panel h2` rules would add a border and capitals otherwise.
+- Settings are device preferences (like the theme): not a synced document, not in the export.
+- Stacked on `feature/less-text` because it uses the ⓘ (InfoTip).
+
+## W2-2 Offline (2026-12-19, `feature/offline`, stacked on `feature/settings`)
+
+- The warm-up keeps a small external store (`getOfflineState` / `subscribeOffline`) that Settings reads; `downloadNow()` runs it past the data-saver skip (owner default 15).
+- States: Checking… (the 4 s before the warm-up starts), N / 18 files with a bar, Gen 1–4 ready · Gen 5–9 not stored + Download now (data saver, or the connection dropped), Ready offline, Not available offline.
+- `public/data/curated/*.json` joined the precache.
+- Fixed in passing: `verify-offline`'s "no sprite or artwork is precached" matched `mockups/frontier-tracker-artwork.html` (already on main) by substring; it now matches a path segment.
+- Found, not fixed (not this slice): an open species page keeps the game it opened on across a generation switch (Gen 1 Pikachu page → switch to Gen 9 → still the Yellow learnset). Reproduced on `feature/less-text` too, so it is on main. The offline suite reloads after switching.

@@ -328,13 +328,21 @@
     "priority": "Must",
     "category": "functional",
     "description": "Offline: every partition usable before first view",
-    "doneWhen": "airplane mode after install opens any dex entry",
-    "notDoing": "precaching 648 MB of sprites",
-    "steps": [
-      "verify:offline"
+    "doneWhen": [
+      "Curated data is precached",
+      "Settings shows the offline state: ready, downloading with a counter, data saver with Download now, not installed",
+      "Every dex kind and Gen 1 / 4 / 9 learnsets open offline"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "Precaching sprites",
+      "Background sync"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/offline",
+      "suites: offline all pass; settings 17/17; infra, app pass"
+    ],
+    "passes": true,
+    "evidence": "verify-offline: curated/*.json precached; Settings reads Ready offline after the warm-up; offline: item, ability, nature, berry, egg group entries, Pikachu Gen 1 and Gen 9 learnsets, curated glossary data; data saver skips, Settings shows Gen 1–4 ready · Gen 5–9 not stored, Download now shows a counter and ends Ready offline"
   },
   {
     "id": "W2-3",
@@ -516,13 +524,21 @@
     "priority": "Must",
     "category": "functional",
     "description": "Settings: persisted base generation and a Settings screen (the account menu stays the quick switch)",
-    "doneWhen": null,
-    "notDoing": null,
-    "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+    "doneWhen": [
+      "Settings opens from the account menu with base generation, theme, offline and account rows",
+      "The base generation is a saved default every visit opens on",
+      "The account menu switch changes this visit only, and Settings offers Reset"
     ],
-    "passes": false,
-    "evidence": null,
+    "notDoing": [
+      "Account settings beyond read-only status",
+      "Syncing settings across devices"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/settings",
+      "suites: settings 17/17; app, collection 74/74, team-builder, frontier-tracker 469/469 pass"
+    ],
+    "passes": true,
+    "evidence": "verify-settings 17/17: opens from the account menu; base saved, a new visit opens on it, an old stored pick adopted once; menu switch is per visit with Reset; theme, offline and account rows; 390 px",
     "notes": "Committed on the page (Journey 2) but in no wave, and with no Done when."
   },
   {

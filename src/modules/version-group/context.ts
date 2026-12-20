@@ -41,7 +41,11 @@ export interface VersionGroupState {
    * per-game data, not a choice the reader made.
    */
   versionGroup: VersionGroup | null
+  /** This visit's pick (the account menu). Starts at the base generation each visit. */
   setGeneration: (generation: number | null) => void
+  /** The saved default every visit opens on (Settings, owner default 11b). null = All. */
+  baseGeneration: number | null
+  setBaseGeneration: (generation: number | null) => void
   /** Generations offered, ascending. */
   generations: number[]
   available: VersionGroup[]
