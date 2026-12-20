@@ -368,13 +368,26 @@
     "priority": "Must",
     "category": "functional",
     "description": "Progression Guide: per-game milestone path, level checkpoints, cross-links",
-    "doneWhen": "each Gen 1-4 game has a complete ordered path with at least 1 cross-reference per milestone",
-    "notDoing": null,
-    "steps": [
-      "TODO: acceptance checks are written when the slice is specced"
+    "doneWhen": [
+      "every Gen 1-4 game has one ordered path: 8 badges (16 in GSC/HGSS), the Elite Four, the Champion",
+      "GSC/HGSS end at Red",
+      "each milestone cross-references its trainer, ace (level check) and location",
+      "only badges tick",
+      "milestones up to the last ticked badge read as done",
+      "ticks persist in their own synced document",
+      "390 px: no sideways scroll"
     ],
-    "passes": false,
-    "evidence": null
+    "notDoing": [
+      "a Playthrough top tab (placed in Tools: phone bar holds four tabs, phone layout parked)",
+      "post-game areas",
+      "ticking non-badge milestones"
+    ],
+    "steps": [
+      "npm run check -- --since <base> on feature/progression",
+      "suites: progression, tools, less-text, app, infra"
+    ],
+    "passes": true,
+    "evidence": "npm run check -- --since feature/ribbons: 8/8 PASS (progression 26/26, tools 360/360); screenshots at 1440 light and 390 dark"
   },
   {
     "id": "W2-5",

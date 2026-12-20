@@ -35,3 +35,4 @@ is `docs/tools/PROGRESS.md`; the current task's result is `docs/status/results.m
 | 2026-12-19 | W2-5 Breeding Planner tabs: compatibility, up to four egg moves, Ditto, rules, egg-group bridges | `feature/breeding-gaps` | — | breeding PASS (W2-5 §2, 18 checks); tools 358/358; less-text 58/58 | preview only |
 | 2026-12-19 | W4-1 Training: defeats and vitamins toward a target, per-generation caps, Save to the Collection | `feature/training` | — | training 27/27; tools, ds, less-text, store pass | preview only |
 | 2026-12-19 | W4-2 Ribbons: sourced Gen 3–4 ribbons, a Collection region, Ribbon Master per game | `feature/ribbons` | — | ribbons 15/15; curated (ribbon counts), collection, tools, less-text pass | preview only |
+| 2026-12-19 | W2-4 Progression Guide (Tools planners): per-game path from the Trainer Dex bundles, badge ticks | `feature/progression` | — | progression, tools, less-text, app, infra | preview only |

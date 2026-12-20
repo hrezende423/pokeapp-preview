@@ -254,3 +254,11 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Inference, flagged in the records' source: the six Battle Tower Ability ribbons are given for the Tower Tycoon, who is in both the Sinnoh and the Johto Battle Tower, so HGSS counts them. Their "how" lines (Double / Multi / Pair / World) are short and generic, not exact streak counts.
 - A Gen 4 entry lists the Gen 3 ribbons as "other games" (carried over, not counted), behind "Events · other games (n)".
 - Contest ranks show in the games' order (Normal, Super/Great, Hyper/Ultra, Master), not by id.
+
+## W2-4 Progression Guide (2026-12-20, `feature/progression`, stacked on `feature/ribbons`)
+
+- The path is built from the Trainer Dex bundles (pret parties, Bulbapedia walkthrough order), not a new data set: rivals, villain bosses, the eight (sixteen) Gyms with the Leader's ace as the level check, the Elite Four and the Champion; GSC and HGSS go on to Red.
+- Placed in Tools → planners, not a Playthrough top tab (default 5): the phone bar holds four tabs, a suite asserts it, and the phone layout is parked. Flag for the owner.
+- Only badges tick (default 24); every milestone before the last ticked badge reads as done. Ticks are per game in their own synced document `progression`.
+- Emerald's Brendan and May are one rival row per place ("Rival Brendan / May"): the same fight by the player's gender.
+- Matching rules, by data: Gen 1 / FRLG Champion is the rival (or a CHAMPION class) after the Elite Four; Giovanni is a Leader only at Viridian; Gen 2's "Lt.Surge" spelling is in the badge table.
