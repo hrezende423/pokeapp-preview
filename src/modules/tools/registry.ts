@@ -201,15 +201,6 @@ export const TOOLS: readonly ToolEntry[] = [
     target: { kind: 'page', id: 'tool-progression' },
   },
   {
-    key: 'training',
-    n: 26,
-    label: 'Training',
-    group: 'planners',
-    blurb: 'A Collection Pokémon’s EVs or Stat Exp toward a target: defeats and vitamins counted under the game’s caps.',
-    gate: GEN_1_4,
-    target: { kind: 'page', id: 'training-optimization' },
-  },
-  {
     key: '16',
     n: 16,
     label: 'Breeding Planner',
