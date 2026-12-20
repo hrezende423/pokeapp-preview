@@ -275,3 +275,8 @@ Owner: "too much text… at least half can go… explanations inside an info ico
 - Only badges tick (default 24); every milestone before the last ticked badge reads as done. Ticks are per game in their own synced document `progression`.
 - Emerald's Brendan and May are one rival row per place ("Rival Brendan / May"): the same fight by the player's gender.
 - Matching rules, by data: Gen 1 / FRLG Champion is the rival (or a CHAMPION class) after the Elite Four; Giovanni is a Leader only at Viridian; Gen 2's "Lt.Surge" spelling is in the badge table.
+## Nuzlocke tracker, slice 3 Repel planner (`feature/nuzlocke-repel`)
+- Built: Repel tab (By lead level / By species) over walk, surf and Rock Smash rows; reproduces the mockup (Route 119 surf, lead 31 = Tentacool only; Pelipper cannot be isolated, overlap named).
+- Repel rule VERIFIED for Emerald against pret/pokeemerald `wild_encounter.c`: lead = first non-fainted, non-egg mon; walking, surfing and Rock Smash check it; fishing does NOT, so rods are not offered. Other games stay unverified.
+- Not done: time-of-day / swarm rows (Emerald has none; they arrive with a Gen 2/4 game); "manual override" (undefined beyond the existing Failed / Fled / Skip and unlock ticks: owner to say what is missing); route map overlay is the Areas map.
+- Checked: tsc, eslint, `verify:nuzlocke` 52/52; browser at 390 px.
