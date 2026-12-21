@@ -1,3 +1,23 @@
+# Results: Breeding dex egg group network, 2026-12-21
+
+Branch `feature/egg-group-graph`, from `main`. Owner's brief; mockup `public/mockups/egg-groups-v2.html` (approved).
+
+| Area | Change |
+|---|---|
+| Placement | Breeding dex list page: a List · Network tab row (`Tabs`, the dex shell's `controls` slot). List is the table as before. |
+| Data | `eggNetwork.ts`: 13 nodes (Ditto and Undiscovered dropped by name), pair counts over `speciesEntries` (the global selector's scope), each group's 2 strongest partners (union). Pair counts equal the mockup's data for Gen 2, 4 and 9. |
+| Drawing | `EggGroupGraph.tsx`: hand-written force simulation (the mockup's constants), curved links, drag, hover / tap / Enter highlight, background tap clears. Positions are written to the SVG directly, not through React. Reduced motion settles in 300 steps before the first paint and never animates. |
+| Colour | Owner's map, tokens only: `--color-type-*` and `--color-category-ink-special-light` (both already loaded from `design-system/dist/tokens.css`). Fill `color-mix(35% colour, --color-bg-surface)`, 2px ring (4px when lit). |
+| Suite | `verify:egg-graph`: 13 nodes, every node linked, links equal the rule recomputed in Node for Gen 2/4/9, a tap lights only that node's links, tap again / background / Enter, drag, reduced motion, labels inside the canvas and no sideways scroll at 390 and 1440, both themes photographed. |
+
+Assumptions:
+- **Tab labels are "List" and "Network"**; the view resets to List when the Breeding dex is left (kept while opening a group and coming back).
+- **The Network view ignores the name search**: a graph of only the groups whose name matches would be a different graph. The count above it stays the list's.
+- **Label size is `--font-style-caption-size` (12px)**; the mockup's 13px has no token.
+- **Tie-break**: when two partners share as many species, the lower egg group id is kept, so a generation always draws the same graph.
+- **Space also toggles a focused node** (role="button" behaviour), beside the brief's Enter.
+- A node drag on touch moves the node, not the page (`touch-action: none` on nodes only); the background still scrolls.
+
 # Results: Frontier set table, IV slider + Lv. 50 / Open toggle, final stats only, 2026-12-18
 # Results: Pokédex BST range + Rarity drop-down; no link underlines, 2026-12-18
 

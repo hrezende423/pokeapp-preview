@@ -1,0 +1,76 @@
+/*
+  Breeding dex: the Network view (EggGroupGraph.tsx, eggNetwork.ts).
+  Mockup: public/mockups/egg-groups-v2.html, owner-approved.
+
+  TOKEN-SCALED (MODULE-PATTERNS §1). The canvas is as wide as the column and its
+  height follows from the width (eggNetwork.ts canvasHeight), so nothing in
+  it is clipped at 390px or on a desktop. No box-shadow, no legend, no counts.
+*/
+
+.egg-graph {
+  width: 100%;
+  max-width: 960px;
+}
+
+.egg-graph svg {
+  display: block;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Links: a quiet hairline at rest; lit, they take the focused node's colour
+   (set inline, since it is per node). */
+.egg-graph-link {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-opacity: 0.5;
+  transition:
+    opacity var(--motion-duration-slow) var(--motion-easing-standard),
+    stroke var(--motion-duration-base);
+}
+.egg-graph-link.on {
+  stroke-opacity: 1;
+}
+
+.egg-graph-node {
+  cursor: grab;
+  /* A drag on a node moves the node, not the page. */
+  touch-action: none;
+  transition: opacity var(--motion-duration-slow) var(--motion-easing-standard);
+}
+.egg-graph-node circle {
+  stroke-width: 2px;
+}
+.egg-graph-node.on circle {
+  stroke-width: 4px;
+}
+.egg-graph-node:focus {
+  outline: none;
+}
+.egg-graph-node:focus-visible circle {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* The name sits under its disc, haloed in the page colour so a link passing
+   behind it never strikes through the word. */
+.egg-graph-node text {
+  fill: var(--color-text-default);
+  font-family: var(--font-body);
+  font-size: var(--font-style-caption-size);
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--color-bg-canvas);
+  stroke-width: 3px;
+}
+
+.egg-graph .off {
+  opacity: 0.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-graph-link,
+  .egg-graph-node {
+    transition: none;
+  }
+}

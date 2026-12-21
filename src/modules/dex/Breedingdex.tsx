@@ -1,12 +1,14 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { getEggGroup, listSpecies } from '../../data'
 import type { EggGroup, Species } from '../../data'
 import { genderFooterLine, type SpeciesCardFooter } from '../../components/speciesCardFooters'
 import { useDexSelection, useNav } from '../nav/navContext'
 import { useVersionGroup } from '../version-group/context'
 import { DataTable, type Column } from '../../components/DataTable'
+import { Tabs } from '../../components/ds/Navigation'
 import { DexPageShell } from './DexPageShell'
 import { EntityDetailPage } from './EntityDetailPage'
+import { EggGroupGraph } from './EggGroupGraph'
 import { BREEDING_INTRODUCED_IN_GENERATION, eggGroupEntries, speciesEntries } from './entrySources'
 
 /**
@@ -90,13 +92,21 @@ function eggGroupsFooter(onSelectGroup: (id: number) => void): SpeciesCardFooter
   }
 }
 
+/** The list view and the egg group network (owner, 2026-12-21). */
+const VIEWS = ['List', 'Network'] as const
+type BreedingView = (typeof VIEWS)[number]
+
 export function Breedingdex() {
   const { generation, isAll } = useVersionGroup()
   const [, selectSpecies] = useDexSelection('pokedex')
   const [, selectGroup] = useDexSelection('breedingdex')
   const nav = useNav()
+  // List or Network. Kept here, above the shell, so opening a group from the
+  // list and coming back returns to the same view.
+  const [view, setView] = useState<BreedingView>('List')
 
   const entries = useMemo(() => eggGroupEntries({ generation, isAll }), [generation, isAll])
+  const scopedSpecies = useMemo(() => speciesEntries({ generation, isAll }), [generation, isAll])
 
   // Species scope follows the same rule the Pokedex list uses, so a Gen 2
   // selection cannot list a Gen 4 species among a group's members.
@@ -104,10 +114,10 @@ export function Breedingdex() {
     const scoped = new Set(
       // speciesEntries is the one source for "which species does this era have";
       // reading it here rather than re-deriving keeps the two in agreement.
-      speciesEntries({ generation, isAll }).map((s) => s.id),
+      scopedSpecies.map((s) => s.id),
     )
     return (id: number) => scoped.has(id)
-  }, [generation, isAll])
+  }, [scopedSpecies])
 
   const counts = useMemo(() => {
     const map = new Map<number, number>()
@@ -143,7 +153,17 @@ export function Breedingdex() {
           ? `Breeding did not exist in Generation ${generation}. Egg groups arrived in Generation ${BREEDING_INTRODUCED_IN_GENERATION} — pick a Generation ${BREEDING_INTRODUCED_IN_GENERATION}+ game to browse them.`
           : undefined
       }
-      list={({ entries: visible, onSelect }) => (
+      controls={
+        <div data-testid="breedingdex-views">
+          <Tabs tabs={[...VIEWS]} active={view} onSelect={(t) => setView(t as BreedingView)} />
+        </div>
+      }
+      list={({ entries: visible, onSelect }) =>
+        view === 'Network' ? (
+          // The whole scope, not the search's narrowing: a network of the
+          // groups whose NAME matches a search would be a different graph.
+          <EggGroupGraph groups={entries} species={scopedSpecies} />
+        ) : (
         <DataTable
           rows={visible}
           columns={columns}
@@ -153,7 +173,8 @@ export function Breedingdex() {
           emptyNote="No egg group matches that search."
           plain
         />
-      )}
+        )
+      }
       detail={({ entry, onBack }) => (
         <EggGroupDetail
           key={entry.id}

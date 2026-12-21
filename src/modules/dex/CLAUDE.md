@@ -143,6 +143,12 @@ the COUNT and nothing else above the list: a readout, not a control.
 - **The Trainer Dex's credit is in the app's "i" panel** (`usePageCredit`,
   `components/pageCredit.ts`), not on the page.
 
+- **The Breeding dex's Network view** (`EggGroupGraph.tsx`, `eggNetwork.ts`; owner,
+  2026-12-21, mockup `egg-groups-v2.html`): 13 nodes, only each group's 2 strongest
+  links, no species lists, counts or legend, and no "show all". It follows the
+  global selector through `speciesEntries`; it is NOT a sixth selector exception.
+  The type colours on egg groups are the owner's decision.
+
 The Trainer Dex screen lives here; its bundle rules are in
 `scripts/trainers/CLAUDE.md`. The Pokédex grid and list views are in
 `src/modules/pokedex/CLAUDE.md`.
