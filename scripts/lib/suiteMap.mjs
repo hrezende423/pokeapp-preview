@@ -49,6 +49,11 @@ export const SUITES_BY_PATH = [
   ['src/modules/dex/Trainer', ['trainers']],
   ['src/modules/dex/trainer', ['trainers']],
   ['src/modules/dex/', ['dexes', 'dex-filters', 'movedex', 'collection']],
+  // The Breeding dex's Network view: its data rule, the tap highlight, both widths.
+  ['src/modules/dex/Breedingdex', ['egg-graph']],
+  ['src/modules/dex/EggGroupGraph', ['egg-graph']],
+  ['src/modules/dex/eggNetwork', ['egg-graph']],
+  ['public/mockups/egg-groups', ['egg-graph']],
   ['src/modules/pokedex/evo', ['evo-icons', 'ux']],
   ['src/modules/pokedex/', ['pokedex', 'species-page', 'eggmoves']],
   // verify-design-system asserts every tab's dropdown, line by line.
